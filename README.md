@@ -119,6 +119,7 @@ Start here, then use each domain index as the canonical entry point for its scop
 - [10 — Technical SEO](10-Technical-SEO/README.md) — website architecture, crawlability, indexability, rendering, performance, structured data, diagnostics, and technical QA.
 - [11 — Internal Linking](11-Internal-Linking/README.md) — internal-link architecture, navigation, contextual links, strategy, auditing, and maintenance.
 - [12 — Off-Page SEO](12-Off-Page-SEO/README.md) — external references, link earning, outreach, digital PR, backlink evaluation, link-risk remediation, and off-site reputation.
+- [13 — International & Local SEO](13-International-and-Local-SEO/README.md) — international market/language targeting, localization strategy, local business visibility, profiles, listings, reviews, and multi-location SEO.
 
 Only published domain indexes are linked here. Domains 13–17 remain part of the approved architecture; their reader-facing indexes will be added when those domains are developed.
 ## Development Status
@@ -129,7 +130,8 @@ Only published domain indexes are linked here. Domains 13–17 remain part of th
 | Domains 01–10 | Documented; 10 domain indexes and 105 numbered topic documents are present. Domain 10 has undergone structural remediation and source/content refinement; the dated audit record remains in k41-core. |
 | Domain 11 — Internal Linking | Eight approved topic drafts are integrated. The comprehensive review and follow-up deduplication QA are recorded in k41-core; exhaustive all-pairs semantic and corpus-wide source verification remain separate follow-up work. |
 | Domain 12 — Off-Page SEO | Seven-topic architecture approved; index and seven researched initial drafts are integrated on main. Source correction PR #16, citation-bookkeeping PR #17, deduplication/boundary corrections PRs #19–#21 and #24–#25, and source-precision PR #23 are merged. Relative-link checks, citation bookkeeping, material-claim/source review across all seven topics, all 21 intra-domain pair screenings, and 56 selected cross-domain candidate screenings are recorded in k41-core; exhaustive corpus-wide human semantic review and full external-URL health checking remain open. |
-| Domains 13–16 | Planned; topic documentation has not yet been developed. |
+| Domain 13 — International & Local SEO | Ten-topic architecture and domain index added; topic documentation has not yet been developed. |
+| Domains 14–16 | Planned; topic documentation has not yet been developed. |
 | Domain 17 — k41-version | Experimental domain defined; topic documentation has not yet been developed. |
 | Publication language | English-only; one canonical document per published topic. |
 | Governance and audit evidence | Maintained centrally in the private k41-core project workspace. |
