@@ -1,6 +1,6 @@
 # Domain 14 — SEO Analytics
 
-**Status:** Approved ten-topic architecture; Topics 14.1–14.5 are integrated as initial researched drafts. Topics 14.1 and 14.2 have received scoped editorial/source-claim reviews to the extent recorded in their development changes. Topics 14.3 and 14.4 are newly integrated initial researched drafts. Topics 14.6–14.10 have not been developed.  
+**Status:** Approved ten-topic architecture; Topics 14.1–14.5 are integrated as initial researched drafts. Topics 14.1 and 14.2 have received scoped editorial/source-claim reviews to the extent recorded in their development changes. Topics 14.3–14.5 are newly integrated initial researched drafts. Topics 14.6–14.10 have not been developed.  
 **Domain role:** General SEO performance measurement, analytics, interpretation, diagnosis, attribution, reporting, and evaluation.
 
 ## Domain Purpose
