@@ -36,7 +36,7 @@ Off-page SEO is not synonymous with link quantity, a third-party authority score
 | [10 — Technical SEO](../10-Technical-SEO/README.md) | Technical website delivery, URL behavior, crawling/indexability controls, and diagnostics | Domain 12 does not own technical implementation or URL remediation on the publisher's site. |
 | [11 — Internal Linking](../11-Internal-Linking/README.md) | Website-side internal hyperlink architecture, strategy, auditing, and maintenance | Domain 11 owns links within a website. Domain 12 owns external references from other properties. |
 | Domain 13 — International & Local SEO | Geographic, language, regional, and local-search implementation | Local business listings, local citations, and local review operations belong primarily to Domain 13, not this general off-page domain. |
-| Domain 14 — SEO Analytics | General organic-search measurement, analysis, and reporting | Domain 12 may evaluate backlink datasets and activity-specific outcomes; Domain 14 owns the broader SEO measurement framework. |
+| [Domain 14 — SEO Analytics](../14-SEO-Analytics/README.md) | General organic-search measurement, analysis, and reporting | Domain 12 may evaluate backlink datasets and activity-specific outcomes; Domain 14 owns the broader SEO measurement framework. |
 | Domain 17 — k41-version | Experimental strategies and original investigations | Unverified off-page tactics remain experiments until evidence supports promotion into this canonical domain. |
 
 ### Canonical Boundary Rules
