@@ -1,6 +1,6 @@
 # Domain 13 — International & Local SEO
 
-**Status:** Approved 10-topic architecture; topic 13.1 has an initial researched draft; topics 13.2–13.10 have not yet been developed.  
+**Status:** Approved 10-topic architecture; topics 13.1 and 13.2 have initial researched drafts; topics 13.3–13.10 have not yet been developed.  
 **Domain role:** Geographic, language, regional, and local-search strategy for websites and businesses.
 
 ## Domain Purpose
@@ -55,7 +55,7 @@ The approved initial architecture contains ten topics. Topic titles and scopes b
 | Topic | Title | Topic scope |
 |---|---|---|
 | [13.1](13.1-International-SEO-Fundamentals-and-Geographic-Market-Targeting.md) | International SEO Fundamentals and Geographic Market Targeting | Defines international SEO, distinguishes multilingual and multiregional contexts, and introduces geographic market targeting and its strategic purpose. |
-| 13.2 | International Market and Audience Research | Covers market selection, audience needs, language evidence, regional demand, market suitability, and research inputs for international search decisions. |
+| [13.2](13.2-International-Market-and-Audience-Research.md) | International Market and Audience Research | Covers market selection, audience needs, language evidence, regional demand, market suitability, and research inputs for international search decisions. |
 | 13.3 | Language, Country, and Regional Targeting | Explains language and geographic targeting decisions, distinctions between language and country audiences, and the strategic requirements that inform technical targeting. |
 | 13.4 | Multilingual and Multiregional SEO Strategy | Covers coordinated strategies for multilingual and multiregional sites, search-focused localization, content-market fit, and the strategic relationship between localized versions. Technical implementation remains in Domain 10. |
 
@@ -83,7 +83,7 @@ The approved initial architecture contains ten topics. Topic titles and scopes b
 
 ## Primary Reference Starting Points
 
-These official sources are starting points for future topic research, not evidence that the planned topic pages have already been researched or verified.
+These official sources are reference starting points for domain research; each substantive topic must still cite the sources that support its own claims.
 
 - [Google Search Central — Managing Multi-Regional and Multilingual Sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)
 - [Google Search Central — Localized Versions of Pages](https://developers.google.com/search/docs/specialty/international/localized-versions)
@@ -96,7 +96,7 @@ These official sources are starting points for future topic research, not eviden
 |---|---|
 | Domain scope and ownership | Approved 10-topic architecture; documented in this index. |
 | Topic architecture | Ten planned topics across International SEO and Local SEO. |
-| Topic documents | 13.1 initial researched draft created; 13.2–13.10 not yet created. No empty topic stubs are maintained. |
+| Topic documents | 13.1 and 13.2 initial researched drafts created; 13.3–13.10 not yet created. No empty topic stubs are maintained. |
 | Global concept integration | Existing cross-domain concepts are mapped in the k41-core registry; new concept IDs remain subject to topic-level and cross-domain review. |
-| Research and source verification | Initial primary-source research and claim-level citations added to 13.1; other topics not yet researched. |
-| Domain knowledge map | Architecture baseline with 13.1 topic-level coverage recorded; remaining topic coverage unassessed. |
+| Research and source verification | Initial primary-source research and claim-level citations added to 13.1 and 13.2; 13.3–13.10 not yet researched. |
+| Domain knowledge map | Architecture baseline with 13.1 and 13.2 topic-level coverage recorded; 13.3–13.10 remain unassessed. |
