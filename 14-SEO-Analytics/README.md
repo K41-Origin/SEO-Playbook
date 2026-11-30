@@ -1,6 +1,6 @@
 # Domain 14 — SEO Analytics
 
-**Status:** Approved ten-topic architecture; topic development has not yet started.  
+**Status:** Approved ten-topic architecture; Topic 14.1 is included as an initial researched draft in the current development change.  
 **Domain role:** General SEO performance measurement, analytics, interpretation, diagnosis, attribution, reporting, and evaluation.
 
 ## Domain Purpose
@@ -69,13 +69,13 @@ It connects the outputs of specialist SEO disciplines to observable search, webs
 
 ## Domain Structure
 
-The approved initial architecture contains ten topics in four learning groups. Topic pages will be created individually; no empty topic stubs are created as part of the architecture.
+The approved initial architecture contains ten topics in four learning groups. Topic 14.1 is included as an initial researched draft; Topics 14.2–14.10 have not been developed. Topic pages are created individually; no empty topic stubs are maintained.
 
 ### Group A — SEO Analytics Foundations
 
 | Topic | Title | Primary explanatory responsibility |
 |---|---|---|
-| 14.1 | SEO Analytics Fundamentals and Measurement Principles | Defines SEO analytics, measurement objectives, measurement principles, analytical scope, and the distinction between measurement, analysis, diagnosis, and evaluation. |
+| [14.1](14.1-SEO-Analytics-Fundamentals-and-Measurement-Principles.md) | SEO Analytics Fundamentals and Measurement Principles | Defines SEO analytics, measurement objectives, measurement principles, analytical scope, and the distinction between measurement, analysis, diagnosis, and evaluation. |
 | 14.2 | SEO Metrics, KPIs, and Measurement Frameworks | Explains metric definitions, KPI selection, leading and lagging indicators, operational definitions, measurement frameworks, and alignment between objectives and indicators. |
 | 14.3 | SEO Analytics Data Sources, Instrumentation, and Data Quality | Explains analytics data-source roles, instrumentation concepts, collection and configuration considerations, validation, data quality, discrepancies, sampling, governance, and reliability. |
 
@@ -142,8 +142,8 @@ The architecture reuses the existing registry anchor **GC-031** for Domain 14's 
 
 ## Development Sequence
 
-The approved next development unit is **Topic 14.1 — SEO Analytics Fundamentals and Measurement Principles**. Topic research and drafting should begin only after this domain index and its paired control-plane architecture record are integrated. Each topic must be researched, sourced, and reviewed independently under the SEO-Playbook governance rules.
+**Topic 14.1 — SEO Analytics Fundamentals and Measurement Principles** is the first development unit and is included in the current change as an initial researched draft. It establishes the shared measurement vocabulary for subsequent topics. Each topic must be researched, sourced, and reviewed independently under the SEO-Playbook governance rules.
 
 ---
 
-*This index defines the approved Domain 14 architecture. It does not imply that the ten topic pages have been authored, source-verified, or published.*
+*This index defines the approved Domain 14 architecture and links the initial Topic 14.1 draft. It does not imply that the remaining nine topic pages have been authored or that the current draft has completed independent claim-level source verification.*
