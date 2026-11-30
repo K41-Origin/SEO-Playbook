@@ -1,6 +1,6 @@
 # Domain 14 — SEO Analytics
 
-**Status:** Approved ten-topic architecture; Topics 14.1–14.3 are integrated as initial researched drafts. Topics 14.1 and 14.2 have received scoped editorial/source-claim reviews to the extent recorded in their development changes. Topic 14.3 is newly integrated as an initial researched draft. Topics 14.4–14.10 have not been developed.  
+**Status:** Approved ten-topic architecture; Topics 14.1–14.4 are integrated as initial researched drafts. Topics 14.1 and 14.2 have received scoped editorial/source-claim reviews to the extent recorded in their development changes. Topics 14.3 and 14.4 are newly integrated as initial researched drafts. Topic 14.4 has not yet received a scoped second-pass editorial/source-claim review.  
 **Domain role:** General SEO performance measurement, analytics, interpretation, diagnosis, attribution, reporting, and evaluation.
 
 ## Domain Purpose
@@ -83,7 +83,7 @@ The approved initial architecture contains ten topics in four learning groups. T
 
 | Topic | Title | Primary explanatory responsibility |
 |---|---|---|
-| 14.4 | Google Search Console and Search Performance Analysis | Explains Search Console performance data, query/page/device/country dimensions, impressions, clicks, CTR, position, report interpretation, and product-specific data limitations. |
+| [14.4](14.4-Google-Search-Console-and-Search-Performance-Analysis.md) | Google Search Console and Search Performance Analysis | Explains Search Console performance data, query/page/device/country dimensions, impressions, clicks, CTR, position, report interpretation, and product-specific data limitations. Integrated as an initial researched draft. |
 | 14.5 | Organic Traffic Analytics and User Behavior Analysis | Explains organic acquisition and post-click behavior using web analytics data, including landing pages, sessions/users, engagement, event observations, and interpretation limits. |
 | 14.6 | SEO Performance Segmentation, Trend Analysis, and Benchmarking | Explains analytical segmentation, time-series and period comparisons, cohort/group analysis where appropriate, seasonality, baselines, and responsible benchmarking. |
 
@@ -146,4 +146,4 @@ Topics 14.1 and 14.2 establish the shared measurement vocabulary and KPI/metric 
 
 ---
 
-*This index defines the approved Domain 14 architecture and links only topic pages that exist. Topics 14.1–14.3 are integrated as initial researched drafts; Topics 14.4–14.10 remain planned and have not been developed.*
+*This index defines the approved Domain 14 architecture and links only topic pages that exist. Topics 14.1–14.4 are integrated as initial researched drafts; Topics 14.5–14.10 remain planned and have not been developed.*
