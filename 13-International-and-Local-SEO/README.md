@@ -1,6 +1,6 @@
 # Domain 13 — International & Local SEO
 
-**Status:** Approved 10-topic architecture; topics 13.1–13.4 are integrated on public `main`; topic 13.5 is an initial researched draft on the current development branch; topics 13.6–13.10 have not yet been developed.  
+**Status:** Approved 10-topic architecture; topics 13.1–13.5 are integrated on public `main`; topics 13.6–13.10 have not yet been developed.  
 **Domain role:** Geographic, language, regional, and local-search strategy for websites and businesses.
 
 ## Domain Purpose
