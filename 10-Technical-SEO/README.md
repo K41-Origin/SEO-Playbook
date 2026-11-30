@@ -43,7 +43,7 @@ Technical SEO is not a ranking-factor checklist or a promise that a technically 
 | [09 — Semantic SEO](../09-Semantic-SEO/README.md) | Entity/concept models, semantic relationships, topical models, and semantic information architecture | Domain 09 defines meaning and models; Domain 10 implements technical representations such as structured data. |
 | Domain 11 — Internal Linking | Internal-link architecture, linking strategy, anchor text, and implementation | Domain 11 owns hyperlink strategy; Domain 10 may diagnose technical accessibility of links and paths. |
 | Domain 13 — International & Local SEO | International, language, regional, and local SEO strategy | Domain 13 owns market/language decisions; Domain 10 may explain bounded implementation such as locale delivery and hreflang. |
-| Domain 14 — SEO Analytics | Organic performance measurement, analysis, and reporting | Domain 10 owns technical diagnostics and monitoring; Domain 14 owns organic outcomes and attribution. |
+| [Domain 14 — SEO Analytics](../14-SEO-Analytics/README.md) | Organic performance measurement, analysis, and reporting | Domain 10 owns technical diagnostics and monitoring; Domain 14 owns organic outcomes and attribution. |
 
 ### Canonical Boundary Rules
 

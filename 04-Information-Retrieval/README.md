@@ -91,7 +91,7 @@ Real systems may combine, repeat, parallelize, or omit parts of this conceptual 
 | **06 — SERP & Search Features** | SERP composition, visible result formats, and search features. | Domain 04 explains retrieval methods that may supply candidates; Domain 06 owns the user-visible result experience. |
 | [09 — Semantic SEO](../09-Semantic-SEO/README.md) | Semantic content architecture, entities, topical relationships, and semantic optimization. | Domain 09 owns semantic SEO strategy and implementation. Domain 04 owns semantic retrieval methods and their technical foundations. |
 | **10 — Technical SEO** | Website-side technical implementation and search accessibility. | Domain 10 owns website implementation. Domain 04 does not prescribe SEO implementation based on a retrieval model. |
-| **14 — SEO Analytics** | SEO measurement, reporting, and business interpretation. | Domain 14 owns site-owner organic performance measurement. Domain 04 owns evaluation of retrieval systems and research test collections. |
+| [**14 — SEO Analytics**](../14-SEO-Analytics/README.md) | SEO measurement, reporting, and business interpretation. | Domain 14 owns site-owner organic performance measurement. Domain 04 owns evaluation of retrieval systems and research test collections. |
 | **16 — AI & Search Evolution** | Broader impact of AI on search products, discovery, and the search ecosystem. | Domain 16 owns the wider AI-search landscape. Domain 04 owns the retrieval methods themselves. |
 | **17 — k41-version** | Experiments, unconventional tactics, and original k41 investigations. | Domain 17 may test retrieval-related hypotheses, but must link to established IR methods and label experimental evidence accurately. |
 

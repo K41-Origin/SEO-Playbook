@@ -48,7 +48,7 @@ This domain owns editorial decisions and workflows. It does not claim ownership 
 | Domain 11 — Internal Linking | Internal-link architecture, strategy, and anchor-text practice | Domain 11 owns internal-link strategy and implementation. Domain 08 may identify editorial relationships or contextual linking needs, but must not recreate the linking framework. |
 | [12 — Off-Page SEO](../12-Off-Page-SEO/README.md) | External references, link earning and acquisition, digital PR, backlink evaluation, and off-site reputation | Domain 08 creates and maintains content assets. Domain 12 owns off-site promotion, external reference opportunities, and earned-media relationships. |
 | Domain 13 — International & Local SEO (planned) | International and local search strategy, targeting, and localization contexts | Domain 13 will own market and locale targeting. Domain 08 may create localized editorial material under those requirements without taking over hreflang, local SEO, or international targeting methodology. |
-| Domain 14 — SEO Analytics (planned) | Organic performance measurement, analysis, reporting, and outcome evaluation | Domain 14 will own measurement and performance interpretation. Domain 08 uses supported findings as editorial inputs but must not present an editorial audit as proof of SEO impact. |
+| [Domain 14 — SEO Analytics](../14-SEO-Analytics/README.md) | Organic performance measurement, analysis, reporting, and outcome evaluation | Domain 14 owns measurement and performance interpretation. Domain 08 uses supported findings as editorial inputs but must not present an editorial audit as proof of SEO impact. |
 | Domain 15 — Advanced SEO (planned) | Advanced SEO subjects defined by its approved architecture | Domain 08 must link to future canonical explanations rather than absorb advanced subjects merely because they affect content. |
 | Domain 16 — AI & Search Evolution (planned) | AI-driven search and the evolution of search experiences | Domain 16 will own search-system evolution. Domain 08 may document editorial implications when supported, without duplicating system-level explanations. |
 | Domain 17 — k41-version (experimental) | Original k41 experiments and unconventional SEO investigations | Domain 08 owns canonical editorial guidance. Unverified tactics and experimental claims remain in Domain 17 until evidence justifies promotion. |
@@ -163,7 +163,7 @@ Only topics whose substantive files exist and have completed the required resear
 - Domain 11 — Internal Linking
 - [12 — Off-Page SEO](../12-Off-Page-SEO/README.md)
 - Domain 13 — International & Local SEO (planned)
-- Domain 14 — SEO Analytics (planned)
+- [Domain 14 — SEO Analytics](../14-SEO-Analytics/README.md)
 - Domain 17 — k41-version (experimental)
 
 ## References

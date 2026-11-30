@@ -33,7 +33,7 @@ Its practitioner focus is the strategic application of language, market, and geo
 | [09 — Semantic SEO](../09-Semantic-SEO/README.md) | Entity identity, semantic relationships, knowledge models, and semantic information architecture | Domain 13 applies business/location context; Domain 09 owns the underlying semantic models and entity relationships. |
 | [10 — Technical SEO](../10-Technical-SEO/README.md) | Technical URL architecture, crawling, indexability, rendering, and implementation QA | Domain 13 defines international and geographic targeting requirements; Domain 10 owns technical realization and validation, including hreflang implementation. |
 | [12 — Off-Page SEO](../12-Off-Page-SEO/README.md) | External link acquisition, digital PR, backlink evaluation, and general off-site reputation | Domain 13 owns local listings, citations, and local review operations; Domain 12 retains general external references and off-site reputation interpretation. |
-| Domain 14 — SEO Analytics | General SEO measurement, attribution, and reporting | Domain 13 identifies relevant local/international performance questions; Domain 14 owns general measurement methods and reporting. |
+| [Domain 14 — SEO Analytics](../14-SEO-Analytics/README.md) | General SEO measurement, attribution, and reporting | Domain 13 identifies relevant local/international performance questions; Domain 14 owns general measurement methods and reporting. |
 
 ### Canonical Boundary Rules
 
