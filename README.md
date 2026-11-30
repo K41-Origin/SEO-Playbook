@@ -121,8 +121,9 @@ Start here, then use each domain index as the canonical entry point for its scop
 - [12 — Off-Page SEO](12-Off-Page-SEO/README.md) — external references, link earning, outreach, digital PR, backlink evaluation, link-risk remediation, and off-site reputation.
 - [13 — International & Local SEO](13-International-and-Local-SEO/README.md) — international market/language targeting, localization strategy, local business visibility, profiles, listings, reviews, and multi-location SEO.
 - [14 — SEO Analytics](14-SEO-Analytics/README.md) — SEO measurement, analytics data quality, organic performance analysis, diagnosis, attribution, reporting, and evaluation.
+- [15 — Advanced SEO](15-Advanced-SEO/README.md) — integrated cross-disciplinary SEO strategy, architecture, enterprise management, scalable systems, systemic risk, and change governance.
 
-Only developed domain indexes are linked here. Domains 15–17 remain part of the approved architecture; their reader-facing indexes will be added as those domains are developed.
+Only developed domain indexes are linked here. Domain 15 has an approved architecture and its first topic is integrated as an initial researched draft. Domains 16–17 remain part of the approved architecture; their reader-facing indexes will be added as those domains are developed.
 
 ## Development Status
 
@@ -134,7 +135,8 @@ Only developed domain indexes are linked here. Domains 15–17 remain part of th
 | Domain 12 — Off-Page SEO | Seven-topic architecture approved; index and seven researched initial drafts are integrated on main. Source correction PR #16, citation-bookkeeping PR #17, deduplication/boundary corrections PRs #19–#21 and #24–#25, and source-precision PR #23 are merged. Relative-link checks, citation bookkeeping, material-claim/source review across all seven topics, all 21 intra-domain pair screenings, and 56 selected cross-domain candidate screenings are recorded in k41-core; exhaustive corpus-wide human semantic review and full external-URL health checking remain open. |
 | Domain 13 — International & Local SEO | Ten-topic architecture and domain index integrated; topics 13.1–13.10 are integrated on public main as initial researched drafts. |
 | Domain 14 — SEO Analytics | Ten-topic architecture and domain index integrated; Topics 14.1–14.10 are integrated as initial researched drafts. Topics 14.1 and 14.2 have received scoped editorial/source-claim reviews to the extent recorded in their development changes. Topics 14.3–14.10 are newly integrated initial researched drafts. |
-| Domains 15–16 | Planned; topic documentation has not yet been developed. |
+| Domain 15 — Advanced SEO | Approved eight-topic architecture; the Domain 15 index and Topic 15.1 are integrated as an initial researched draft. Topics 15.2–15.8 remain planned. |
+| Domain 16 — AI & Search Evolution | Planned; topic documentation has not yet been developed. |
 | Domain 17 — k41-version | Experimental domain defined; topic documentation has not yet been developed. |
 | Publication language | English-only; one canonical document per published topic. |
 | Governance and audit evidence | Maintained centrally in the private k41-core project workspace. |
