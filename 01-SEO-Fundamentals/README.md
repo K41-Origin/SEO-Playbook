@@ -78,5 +78,6 @@ Topics:
 - **01.5 → 01.1–01.4:** SEO Disciplines connects the foundational definition, visibility, ecosystem, and objectives to the specialist workstreams that support them.
 - **01.5 → Domains 07–14:** the discipline framework maps to the specialist subjects of On-Page, Content, Technical, Internal Linking, Off-Page, International & Local SEO, and Analytics.
 - **01.4 → 01.2 and 01.3:** SEO objectives determine which visibility dimensions and ecosystem relationships matter when evaluating results.
+- **01.4 → Domain 14:** 01.4 owns foundational objectives, value-chain framing, and the distinction between attribution and causation. [14.8 — SEO Attribution, Conversion Measurement, and Business Impact](../14-SEO-Analytics/14.8-SEO-Attribution-Conversion-Measurement-and-Business-Impact.md) owns detailed attribution and business-outcome measurement; [14.10 — SEO Measurement, Experimentation, and Causal Evaluation](../14-SEO-Analytics/14.10-SEO-Measurement-Experimentation-and-Causal-Evaluation.md) owns intervention design and causal estimation.
 - **01.2 → 01.4:** visibility metrics provide input for evaluating traffic and business value. Full coverage belongs in 01.4.
 - **01.1 and 01.2 → Domains 02, 06, 10, and 14:** search concepts, SERPs, technical implementation, and analytics connect to the specialist subjects covered by those domains.
