@@ -98,5 +98,5 @@ These official sources are reference starting points for domain research; each s
 | Topic architecture | Ten planned topics across International SEO and Local SEO. |
 | Topic documents | 13.1–13.4 integrated on public `main`; 13.5–13.10 not yet created. No empty topic stubs are maintained. |
 | Global concept integration | Existing cross-domain concepts are mapped in the k41-core registry; new concept IDs remain subject to topic-level and cross-domain review. |
-| Research and source verification | Initial primary-source research and claim-level citations added to 13.1–13.3; 13.4 initial researched draft with five primary-source references; exhaustive claim-to-source entailment remains outside this initial draft review. |
+| Research and source verification | Initial primary-source research and claim-level citations added to 13.1–13.4; topic 13.4 includes five primary-source references; exhaustive claim-to-source entailment remains outside this initial draft review. |
 | Domain knowledge map | Architecture baseline with 13.1–13.4 topic-level coverage recorded on public `main`; 13.5–13.10 remain unassessed. |
