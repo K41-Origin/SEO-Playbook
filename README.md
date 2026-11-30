@@ -123,6 +123,7 @@ Start here, then use each domain index as the canonical entry point for its scop
 - [14 — SEO Analytics](14-SEO-Analytics/README.md) — SEO measurement, analytics data quality, organic performance analysis, diagnosis, attribution, reporting, and evaluation.
 
 Only developed domain indexes are linked here. Domains 15–17 remain part of the approved architecture; their reader-facing indexes will be added as those domains are developed.
+
 ## Development Status
 
 | Area | Status |
@@ -132,7 +133,7 @@ Only developed domain indexes are linked here. Domains 15–17 remain part of th
 | Domain 11 — Internal Linking | Eight approved topic drafts are integrated. The comprehensive review and follow-up deduplication QA are recorded in k41-core; exhaustive all-pairs semantic and corpus-wide source verification remain separate follow-up work. |
 | Domain 12 — Off-Page SEO | Seven-topic architecture approved; index and seven researched initial drafts are integrated on main. Source correction PR #16, citation-bookkeeping PR #17, deduplication/boundary corrections PRs #19–#21 and #24–#25, and source-precision PR #23 are merged. Relative-link checks, citation bookkeeping, material-claim/source review across all seven topics, all 21 intra-domain pair screenings, and 56 selected cross-domain candidate screenings are recorded in k41-core; exhaustive corpus-wide human semantic review and full external-URL health checking remain open. |
 | Domain 13 — International & Local SEO | Ten-topic architecture and domain index integrated; topics 13.1–13.10 are integrated on public main as initial researched drafts. |
-| Domain 14 — SEO Analytics | Ten-topic architecture and domain index integrated; Topic 14.1 is included as an initial researched draft in the current development change; Topics 14.2–14.10 have not yet been developed. |
+| Domain 14 — SEO Analytics | Ten-topic architecture and domain index integrated; Topics 14.1 and 14.2 are integrated as researched drafts. Topic 14.1 has received an editorial, source-claim, and boundary review to the scope recorded in the development change. Topics 14.3–14.10 have not yet been developed. |
 | Domains 15–16 | Planned; topic documentation has not yet been developed. |
 | Domain 17 — k41-version | Experimental domain defined; topic documentation has not yet been developed. |
 | Publication language | English-only; one canonical document per published topic. |

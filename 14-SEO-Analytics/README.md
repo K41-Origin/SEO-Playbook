@@ -1,6 +1,6 @@
 # Domain 14 — SEO Analytics
 
-**Status:** Approved ten-topic architecture; Topic 14.1 is included as an initial researched draft in the current development change.  
+**Status:** Approved ten-topic architecture; Topics 14.1 and 14.2 are integrated as researched drafts. Topic 14.1 has received an editorial, source-claim, and boundary review to the scope recorded in the development change; Topic 14.2 is an initial researched draft. Topics 14.3–14.10 have not been developed.  
 **Domain role:** General SEO performance measurement, analytics, interpretation, diagnosis, attribution, reporting, and evaluation.
 
 ## Domain Purpose
@@ -69,14 +69,14 @@ It connects the outputs of specialist SEO disciplines to observable search, webs
 
 ## Domain Structure
 
-The approved initial architecture contains ten topics in four learning groups. Topic 14.1 is included as an initial researched draft; Topics 14.2–14.10 have not been developed. Topic pages are created individually; no empty topic stubs are maintained.
+The approved initial architecture contains ten topics in four learning groups. Topics are created individually; no empty topic stubs are maintained.
 
 ### Group A — SEO Analytics Foundations
 
 | Topic | Title | Primary explanatory responsibility |
 |---|---|---|
-| [14.1](14.1-SEO-Analytics-Fundamentals-and-Measurement-Principles.md) | SEO Analytics Fundamentals and Measurement Principles | Defines SEO analytics, measurement objectives, measurement principles, analytical scope, and the distinction between measurement, analysis, diagnosis, and evaluation. |
-| 14.2 | SEO Metrics, KPIs, and Measurement Frameworks | Explains metric definitions, KPI selection, leading and lagging indicators, operational definitions, measurement frameworks, and alignment between objectives and indicators. |
+| [14.1](14.1-SEO-Analytics-Fundamentals-and-Measurement-Principles.md) | SEO Analytics Fundamentals and Measurement Principles | Defines SEO analytics, measurement objectives, measurement principles, analytical scope, and the distinction between measurement, analysis, diagnosis, and evaluation. The current draft has undergone an editorial, source-claim, and boundary review to the scope recorded in the development change. |
+| [14.2](14.2-SEO-Metrics-KPIs-and-Measurement-Frameworks.md) | SEO Metrics, KPIs, and Measurement Frameworks | Defines metric and indicator vocabulary; explains operational metric specifications, metric families, derived rates, KPI selection, indicator roles, and objective-to-measurement frameworks. Integrated as an initial researched draft. |
 | 14.3 | SEO Analytics Data Sources, Instrumentation, and Data Quality | Explains analytics data-source roles, instrumentation concepts, collection and configuration considerations, validation, data quality, discrepancies, sampling, governance, and reliability. |
 
 ### Group B — Organic Search Performance Analysis
@@ -129,7 +129,7 @@ Domain 14 is the general measurement and interpretation layer connecting special
 | Domain 05 — Keyword & Search Intent | Research outputs, query groups, intent classifications, and opportunity context | Ongoing observed query and landing-page performance |
 | Domain 06 — SERP & Search Features | Search-result formats and known presentation changes | Analysis of measurable visibility and interaction changes |
 | Domains 07–08 — On-Page and Content SEO | Page/content changes and editorial context | Performance evaluation of affected pages and content groups |
-| Domain 09 — Semantic SEO | Existing entity/topic models where meaningful | Performance segmentation using those models when data supports it |
+| Domain 09 — Semantic SEO | Existing entity/topic models where meaningful | Performance segmentation using those models when data supports them |
 | Domain 10 — Technical SEO | Technical diagnostics and implementation changes | Organic-performance context and outcome evaluation |
 | Domain 11 — Internal Linking | Link-architecture changes and audit findings | Evaluation of related page/organic outcomes |
 | Domain 12 — Off-Page SEO | Link, PR, and off-site activity context | Broader organic and business outcome analysis |
@@ -138,12 +138,12 @@ Domain 14 is the general measurement and interpretation layer connecting special
 
 ## Global Concept Registry
 
-The architecture reuses the existing registry anchor **GC-031** for Domain 14's general advanced SEO analytics and reporting scope. Its registry status remains provisional until topic content exists and the canonical ownership can be reassessed against the developed corpus. No new global concept IDs are created by this architecture approval.
+The architecture reuses the existing registry anchor **GC-031** for Domain 14's general advanced SEO analytics and reporting scope. Its registry status remains provisional until topic content exists and the canonical ownership can be reassessed against the developed corpus. No new global concept IDs are created by this architecture approval or by the current topic drafts.
 
 ## Development Sequence
 
-**Topic 14.1 — SEO Analytics Fundamentals and Measurement Principles** is the first development unit and is included in the current change as an initial researched draft. It establishes the shared measurement vocabulary for subsequent topics. Each topic must be researched, sourced, and reviewed independently under the SEO-Playbook governance rules.
+Topics 14.1 and 14.2 establish the shared measurement vocabulary and KPI/metric design framework for subsequent topics. Each topic must be researched, sourced, and reviewed independently under the SEO-Playbook governance rules. Integration as a researched draft does not imply exhaustive claim verification or final editorial approval.
 
 ---
 
-*This index defines the approved Domain 14 architecture and links the initial Topic 14.1 draft. It does not imply that the remaining nine topic pages have been authored or that the current draft has completed independent claim-level source verification.*
+*This index defines the approved Domain 14 architecture and links only topic pages that exist. Topics 14.3–14.10 remain planned and have not been developed.*
