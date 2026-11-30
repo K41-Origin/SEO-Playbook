@@ -1,6 +1,6 @@
 # Domain 13 — International & Local SEO
 
-**Status:** Approved 10-topic architecture; topics 13.1–13.8 are integrated on public `main`; Topic 13.9 is an initial researched draft on its development branch; Topic 13.10 remains undeveloped.  
+**Status:** Approved 10-topic architecture; topics 13.1–13.9 are integrated on public `main`; Topic 13.10 remains undeveloped.  
 **Domain role:** Geographic, language, regional, and local-search strategy for websites and businesses.
 
 ## Domain Purpose
@@ -96,7 +96,7 @@ These official sources are reference starting points for domain research; each s
 |---|---|
 | Domain scope and ownership | Approved 10-topic architecture; documented in this index. |
 | Topic architecture | Ten planned topics across International SEO and Local SEO. |
-| Topic documents | 13.1–13.8 integrated on public `main`; 13.9 is an initial researched draft on the development branch; 13.10 has not yet been created. No empty topic stubs are maintained. |
+| Topic documents | 13.1–13.9 integrated on public `main`; 13.10 has not yet been created. No empty topic stubs are maintained. |
 | Global concept integration | Existing cross-domain concepts are mapped in the k41-core registry; new concept IDs remain subject to topic-level and cross-domain review. |
-| Research and source verification | Topics 13.1–13.8 are integrated on public `main`. Topic 13.9 is an initial researched draft with six primary/platform-policy references; the cited Google, FTC, and Yelp materials were opened and inspected, but exhaustive claim-to-source entailment and current Yelp-policy revalidation remain outstanding. |
-| Domain knowledge map | Topics 13.1–13.8 mapped at initial topic-inventory level on public `main`; Topic 13.9 mapped at initial topic-inventory level on the control-plane development branch; Topic 13.10 remains unassessed. |
+| Research and source verification | Topics 13.1–13.9 are integrated on public `main`. Topic 13.9 has six primary/platform-policy references; the cited Google, FTC, and Yelp materials were opened and inspected, but exhaustive claim-to-source entailment and current Yelp-policy revalidation remain outstanding. |
+| Domain knowledge map | Topics 13.1–13.9 mapped at initial topic-inventory level on public `main`; Topic 13.10 remains unassessed. |
