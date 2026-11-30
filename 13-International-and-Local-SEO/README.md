@@ -1,6 +1,6 @@
 # Domain 13 — International & Local SEO
 
-**Status:** Approved 10-topic architecture; topics 13.1–13.8 are integrated on public `main`; topics 13.9–13.10 remain undeveloped.  
+**Status:** Approved 10-topic architecture; topics 13.1–13.8 are integrated on public `main`; Topic 13.9 is an initial researched draft on its development branch; Topic 13.10 remains undeveloped.  
 **Domain role:** Geographic, language, regional, and local-search strategy for websites and businesses.
 
 ## Domain Purpose
@@ -67,7 +67,7 @@ The approved initial architecture contains ten topics. Topic titles and scopes b
 | [13.6](13.6-Local-Search-Strategy-and-Geographic-Targeting.md) | Local Search Strategy and Geographic Targeting | Covers local audience and service-area strategy, geographic targeting decisions, and the application of local search research without duplicating Domain 05 methods. |
 | [13.7](13.7-Google-Business-Profile-and-Local-Business-Presence.md) | Google Business Profile and Local Business Presence | Covers eligibility, accurate business representation, profile setup and verification, access governance, policy compliance, and ongoing profile maintenance. |
 | [13.8](13.8-Local-Business-Listings-Citations-and-Information-Consistency.md) | Local Business Listings, Citations, and Information Consistency | Covers local directories and listings, citation practice, business-information consistency, and the limits of NAP-focused claims. |
-| 13.9 | Local Reviews and Reputation Management | Covers legitimate review acquisition, monitoring, response, operational governance, and platform-policy boundaries for local reviews. |
+| [13.9](13.9-Local-Reviews-and-Reputation-Management.md) | Local Reviews and Reputation Management | Covers legitimate review acquisition, monitoring, response, operational governance, and platform-policy boundaries for local reviews. |
 | 13.10 | Multi-Location SEO and Location-Page Strategy | Covers multi-location and service-area business models, location architecture, location-page purpose and quality, and geographic content planning at scale. |
 
 ## Cross-Domain Relationships
@@ -96,7 +96,7 @@ These official sources are reference starting points for domain research; each s
 |---|---|
 | Domain scope and ownership | Approved 10-topic architecture; documented in this index. |
 | Topic architecture | Ten planned topics across International SEO and Local SEO. |
-| Topic documents | 13.1–13.8 integrated on public `main`; 13.9–13.10 not yet created. No empty topic stubs are maintained. |
+| Topic documents | 13.1–13.8 integrated on public `main`; 13.9 is an initial researched draft on the development branch; 13.10 has not yet been created. No empty topic stubs are maintained. |
 | Global concept integration | Existing cross-domain concepts are mapped in the k41-core registry; new concept IDs remain subject to topic-level and cross-domain review. |
-| Research and source verification | Initial primary-source research and claim-level citations added to 13.1–13.4; topic 13.4 includes five primary-source references. Topic 13.5 is integrated on public `main` with five primary-source references; Topic 13.6 is integrated on public `main` with four official Google Business Profile references; Topic 13.7 is integrated on public `main` with nine official Google Business Profile references. Topic 13.8 is an initial researched draft with six official platform references; citation bookkeeping was checked, but exhaustive claim-to-source entailment remains outside this initial review. |
-| Domain knowledge map | Topics 13.1–13.8 mapped at initial topic-inventory level on public `main`; topics 13.9–13.10 remain unassessed. |
+| Research and source verification | Topics 13.1–13.8 are integrated on public `main`. Topic 13.9 is an initial researched draft with six primary/platform-policy references; the cited Google, FTC, and Yelp materials were opened and inspected, but exhaustive claim-to-source entailment and current Yelp-policy revalidation remain outstanding. |
+| Domain knowledge map | Topics 13.1–13.8 mapped at initial topic-inventory level on public `main`; Topic 13.9 is not yet mapped in the control plane; Topic 13.10 remains unassessed. |
