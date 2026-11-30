@@ -1,6 +1,6 @@
 # Domain 14 — SEO Analytics
 
-**Status:** Approved ten-topic architecture; Topics 14.1–14.8 are integrated as initial researched drafts. Topics 14.1 and 14.2 have received scoped editorial/source-claim reviews to the extent recorded in their development changes. Topics 14.3–14.8 are newly integrated initial researched drafts. Topics 14.9–14.10 have not been developed.  
+**Status:** Approved ten-topic architecture; Topics 14.1–14.9 are integrated as initial researched drafts. Topics 14.1 and 14.2 have received scoped editorial/source-claim reviews to the extent recorded in their development changes. Topics 14.3–14.9 are newly integrated initial researched drafts. Topic 14.10 has not been developed.  
 **Domain role:** General SEO performance measurement, analytics, interpretation, diagnosis, attribution, reporting, and evaluation.
 
 ## Domain Purpose
@@ -98,7 +98,7 @@ The approved initial architecture contains ten topics in four learning groups. T
 
 | Topic | Title | Primary explanatory responsibility |
 |---|---|---|
-| 14.9 | SEO Reporting, Dashboards, and Data Visualization | Explains reporting objectives, audience-oriented reporting, dashboard design, visualization choices, metric context, narrative, and communication of uncertainty. |
+| [14.9](14.9-SEO-Reporting-Dashboards-and-Data-Visualization.md) | SEO Reporting, Dashboards, and Data Visualization | Explains reporting objectives, audience-oriented reporting, dashboard design, visualization choices, metric context, narrative, accessibility, and communication of uncertainty. Integrated as an initial researched draft. |
 | 14.10 | SEO Measurement, Experimentation, and Causal Evaluation | Explains baselines, intervention evaluation, experiment design for website-owner SEO changes, comparison methods, causal inference fundamentals, confounding, uncertainty, and evaluation limitations. |
 
 ## Topic Dependencies and Learning Relationships
@@ -146,4 +146,4 @@ Topics 14.1 and 14.2 establish the shared measurement vocabulary and KPI/metric 
 
 ---
 
-*This index defines the approved Domain 14 architecture and links only topic pages that exist. Topics 14.1–14.8 are integrated as initial researched drafts; Topics 14.9–14.10 remain planned and have not been developed.*
+*This index defines the approved Domain 14 architecture and links only topic pages that exist. Topics 14.1–14.9 are integrated as initial researched drafts; Topic 14.10 remains planned and has not been developed.*
