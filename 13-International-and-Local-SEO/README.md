@@ -65,7 +65,7 @@ The approved initial architecture contains ten topics. Topic titles and scopes b
 |---|---|---|
 | [13.5](13.5-Local-SEO-Fundamentals-and-Geographic-Business-Visibility.md) | Local SEO Fundamentals and Geographic Business Visibility | Defines local SEO, local business visibility, geographic relevance, and the main local-search surfaces and practitioner responsibilities. |
 | [13.6](13.6-Local-Search-Strategy-and-Geographic-Targeting.md) | Local Search Strategy and Geographic Targeting | Covers local audience and service-area strategy, geographic targeting decisions, and the application of local search research without duplicating Domain 05 methods. |
-| 13.7 | Google Business Profile and Local Business Presence | Covers eligibility, business representation, profile configuration and governance, and the management of a business's presence in Google Business Profile. |
+| [13.7](13.7-Google-Business-Profile-and-Local-Business-Presence.md) | Google Business Profile and Local Business Presence | Covers eligibility, accurate business representation, profile setup and verification, access governance, policy compliance, and ongoing profile maintenance. |
 | 13.8 | Local Business Listings, Citations, and Information Consistency | Covers local directories and listings, citation practice, business-information consistency, and the limits of NAP-focused claims. |
 | 13.9 | Local Reviews and Reputation Management | Covers legitimate review acquisition, monitoring, response, operational governance, and platform-policy boundaries for local reviews. |
 | 13.10 | Multi-Location SEO and Location-Page Strategy | Covers multi-location and service-area business models, location architecture, location-page purpose and quality, and geographic content planning at scale. |
