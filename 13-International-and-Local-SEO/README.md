@@ -1,6 +1,6 @@
 # Domain 13 — International & Local SEO
 
-**Status:** Approved 10-topic architecture; topics 13.1–13.9 are integrated on public `main`; Topic 13.10 remains undeveloped.  
+**Status:** Approved 10-topic architecture; topics 13.1–13.9 are integrated on public `main`; Topic 13.10 is an initial researched draft on its development branch.  
 **Domain role:** Geographic, language, regional, and local-search strategy for websites and businesses.
 
 ## Domain Purpose
@@ -68,7 +68,7 @@ The approved initial architecture contains ten topics. Topic titles and scopes b
 | [13.7](13.7-Google-Business-Profile-and-Local-Business-Presence.md) | Google Business Profile and Local Business Presence | Covers eligibility, accurate business representation, profile setup and verification, access governance, policy compliance, and ongoing profile maintenance. |
 | [13.8](13.8-Local-Business-Listings-Citations-and-Information-Consistency.md) | Local Business Listings, Citations, and Information Consistency | Covers local directories and listings, citation practice, business-information consistency, and the limits of NAP-focused claims. |
 | [13.9](13.9-Local-Reviews-and-Reputation-Management.md) | Local Reviews and Reputation Management | Covers legitimate review acquisition, monitoring, response, operational governance, and platform-policy boundaries for local reviews. |
-| 13.10 | Multi-Location SEO and Location-Page Strategy | Covers multi-location and service-area business models, location architecture, location-page purpose and quality, and geographic content planning at scale. |
+| [13.10](13.10-Multi-Location-SEO-and-Location-Page-Strategy.md) | Multi-Location SEO and Location-Page Strategy | Covers multi-location and service-area business models, location portfolio governance, location architecture, location-page purpose and quality, and geographic content planning at scale. |
 
 ## Cross-Domain Relationships
 
@@ -96,7 +96,7 @@ These official sources are reference starting points for domain research; each s
 |---|---|
 | Domain scope and ownership | Approved 10-topic architecture; documented in this index. |
 | Topic architecture | Ten planned topics across International SEO and Local SEO. |
-| Topic documents | 13.1–13.9 integrated on public `main`; 13.10 has not yet been created. No empty topic stubs are maintained. |
+| Topic documents | 13.1–13.9 integrated on public `main`; 13.10 is an initial researched draft on the development branch. No empty topic stubs are maintained. |
 | Global concept integration | Existing cross-domain concepts are mapped in the k41-core registry; new concept IDs remain subject to topic-level and cross-domain review. |
 | Research and source verification | Topics 13.1–13.9 are integrated on public `main`. Topic 13.9 has six primary/platform-policy references; the cited Google, FTC, and Yelp materials were opened and inspected, but exhaustive claim-to-source entailment and current Yelp-policy revalidation remain outstanding. |
-| Domain knowledge map | Topics 13.1–13.9 mapped at initial topic-inventory level on public `main`; Topic 13.10 remains unassessed. |
+| Domain knowledge map | Topics 13.1–13.9 mapped at initial topic-inventory level on public `main`; Topic 13.10 is mapped at initial topic-inventory level on its development branch. |
