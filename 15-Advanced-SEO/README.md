@@ -1,6 +1,6 @@
 # Domain 15 — Advanced SEO
 
-**Status:** Approved eight-topic architecture; Topic 15.1 is integrated as an initial researched draft. Topics 15.2–15.8 remain planned and do not yet have public topic pages.  
+**Status:** Approved eight-topic architecture; Topics 15.1 and 15.2 are integrated as initial researched drafts. Topics 15.3–15.8 remain planned and do not yet have public topic pages.  
 **Domain role:** Integrated cross-disciplinary SEO strategy, architecture, enterprise management, scalable systems, systemic risk, and change governance.
 
 ## Domain Purpose
