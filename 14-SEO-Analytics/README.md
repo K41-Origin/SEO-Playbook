@@ -51,6 +51,7 @@ It connects the outputs of specialist SEO disciplines to observable search, webs
 | [11 — Internal Linking](../11-Internal-Linking/README.md) | Internal-link architecture, strategy, auditing, and maintenance | Domain 11 owns link-graph and internal-link analysis; Domain 14 evaluates relevant SEO outcomes of linking interventions. |
 | [12 — Off-Page SEO](../12-Off-Page-SEO/README.md) | External references, link acquisition, digital PR, backlink evaluation, and off-site reputation | Domain 12 owns activity-specific off-page evaluation; Domain 14 analyzes broader organic and business outcomes using appropriate evidence. |
 | [13 — International & Local SEO](../13-International-and-Local-SEO/README.md) | Geographic, language, regional, and local-search strategy | Domain 13 owns market and local strategy; Domain 14 owns general measurement methods applied to geographic, language, and location segments. |
+| Domain 16 — AI & Search Evolution | AI-driven search systems, experiences, and broader search evolution | Domain 16 owns the explanation of emerging search systems and experiences; Domain 14 owns measurement methods for observable visibility, referral, and outcome data where reliable evidence is available. |
 | Domain 17 — k41-version | Experimental SEO tactics and unconventional strategy investigations | Domain 17 owns the experimental tactic or strategy being investigated; Domain 14 explains measurement design and evaluation principles where relevant. |
 
 ### Canonical Boundary Rules
@@ -133,6 +134,7 @@ Domain 14 is the general measurement and interpretation layer connecting special
 | Domain 11 — Internal Linking | Link-architecture changes and audit findings | Evaluation of related page/organic outcomes |
 | Domain 12 — Off-Page SEO | Link, PR, and off-site activity context | Broader organic and business outcome analysis |
 | Domain 13 — International & Local SEO | Market, language, country, region, and location strategy | Comparable geographic and language-level measurement where data permits |
+| Domain 16 — AI & Search Evolution | Emerging AI-driven search systems and experiences | Measurement of observable AI-search visibility, referral, and outcomes where data is exposed and reliable |
 
 ## Global Concept Registry
 
