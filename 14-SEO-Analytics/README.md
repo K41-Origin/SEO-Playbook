@@ -1,6 +1,6 @@
 # Domain 14 — SEO Analytics
 
-**Status:** Approved ten-topic architecture; Topics 14.1 and 14.2 are integrated as researched drafts. Topic 14.1 has received an editorial, source-claim, and boundary review to the scope recorded in the development change; Topic 14.2 is an initial researched draft. Topics 14.3–14.10 have not been developed.  
+**Status:** Approved ten-topic architecture; Topics 14.1–14.3 are integrated as initial researched drafts. Topics 14.1 and 14.2 have received scoped editorial/source-claim reviews to the extent recorded in their development changes. Topic 14.3 is newly integrated as an initial researched draft. Topics 14.4–14.10 have not been developed.  
 **Domain role:** General SEO performance measurement, analytics, interpretation, diagnosis, attribution, reporting, and evaluation.
 
 ## Domain Purpose
@@ -77,7 +77,7 @@ The approved initial architecture contains ten topics in four learning groups. T
 |---|---|---|
 | [14.1](14.1-SEO-Analytics-Fundamentals-and-Measurement-Principles.md) | SEO Analytics Fundamentals and Measurement Principles | Defines SEO analytics, measurement objectives, measurement principles, analytical scope, and the distinction between measurement, analysis, diagnosis, and evaluation. The current draft has undergone an editorial, source-claim, and boundary review to the scope recorded in the development change. |
 | [14.2](14.2-SEO-Metrics-KPIs-and-Measurement-Frameworks.md) | SEO Metrics, KPIs, and Measurement Frameworks | Defines metric and indicator vocabulary; explains operational metric specifications, metric families, derived rates, KPI selection, indicator roles, and objective-to-measurement frameworks. Integrated as an initial researched draft. |
-| 14.3 | SEO Analytics Data Sources, Instrumentation, and Data Quality | Explains analytics data-source roles, instrumentation concepts, collection and configuration considerations, validation, data quality, discrepancies, sampling, governance, and reliability. |
+| [14.3](14.3-SEO-Analytics-Data-Sources-Instrumentation-and-Data-Quality.md) | SEO Analytics Data Sources, Instrumentation, and Data Quality | Explains analytics data-source roles, instrumentation concepts, collection and configuration considerations, validation, data quality, discrepancies, sampling, governance, and reliability. Integrated as an initial researched draft. |
 
 ### Group B — Organic Search Performance Analysis
 
@@ -146,4 +146,4 @@ Topics 14.1 and 14.2 establish the shared measurement vocabulary and KPI/metric 
 
 ---
 
-*This index defines the approved Domain 14 architecture and links only topic pages that exist. Topics 14.3–14.10 remain planned and have not been developed.*
+*This index defines the approved Domain 14 architecture and links only topic pages that exist. Topics 14.1–14.3 are integrated as initial researched drafts; Topics 14.4–14.10 remain planned and have not been developed.*
