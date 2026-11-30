@@ -83,7 +83,7 @@ The approved initial architecture contains ten topics in four learning groups. T
 
 | Topic | Title | Primary explanatory responsibility |
 |---|---|---|
-| 14.4 | Google Search Console and Search Performance Analysis | Explains Search Console performance data, query/page/device/country dimensions, impressions, clicks, CTR, position, report interpretation, and product-specific data limitations. |
+| [14.4](14.4-Google-Search-Console-and-Search-Performance-Analysis.md) | Google Search Console and Search Performance Analysis | Explains Search Console performance data, query/page/device/country dimensions, impressions, clicks, CTR, position, aggregation, report interpretation, extraction methods, and product-specific data limitations. Integrated as an initial researched draft. |
 | 14.5 | Organic Traffic Analytics and User Behavior Analysis | Explains organic acquisition and post-click behavior using web analytics data, including landing pages, sessions/users, engagement, event observations, and interpretation limits. |
 | 14.6 | SEO Performance Segmentation, Trend Analysis, and Benchmarking | Explains analytical segmentation, time-series and period comparisons, cohort/group analysis where appropriate, seasonality, baselines, and responsible benchmarking. |
 
