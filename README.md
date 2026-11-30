@@ -119,6 +119,7 @@ Start here, then use each domain index as the canonical entry point for its scop
 - [10 — Technical SEO](10-Technical-SEO/README.md) — website architecture, crawlability, indexability, rendering, performance, structured data, diagnostics, and technical QA.
 - [11 — Internal Linking](11-Internal-Linking/README.md) — internal-link architecture, navigation, contextual links, strategy, auditing, and maintenance.
 - [12 — Off-Page SEO](12-Off-Page-SEO/README.md) — external references, link earning, outreach, digital PR, backlink evaluation, link-risk remediation, and off-site reputation.
+- [13 — International & Local SEO](13-International-and-Local-SEO/README.md) — international market/language targeting, localization strategy, local business visibility, profiles, listings, reviews, and multi-location SEO.
 
 Only published domain indexes are linked here. Domains 13–17 remain part of the approved architecture; their reader-facing indexes will be added when those domains are developed.
 ## Development Status
