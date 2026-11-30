@@ -146,4 +146,4 @@ Topics 14.1 and 14.2 establish the shared measurement vocabulary and KPI/metric 
 
 ---
 
-*This index defines the approved Domain 14 architecture and links only topic pages that exist. Topics 14.1–14.3 are integrated as initial researched drafts; Topics 14.4–14.10 remain planned and have not been developed.*
+*This index defines the approved Domain 14 architecture and links only topic pages that exist. Topics 14.1–14.4 are integrated as initial researched drafts; Topics 14.5–14.10 remain planned and have not been developed.*
