@@ -1,6 +1,6 @@
 # Domain 13 — International & Local SEO
 
-**Status:** Approved 10-topic architecture; topics 13.1–13.3 are integrated on public `main`; topic 13.4 is an initial researched draft on the current development branch; topics 13.5–13.10 have not yet been developed.  
+**Status:** Approved 10-topic architecture; topics 13.1–13.4 are integrated on public `main`; topics 13.5–13.10 have not yet been developed.  
 **Domain role:** Geographic, language, regional, and local-search strategy for websites and businesses.
 
 ## Domain Purpose
@@ -96,7 +96,7 @@ These official sources are reference starting points for domain research; each s
 |---|---|
 | Domain scope and ownership | Approved 10-topic architecture; documented in this index. |
 | Topic architecture | Ten planned topics across International SEO and Local SEO. |
-| Topic documents | 13.1–13.3 integrated on public `main`; 13.4 initial researched draft on current development branch; 13.5–13.10 not yet created. No empty topic stubs are maintained. |
+| Topic documents | 13.1–13.4 integrated on public `main`; 13.5–13.10 not yet created. No empty topic stubs are maintained. |
 | Global concept integration | Existing cross-domain concepts are mapped in the k41-core registry; new concept IDs remain subject to topic-level and cross-domain review. |
 | Research and source verification | Initial primary-source research and claim-level citations added to 13.1–13.3; 13.4 initial researched draft with five primary-source references; exhaustive claim-to-source entailment remains outside this initial draft review. |
-| Domain knowledge map | Architecture baseline with 13.1–13.3 topic-level coverage recorded; 13.4 mapped at initial topic-inventory level on development branch; 13.5–13.10 remain unassessed. |
+| Domain knowledge map | Architecture baseline with 13.1–13.4 topic-level coverage recorded on public `main`; 13.5–13.10 remain unassessed. |
