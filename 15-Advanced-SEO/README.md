@@ -60,7 +60,7 @@ The approved architecture contains eight topics in four groups. Only topics that
 | Topic | Canonical title | Primary explanatory responsibility |
 |---|---|---|
 | [15.1](15.1-Advanced-SEO-Strategy-and-Cross-Disciplinary-Planning.md) | Advanced SEO Strategy and Cross-Disciplinary Planning | Connect organizational objectives and business context to strategic diagnosis, explicit SEO choices, coordinated specialist contributions, dependencies, sequencing, planning horizons, and adaptation. |
-| 15.2 | Cross-Disciplinary SEO Architecture and Systems Integration *(planned)* | Define the conceptual reference architecture connecting content, semantic, technical, internal-link, off-page, and measurement systems; explain interfaces, shared constraints, dependencies, and trade-offs. |
+| [15.2](15.2-Cross-Disciplinary-SEO-Architecture-and-Systems-Integration.md) | Cross-Disciplinary SEO Architecture and Systems Integration | Defines the conceptual reference architecture connecting content, semantic, technical, internal-link, off-page, and measurement capabilities; explains system boundaries, interfaces, shared constraints, dependencies, architecture views, and trade-offs. |
 
 ### Group B — Enterprise SEO Management and Operations
 
@@ -106,7 +106,7 @@ These are conceptual dependencies, not a mandatory linear curriculum.
 
 ## Development Status
 
-Topic 15.1 is an initial researched draft, not an independently peer-reviewed or fully certified final document. Its sources, strategic-framework adaptations, cross-domain boundaries, citations, and internal navigation require review. Topics 15.2–15.8 remain planned.
+Topics 15.1 and 15.2 are integrated as initial researched drafts. Their source claims, editorial quality, cross-domain boundaries, and internal navigation require topic-level review; integration does not imply independent peer review or full claim-to-source certification. Topics 15.3–15.8 remain planned.
 
 ---
 
