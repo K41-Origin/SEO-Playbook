@@ -1,6 +1,6 @@
 # Domain 14 — SEO Analytics
 
-**Status:** Approved ten-topic architecture; Topics 14.1–14.7 are integrated as initial researched drafts. Topics 14.1 and 14.2 have received scoped editorial/source-claim reviews to the extent recorded in their development changes. Topics 14.3–14.7 are newly integrated initial researched drafts. Topics 14.8–14.10 have not been developed.  
+**Status:** Approved ten-topic architecture; Topics 14.1–14.8 are integrated as initial researched drafts. Topics 14.1 and 14.2 have received scoped editorial/source-claim reviews to the extent recorded in their development changes. Topics 14.3–14.8 are newly integrated initial researched drafts. Topics 14.9–14.10 have not been developed.  
 **Domain role:** General SEO performance measurement, analytics, interpretation, diagnosis, attribution, reporting, and evaluation.
 
 ## Domain Purpose
@@ -92,7 +92,7 @@ The approved initial architecture contains ten topics in four learning groups. T
 | Topic | Title | Primary explanatory responsibility |
 |---|---|---|
 | [14.7](14.7-SEO-Performance-Diagnosis-and-Anomaly-Analysis.md) | SEO Performance Diagnosis and Anomaly Analysis | Explains systematic investigation of performance changes and anomalies, hypothesis generation, evidence triangulation, contributing factors, and cross-domain diagnostic handoffs. Integrated as an initial researched draft. |
-| 14.8 | SEO Attribution, Conversion Measurement, and Business Impact | Explains conversion measurement, attribution models and assumptions, organic contribution, revenue/value analysis, business outcomes, and the limits of causal interpretation. |
+| [14.8](14.8-SEO-Attribution-Conversion-Measurement-and-Business-Impact.md) | SEO Attribution, Conversion Measurement, and Business Impact | Explains conversion measurement, attribution models and assumptions, organic contribution, revenue/value analysis, business outcomes, and the limits of causal interpretation. Integrated as an initial researched draft. |
 
 ### Group D — SEO Reporting and Performance Evaluation
 
@@ -146,4 +146,4 @@ Topics 14.1 and 14.2 establish the shared measurement vocabulary and KPI/metric 
 
 ---
 
-*This index defines the approved Domain 14 architecture and links only topic pages that exist. Topics 14.1–14.7 are integrated as initial researched drafts; Topics 14.8–14.10 remain planned and have not been developed.*
+*This index defines the approved Domain 14 architecture and links only topic pages that exist. Topics 14.1–14.8 are integrated as initial researched drafts; Topics 14.9–14.10 remain planned and have not been developed.*
