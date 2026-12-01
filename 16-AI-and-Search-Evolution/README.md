@@ -55,7 +55,7 @@ The approved architecture contains eight topics in four groups. Only existing to
 | Topic | Title | Primary responsibility | Status |
 |---|---|---|---|
 | [16.3](16.3-Conversational-Multimodal-and-Agentic-Search-Evolution.md) | Conversational, Multimodal, and Agentic Search Evolution | Interaction paradigms and evolving discovery behaviors | Integrated — initial researched draft |
-| 16.4 | AI-Mediated Information Discovery and Search Ecosystem Transformation | Ecosystem structure, mediation, platform relationships, and information distribution | Planned |
+| [16.4](16.4-AI-Mediated-Information-Discovery-and-Search-Ecosystem-Transformation.md) | AI-Mediated Information Discovery and Search Ecosystem Transformation | Ecosystem structure, mediation, platform relationships, and information distribution | Integrated — initial researched draft |
 
 ### Group C — AI Search Visibility and Publisher Implications
 
