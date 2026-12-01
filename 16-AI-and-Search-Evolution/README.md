@@ -1,6 +1,6 @@
 # Domain 16 — AI & Search Evolution
 
-**Status:** Approved eight-topic architecture; Topic 16.1 is integrated as an initial researched draft. Topics 16.2–16.8 remain planned and are not linked until their public files exist.
+**Status:** Approved eight-topic architecture; Topics 16.1 and 16.2 are integrated as initial researched drafts. Topics 16.3–16.8 remain planned and are not linked until their public files exist.
 
 ## Domain Purpose
 
