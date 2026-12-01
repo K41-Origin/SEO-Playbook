@@ -1,6 +1,6 @@
 # Domain 16 — AI & Search Evolution
 
-**Status:** Approved eight-topic architecture; Topics 16.1–16.5 are integrated as initial researched drafts. Topics 16.6–16.8 remain planned and are not linked until their public files exist.
+**Status:** Approved eight-topic architecture; Topics 16.1–16.5 are integrated as initial researched drafts. Topic 16.6 has an initial researched draft submitted for review and is not yet integrated into `main`; Topics 16.7–16.8 remain planned.
 
 ## Domain Purpose
 
@@ -62,7 +62,7 @@ The approved architecture contains eight topics in four groups. Only existing to
 | Topic | Title | Primary responsibility | Status |
 |---|---|---|---|
 | [16.5](16.5-Source-Selection-Attribution-and-Publisher-Representation-in-AI-Search.md) | Source Selection, Attribution, and Publisher Representation in AI Search | Source selection, publisher representation, and attribution dynamics | Integrated — initial researched draft |
-| 16.6 | Publisher Visibility, Traffic Distribution, and Business Implications of AI Search | Publisher visibility, referral pathways, audience access, and business implications | Planned |
+| [16.6](16.6-Publisher-Visibility-Traffic-Distribution-and-Business-Implications-of-AI-Search.md) | Publisher Visibility, Traffic Distribution, and Business Implications of AI Search | Publisher visibility, referral pathways, audience access, and business implications | Draft submitted — initial researched draft; not yet integrated |
 
 ### Group D — Trust, Governance, and Future Evolution
 
@@ -86,7 +86,7 @@ These are conceptual dependencies, not a mandatory linear reading sequence.
 
 ## Development Status
 
-Topics 16.1–16.5 are integrated as initial researched drafts. Their integration and structural navigation checks do not imply exhaustive claim-to-source certification, external human peer review, or final content certification. Topics 16.6–16.8 remain planned.
+Topics 16.1–16.5 are integrated as initial researched drafts. Topic 16.6 has an initial researched draft submitted for review; its public integration remains pending. Topics 16.7–16.8 remain planned. Integration and structural navigation checks do not imply exhaustive claim-to-source certification, external human peer review, or final content certification.
 
 ---
 
