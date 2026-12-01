@@ -1,6 +1,6 @@
 # Domain 15 — Advanced SEO
 
-**Status:** Approved eight-topic architecture; Topics 15.1–15.3 are integrated as initial researched drafts. Topic 15.4 has an initial researched draft proposed in this change; Topics 15.5–15.8 remain planned.  
+**Status:** Approved eight-topic architecture; Topics 15.1–15.4 are integrated as initial researched drafts. Topic 15.5 has an initial researched draft proposed in this change; Topics 15.6–15.8 remain planned.  
 **Domain role:** Integrated cross-disciplinary SEO strategy, architecture, enterprise management, scalable systems, systemic risk, and change governance.
 
 ## Domain Purpose
@@ -73,7 +73,7 @@ The approved architecture contains eight topics in four groups. Only topics that
 
 | Topic | Canonical title | Primary explanatory responsibility |
 |---|---|---|
-| 15.5 | Programmatic SEO Systems Architecture and Scalable Implementation *(planned)* | Explain programmatic SEO end-to-end, from data sourcing and eligibility through content rules, generation, technical delivery, internal-link integration, measurement handoff, quality gates, and lifecycle controls. |
+| [15.5](15.5-Programmatic-SEO-Systems-Architecture-and-Scalable-Implementation.md) | Programmatic SEO Systems Architecture and Scalable Implementation | Explains the governed page-generation system from eligibility and source data through semantic/editorial specifications, templates, generation, technical delivery, internal-link integration, measurement handoffs, quality gates, and lifecycle controls. Initial researched draft proposed in this change. |
 | 15.6 | SEO Systems Integration, Workflow Automation, and Operational Scalability *(planned)* | Explain interoperability across tools, data stores, APIs, workflow systems, and teams; orchestration, automation boundaries, human review, observability, failure handling, reliability, and scale. |
 
 ### Group D — Enterprise SEO Risk and Change Management
