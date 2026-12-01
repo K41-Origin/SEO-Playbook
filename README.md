@@ -136,7 +136,7 @@ Only developed domain indexes are linked here. Domain 15 has an approved eight-t
 | Domain 13 — International & Local SEO | Ten-topic architecture and domain index integrated; topics 13.1–13.10 are integrated on public main as initial researched drafts. |
 | Domain 14 — SEO Analytics | Ten-topic architecture and domain index integrated; Topics 14.1–14.10 are integrated as initial researched drafts. Topics 14.1 and 14.2 have received scoped editorial/source-claim reviews to the extent recorded in their development changes. Topics 14.3–14.10 are newly integrated initial researched drafts. |
 | Domain 15 — Advanced SEO | Approved eight-topic architecture; the Domain 15 index and Topics 15.1–15.8 are integrated as initial researched drafts. |
-| Domain 16 — AI & Search Evolution | Planned; topic documentation has not yet been developed. |
+| Domain 16 — AI & Search Evolution | Approved eight-topic architecture; Domain 16 index and Topic 16.1 are integrated as an initial researched draft. Topics 16.2–16.8 remain planned. |
 | Domain 17 — k41-version | Experimental domain defined; topic documentation has not yet been developed. |
 | Publication language | English-only; one canonical document per published topic. |
 | Governance and audit evidence | Maintained centrally in the private k41-core project workspace. |
