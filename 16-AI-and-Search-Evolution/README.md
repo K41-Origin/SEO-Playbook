@@ -68,7 +68,7 @@ The approved architecture contains eight topics in four groups. Only existing to
 
 | Topic | Title | Primary responsibility | Status |
 |---|---|---|---|
-| 16.7 | Trust, Provenance, Governance, and Risk in AI-Driven Search | Trust, provenance, transparency, accountability, copyright, privacy, and governance | Integrated — initial researched draft |
+| [16.7](16.7-Trust-Provenance-Governance-and-Risk-in-AI-Driven-Search.md) | Trust, Provenance, Governance, and Risk in AI-Driven Search | Trust, provenance, transparency, accountability, copyright, privacy, and governance | Integrated — initial researched draft |
 | 16.8 | Research Methods, Evaluation, and Future Scenarios for Search Evolution | Evidence methods, observation, comparative/longitudinal research, uncertainty, and scenario analysis | Planned |
 
 ## Topic Dependencies and Learning Relationships
