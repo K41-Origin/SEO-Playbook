@@ -124,7 +124,7 @@ Start here, then use each domain index as the canonical entry point for its scop
 - [15 — Advanced SEO](15-Advanced-SEO/README.md) — integrated cross-disciplinary SEO strategy, architecture, enterprise management, scalable systems, systemic risk, and change governance.
 - [16 — AI & Search Evolution](16-AI-and-Search-Evolution/README.md) — historical and conceptual search paradigms, generative and AI-mediated discovery, publisher representation, trust, and governance.
 
-Only developed domain indexes are linked here. Domain 15 has an approved eight-topic architecture; Topics 15.1–15.8 are integrated as initial researched drafts. Domain 16 has an approved eight-topic architecture; its index and Topics 16.1–16.6 are integrated as initial researched drafts. Topic 16.7 has an initial researched draft submitted for review but is not yet integrated; Topic 16.8 remains planned. Domain 17 remains part of the approved architecture; its reader-facing index will be added when the domain is developed.
+Only developed domain indexes are linked here. Domain 15 has an approved eight-topic architecture; Topics 15.1–15.8 are integrated as initial researched drafts. Domain 16 has an approved eight-topic architecture; its index and Topics 16.1–16.7 are integrated as initial researched drafts. Topic 16.8 remains planned. Domain 17 remains part of the approved architecture; its reader-facing index will be added when the domain is developed.
 
 ## Development Status
 
