@@ -1,6 +1,6 @@
 # Domain 15 — Advanced SEO
 
-**Status:** Approved eight-topic architecture; Topics 15.1 and 15.2 are integrated as initial researched drafts. Topics 15.3–15.8 remain planned and do not yet have public topic pages.  
+**Status:** Approved eight-topic architecture; Topics 15.1–15.3 are integrated as initial researched drafts. Topics 15.4–15.8 remain planned and do not yet have public topic pages.  
 **Domain role:** Integrated cross-disciplinary SEO strategy, architecture, enterprise management, scalable systems, systemic risk, and change governance.
 
 ## Domain Purpose
@@ -61,12 +61,12 @@ The approved architecture contains eight topics in four groups. Only topics that
 |---|---|---|
 | [15.1](15.1-Advanced-SEO-Strategy-and-Cross-Disciplinary-Planning.md) | Advanced SEO Strategy and Cross-Disciplinary Planning | Connect organizational objectives and business context to strategic diagnosis, explicit SEO choices, coordinated specialist contributions, dependencies, sequencing, planning horizons, and adaptation. |
 | [15.2](15.2-Cross-Disciplinary-SEO-Architecture-and-Systems-Integration.md) | Cross-Disciplinary SEO Architecture and Systems Integration | Defines the conceptual reference architecture connecting content, semantic, technical, internal-link, off-page, and measurement capabilities; explains system boundaries, interfaces, shared constraints, dependencies, architecture views, and trade-offs. |
+| [15.3](15.3-Enterprise-SEO-Operating-Models-and-Organizational-Governance.md) | Enterprise SEO Operating Models and Organizational Governance | Explains enterprise operating-model patterns, role boundaries, decision rights, accountability, stakeholder governance, and cross-functional coordination. |
 
 ### Group B — Enterprise SEO Management and Operations
 
 | Topic | Canonical title | Primary explanatory responsibility |
 |---|---|---|
-| 15.3 | Enterprise SEO Operating Models and Organizational Governance *(planned)* | Explain enterprise SEO structures, centralized/decentralized/federated models, roles, decision rights, accountability, stakeholder alignment, and cross-functional governance. |
 | 15.4 | Enterprise SEO Portfolio Management and Investment Prioritization *(planned)* | Compare, sequence, and balance initiatives across SEO disciplines using strategic contribution, dependencies, risk, capacity, opportunity cost, and investment constraints. |
 
 ### Group C — Scalable SEO Systems
@@ -106,7 +106,7 @@ These are conceptual dependencies, not a mandatory linear curriculum.
 
 ## Development Status
 
-Topics 15.1 and 15.2 are integrated as initial researched drafts. Their source claims, editorial quality, cross-domain boundaries, and internal navigation require topic-level review; integration does not imply independent peer review or full claim-to-source certification. Topics 15.3–15.8 remain planned.
+Topics 15.1–15.3 are integrated as initial researched drafts. Their source claims, editorial quality, cross-domain boundaries, and internal navigation require topic-level review; integration does not imply independent peer review or full claim-to-source certification. Topics 15.4–15.8 remain planned.
 
 ---
 
