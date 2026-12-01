@@ -1,6 +1,6 @@
 # Domain 15 — Advanced SEO
 
-**Status:** Approved eight-topic architecture; Topics 15.1–15.6 are integrated as initial researched drafts. Topics 15.7–15.8 remain planned.  
+**Status:** Approved eight-topic architecture; Topics 15.1–15.7 are integrated as initial researched drafts. Topic 15.8 remains planned.  
 **Domain role:** Integrated cross-disciplinary SEO strategy, architecture, enterprise management, scalable systems, systemic risk, and change governance.
 
 ## Domain Purpose
@@ -80,7 +80,7 @@ The approved architecture contains eight topics in four groups. Only topics that
 
 | Topic | Canonical title | Primary explanatory responsibility |
 |---|---|---|
-| 15.7 | Enterprise SEO Risk Management and Operational Resilience *(planned)* | Identify, aggregate, prioritize, monitor, and mitigate systemic risks spanning disciplines, teams, platforms, dependencies, and portfolios; include resilience and contingency planning. |
+| [15.7](15.7-Enterprise-SEO-Risk-Management-and-Operational-Resilience.md) | Enterprise SEO Risk Management and Operational Resilience | Identify, aggregate, prioritize, monitor, and mitigate systemic risks spanning disciplines, teams, platforms, dependencies, and portfolios; include resilience and contingency planning. |
 | 15.8 | Enterprise SEO Change Management and Implementation Governance *(planned)* | Govern large cross-functional SEO change through impact assessment, stakeholder readiness, dependency coordination, rollout, decision gates, adoption, escalation, and post-implementation review. |
 
 ## Learning Relationships
@@ -90,7 +90,7 @@ The approved architecture contains eight topics in four groups. Only topics that
 - **15.3** and **15.4** can be read independently after 15.1; operating-model design and portfolio prioritization are complementary, not prerequisites for one another.
 - **15.5** draws on 15.2 and specialist inputs from Domains 08–11 and 14.
 - **15.6** draws on 15.2 and supports integrated operation across specialist capabilities; it may coordinate workflows that include 15.5 but does not own page-generation logic.
-- **15.7** draws on the operating model and integrated architecture (15.2–15.3) and specialist risk evidence.
+- **15.7** draws on the operating model and integrated architecture (15.2–15.3), portfolio context (15.4), scalable systems (15.5–15.6), and specialist risk evidence.
 - **15.8** draws on operating-model, architecture, portfolio, and risk decisions (15.2–15.4, 15.7).
 
 These are conceptual dependencies, not a mandatory linear curriculum.
@@ -106,7 +106,7 @@ These are conceptual dependencies, not a mandatory linear curriculum.
 
 ## Development Status
 
-Topics 15.1–15.6 are integrated as initial researched drafts. Topic-level source claims, editorial quality, cross-domain boundaries, and internal navigation require review; integration does not imply independent peer review or full claim-to-source certification. Topics 15.7–15.8 remain planned.
+Topics 15.1–15.7 are integrated as initial researched drafts. Topic-level source claims, editorial quality, cross-domain boundaries, and internal navigation require review; integration does not imply independent peer review or full claim-to-source certification. Topic 15.8 remains planned.
 
 ---
 
