@@ -123,7 +123,7 @@ Start here, then use each domain index as the canonical entry point for its scop
 - [14 — SEO Analytics](14-SEO-Analytics/README.md) — SEO measurement, analytics data quality, organic performance analysis, diagnosis, attribution, reporting, and evaluation.
 - [15 — Advanced SEO](15-Advanced-SEO/README.md) — integrated cross-disciplinary SEO strategy, architecture, enterprise management, scalable systems, systemic risk, and change governance.
 
-Only developed domain indexes are linked here. Domain 15 has an approved eight-topic architecture; Topics 15.1–15.4 are integrated as initial researched drafts, while Topics 15.5–15.8 remain planned. Domains 16–17 remain part of the approved architecture; their reader-facing indexes will be added as those domains are developed.
+Only developed domain indexes are linked here. Domain 15 has an approved eight-topic architecture; Topics 15.1–15.5 are integrated as initial researched drafts, while Topics 15.6–15.8 remain planned. Domains 16–17 remain part of the approved architecture; their reader-facing indexes will be added as those domains are developed.
 
 ## Development Status
 
