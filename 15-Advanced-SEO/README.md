@@ -81,7 +81,7 @@ The approved architecture contains eight topics in four groups. Only topics that
 | Topic | Canonical title | Primary explanatory responsibility |
 |---|---|---|
 | [15.7](15.7-Enterprise-SEO-Risk-Management-and-Operational-Resilience.md) | Enterprise SEO Risk Management and Operational Resilience | Identify, aggregate, prioritize, monitor, and mitigate systemic risks spanning disciplines, teams, platforms, dependencies, and portfolios; include resilience and contingency planning. |
-| 15.8 | Enterprise SEO Change Management and Implementation Governance *(planned)* | Govern large cross-functional SEO change through impact assessment, stakeholder readiness, dependency coordination, rollout, decision gates, adoption, escalation, and post-implementation review. |
+| [15.8](15.8-Enterprise-SEO-Change-Management-and-Implementation-Governance.md) | Enterprise SEO Change Management and Implementation Governance | Governs material cross-functional SEO change from proposal and impact assessment through authorization, readiness, coordinated rollout, adoption, operational transition, and post-implementation review. |
 
 ## Learning Relationships
 
@@ -91,7 +91,7 @@ The approved architecture contains eight topics in four groups. Only topics that
 - **15.5** draws on 15.2 and specialist inputs from Domains 08–11 and 14.
 - **15.6** draws on 15.2 and supports integrated operation across specialist capabilities; it may coordinate workflows that include 15.5 but does not own page-generation logic.
 - **15.7** draws on the operating model and integrated architecture (15.2–15.3), portfolio context (15.4), scalable systems (15.5–15.6), and specialist risk evidence.
-- **15.8** draws on operating-model, architecture, portfolio, and risk decisions (15.2–15.4, 15.7).
+- **15.8** draws on operating-model, architecture, portfolio, and risk decisions (15.2–15.4, 15.7), then coordinates implementation, adoption, and transition without taking over specialist delivery.
 
 These are conceptual dependencies, not a mandatory linear curriculum.
 
@@ -106,7 +106,7 @@ These are conceptual dependencies, not a mandatory linear curriculum.
 
 ## Development Status
 
-Topics 15.1–15.7 are integrated as initial researched drafts. Topic-level source claims, editorial quality, cross-domain boundaries, and internal navigation require review; integration does not imply independent peer review or full claim-to-source certification. Topic 15.8 remains planned.
+Topics 15.1–15.8 are integrated as initial researched drafts. Topic-level source claims, editorial quality, cross-domain boundaries, and internal navigation require review; integration does not imply independent peer review or full claim-to-source certification.
 
 ---
 
