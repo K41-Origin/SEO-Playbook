@@ -122,8 +122,9 @@ Start here, then use each domain index as the canonical entry point for its scop
 - [13 — International & Local SEO](13-International-and-Local-SEO/README.md) — international market/language targeting, localization strategy, local business visibility, profiles, listings, reviews, and multi-location SEO.
 - [14 — SEO Analytics](14-SEO-Analytics/README.md) — SEO measurement, analytics data quality, organic performance analysis, diagnosis, attribution, reporting, and evaluation.
 - [15 — Advanced SEO](15-Advanced-SEO/README.md) — integrated cross-disciplinary SEO strategy, architecture, enterprise management, scalable systems, systemic risk, and change governance.
+- [16 — AI & Search Evolution](16-AI-and-Search-Evolution/README.md) — historical and conceptual search paradigms, generative and AI-mediated discovery, publisher representation, trust, and governance.
 
-Only developed domain indexes are linked here. Domain 15 has an approved eight-topic architecture; Topics 15.1–15.8 are integrated as initial researched drafts. Domains 16–17 remain part of the approved architecture; their reader-facing indexes will be added as those domains are developed.
+Only developed domain indexes are linked here. Domain 15 has an approved eight-topic architecture; Topics 15.1–15.8 are integrated as initial researched drafts. Domain 16 has an approved eight-topic architecture; its index and Topic 16.1 are integrated as an initial researched draft, while Topics 16.2–16.8 remain planned. Domain 17 remains part of the approved architecture; its reader-facing index will be added when the domain is developed.
 
 ## Development Status
 
