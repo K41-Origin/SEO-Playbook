@@ -48,7 +48,7 @@ The approved architecture contains eight topics in four groups. Only existing to
 | Topic | Title | Primary responsibility | Status |
 |---|---|---|---|
 | [16.1](16.1-AI-and-Search-Evolution-Foundations-Concepts-and-Paradigm-Shifts.md) | AI and Search Evolution: Foundations, Concepts, and Paradigm Shifts | Historical framing, terminology, conceptual taxonomy, and paradigm comparison | Integrated — initial researched draft |
-| 16.2 | Generative Search Paradigms and AI Answer Engines | Generative/answer-engine concepts, response synthesis, grounding, and user-facing discovery models | Planned |
+| [16.2](16.2-Generative-Search-Paradigms-and-AI-Answer-Engines.md) | Generative Search Paradigms and AI Answer Engines | Generative/answer-engine concepts, response synthesis, grounding, and user-facing discovery models | Integrated — initial researched draft |
 
 ### Group B — Emerging Search Paradigms
 
@@ -86,7 +86,7 @@ These are conceptual dependencies, not a mandatory linear reading sequence.
 
 ## Development Status
 
-Topic 16.1 is integrated as an initial researched draft. Its citations and cross-domain links have been added, but integration does not imply exhaustive claim-to-source certification, external human peer review, or final content certification. Topics 16.2–16.8 remain planned.
+Topics 16.1 and 16.2 are integrated as initial researched drafts. Their integration and structural navigation checks do not imply exhaustive claim-to-source certification, external human peer review, or final content certification. Topics 16.3–16.8 remain planned.
 
 ---
 
