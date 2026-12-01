@@ -61,7 +61,7 @@ The approved architecture contains eight topics in four groups. Only existing to
 
 | Topic | Title | Primary responsibility | Status |
 |---|---|---|---|
-| 16.5 | Source Selection, Attribution, and Publisher Representation in AI Search | Source selection, publisher representation, and attribution dynamics | Planned |
+| [16.5](16.5-Source-Selection-Attribution-and-Publisher-Representation-in-AI-Search.md) | Source Selection, Attribution, and Publisher Representation in AI Search | Source selection, publisher representation, and attribution dynamics | Integrated — initial researched draft |
 | 16.6 | Publisher Visibility, Traffic Distribution, and Business Implications of AI Search | Publisher visibility, referral pathways, audience access, and business implications | Planned |
 
 ### Group D — Trust, Governance, and Future Evolution
@@ -86,7 +86,7 @@ These are conceptual dependencies, not a mandatory linear reading sequence.
 
 ## Development Status
 
-Topics 16.1–16.4 are integrated as initial researched drafts. Their integration and structural navigation checks do not imply exhaustive claim-to-source certification, external human peer review, or final content certification. Topics 16.5–16.8 remain planned.
+Topics 16.1–16.5 are integrated as initial researched drafts. Their integration and structural navigation checks do not imply exhaustive claim-to-source certification, external human peer review, or final content certification. Topics 16.6–16.8 remain planned.
 
 ---
 
