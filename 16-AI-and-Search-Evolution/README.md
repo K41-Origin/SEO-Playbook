@@ -1,6 +1,6 @@
 # Domain 16 — AI & Search Evolution
 
-**Status:** Approved eight-topic architecture; Topics 16.1–16.6 are integrated as initial researched drafts. Topic 16.7 has an initial researched draft submitted for review and is not yet integrated; Topic 16.8 remains planned.
+**Status:** Approved eight-topic architecture; Topics 16.1–16.7 are integrated as initial researched drafts. Topic 16.8 remains planned.
 
 ## Domain Purpose
 
@@ -68,7 +68,7 @@ The approved architecture contains eight topics in four groups. Only existing to
 
 | Topic | Title | Primary responsibility | Status |
 |---|---|---|---|
-| 16.7 | Trust, Provenance, Governance, and Risk in AI-Driven Search | Trust, provenance, transparency, accountability, copyright, privacy, and governance | Draft submitted — initial researched draft; not yet integrated |
+| 16.7 | Trust, Provenance, Governance, and Risk in AI-Driven Search | Trust, provenance, transparency, accountability, copyright, privacy, and governance | Integrated — initial researched draft |
 | 16.8 | Research Methods, Evaluation, and Future Scenarios for Search Evolution | Evidence methods, observation, comparative/longitudinal research, uncertainty, and scenario analysis | Planned |
 
 ## Topic Dependencies and Learning Relationships
@@ -86,7 +86,7 @@ These are conceptual dependencies, not a mandatory linear reading sequence.
 
 ## Development Status
 
-Topics 16.1–16.6 are integrated as initial researched drafts. Topic 16.7 has an initial researched draft submitted for review; its public integration remains pending. Topic 16.8 remains planned. Integration and structural navigation checks do not imply exhaustive claim-to-source certification, external human peer review, or final content certification.
+Topics 16.1–16.7 are integrated as initial researched drafts. Topic 16.8 remains planned. Integration and structural navigation checks do not imply exhaustive claim-to-source certification, external human peer review, or final content certification.
 
 ---
 
