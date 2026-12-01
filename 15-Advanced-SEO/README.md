@@ -67,7 +67,6 @@ The approved architecture contains eight topics in four groups. Only topics that
 
 | Topic | Canonical title | Primary explanatory responsibility |
 |---|---|---|
-| 15.3 | Enterprise SEO Operating Models and Organizational Governance *(planned)* | Explain enterprise SEO structures, centralized/decentralized/federated models, roles, decision rights, accountability, stakeholder alignment, and cross-functional governance. |
 | 15.4 | Enterprise SEO Portfolio Management and Investment Prioritization *(planned)* | Compare, sequence, and balance initiatives across SEO disciplines using strategic contribution, dependencies, risk, capacity, opportunity cost, and investment constraints. |
 
 ### Group C — Scalable SEO Systems
@@ -107,7 +106,7 @@ These are conceptual dependencies, not a mandatory linear curriculum.
 
 ## Development Status
 
-Topics 15.1 and 15.2 are integrated as initial researched drafts. Their source claims, editorial quality, cross-domain boundaries, and internal navigation require topic-level review; integration does not imply independent peer review or full claim-to-source certification. Topics 15.4–15.8 remain planned.
+Topics 15.1–15.3 are integrated as initial researched drafts. Their source claims, editorial quality, cross-domain boundaries, and internal navigation require topic-level review; integration does not imply independent peer review or full claim-to-source certification. Topics 15.4–15.8 remain planned.
 
 ---
 
