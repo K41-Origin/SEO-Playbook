@@ -1,6 +1,6 @@
 # Domain 16 — AI & Search Evolution
 
-**Status:** Approved eight-topic architecture; Topics 16.1–16.3 are integrated as initial researched drafts. Topics 16.4–16.8 remain planned and are not linked until their public files exist.
+**Status:** Approved eight-topic architecture; Topics 16.1–16.4 are integrated as initial researched drafts. Topics 16.5–16.8 remain planned and are not linked until their public files exist.
 
 ## Domain Purpose
 
@@ -55,7 +55,7 @@ The approved architecture contains eight topics in four groups. Only existing to
 | Topic | Title | Primary responsibility | Status |
 |---|---|---|---|
 | [16.3](16.3-Conversational-Multimodal-and-Agentic-Search-Evolution.md) | Conversational, Multimodal, and Agentic Search Evolution | Interaction paradigms and evolving discovery behaviors | Integrated — initial researched draft |
-| 16.4 | AI-Mediated Information Discovery and Search Ecosystem Transformation | Ecosystem structure, mediation, platform relationships, and information distribution | Planned |
+| [16.4](16.4-AI-Mediated-Information-Discovery-and-Search-Ecosystem-Transformation.md) | AI-Mediated Information Discovery and Search Ecosystem Transformation | Ecosystem structure, mediation, platform relationships, and information distribution | Integrated — initial researched draft |
 
 ### Group C — AI Search Visibility and Publisher Implications
 
@@ -86,7 +86,7 @@ These are conceptual dependencies, not a mandatory linear reading sequence.
 
 ## Development Status
 
-Topics 16.1–16.3 are integrated as initial researched drafts. Their integration and structural navigation checks do not imply exhaustive claim-to-source certification, external human peer review, or final content certification. Topics 16.4–16.8 remain planned.
+Topics 16.1–16.4 are integrated as initial researched drafts. Their integration and structural navigation checks do not imply exhaustive claim-to-source certification, external human peer review, or final content certification. Topics 16.5–16.8 remain planned.
 
 ---
 
