@@ -1,6 +1,6 @@
 # Domain 15 — Advanced SEO
 
-**Status:** Approved eight-topic architecture; Topics 15.1–15.5 are integrated as initial researched drafts. Topics 15.6–15.8 remain planned.  
+**Status:** Approved eight-topic architecture; Topics 15.1–15.6 are integrated as initial researched drafts. Topics 15.7–15.8 remain planned.  
 **Domain role:** Integrated cross-disciplinary SEO strategy, architecture, enterprise management, scalable systems, systemic risk, and change governance.
 
 ## Domain Purpose
@@ -74,7 +74,7 @@ The approved architecture contains eight topics in four groups. Only topics that
 | Topic | Canonical title | Primary explanatory responsibility |
 |---|---|---|
 | [15.5](15.5-Programmatic-SEO-Systems-Architecture-and-Scalable-Implementation.md) | Programmatic SEO Systems Architecture and Scalable Implementation | Explains the governed page-generation system from eligibility and source data through semantic/editorial specifications, templates, generation, technical delivery, internal-link integration, measurement handoffs, quality gates, and lifecycle controls. |
-| 15.6 | SEO Systems Integration, Workflow Automation, and Operational Scalability *(planned)* | Explain interoperability across tools, data stores, APIs, workflow systems, and teams; orchestration, automation boundaries, human review, observability, failure handling, reliability, and scale. |
+| [15.6](15.6-SEO-Systems-Integration-Workflow-Automation-and-Operational-Scalability.md) | SEO Systems Integration, Workflow Automation, and Operational Scalability | Explains enterprise interoperability across tools, data stores, APIs, workflow systems, and teams; workflow orchestration, automation boundaries, human review, operational reliability, observability, failure handling, and scaling controls. |
 
 ### Group D — Enterprise SEO Risk and Change Management
 
@@ -89,7 +89,7 @@ The approved architecture contains eight topics in four groups. Only topics that
 - **15.2** builds on 15.1 and conceptual familiarity with Domains 08–12 and 14.
 - **15.3** and **15.4** can be read independently after 15.1; operating-model design and portfolio prioritization are complementary, not prerequisites for one another.
 - **15.5** draws on 15.2 and specialist inputs from Domains 08–11 and 14.
-- **15.6** draws on 15.2 and may support 15.5; it focuses on interoperability and operational automation, not page-generation logic alone.
+- **15.6** draws on 15.2 and supports integrated operation across specialist capabilities; it may coordinate workflows that include 15.5 but does not own page-generation logic.
 - **15.7** draws on the operating model and integrated architecture (15.2–15.3) and specialist risk evidence.
 - **15.8** draws on operating-model, architecture, portfolio, and risk decisions (15.2–15.4, 15.7).
 
@@ -106,7 +106,7 @@ These are conceptual dependencies, not a mandatory linear curriculum.
 
 ## Development Status
 
-Topics 15.1–15.5 are integrated as initial researched drafts. Topic-level source claims, editorial quality, cross-domain boundaries, and internal navigation require review; integration does not imply independent peer review or full claim-to-source certification. Topics 15.6–15.8 remain planned.
+Topics 15.1–15.6 are integrated as initial researched drafts. Topic-level source claims, editorial quality, cross-domain boundaries, and internal navigation require review; integration does not imply independent peer review or full claim-to-source certification. Topics 15.7–15.8 remain planned.
 
 ---
 
