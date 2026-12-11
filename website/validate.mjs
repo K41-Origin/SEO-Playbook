@@ -21,6 +21,8 @@ for(const [url,r] of urls){
  if($('html').attr('lang')!=='en')add('language',url);
  if(r.route&&!$('nav[aria-label=Breadcrumb] [aria-current=page]').length)add('breadcrumb',url);
  try{const g=JSON.parse($('script[type="application/ld+json"]').text())['@graph'];if(!g.some(x=>x.url===origin+url&&x.name===r.title))add('schema-identity',url)}catch{add('schema-json',url)}
+ if($('[id]').length!==new Set($('[id]').map((i,e)=>$(e).attr('id')).get()).size)add('duplicate-id',url);
+ if($('meta[name=robots]').attr('content')?.includes('noindex'))add('knowledge-noindex',url);
  if($('h1').length!==1)add('h1',url,$('h1').length);
  if(!$('main').text().trim())add('main',url);
  if(!$('title').text().trim())add('title',url);
@@ -39,7 +41,7 @@ for(const [src,p] of pages){
  for(const href of p.links){
  const u=normalize(href,src);if(!u)continue;
  if(pages.has(u.pathname)){dests.add(u.pathname);if(u.hash){let id;try{id=decodeURIComponent(u.hash.slice(1))}catch{id=u.hash.slice(1)}if(!pages.get(u.pathname).ids.has(id))add('fragment',src,href)}}
- else {const rel=u.pathname.startsWith(base+'/')?u.pathname.slice(base.length+1):null;if(rel===null||!fs.existsSync(path.join('dist',rel)))add('broken-link',src,href)}
+ else {const rel=u.pathname.startsWith(base+'/')?u.pathname.slice(base.length+1):null;if(rel===null||!fs.existsSync(path.join('dist',rel))|| (fs.statSync(path.join('dist',rel)).isDirectory()&&!fs.existsSync(path.join('dist',rel,'index.html'))))add('broken-link',src,href)}
  }
  const r=urls.get(src);if(r.route&&!dests.has(base+'/'))add('missing-root-link',src);
  if(r.parent&&r.parent!==r.route&&!dests.has(base+'/'+r.parent))add('missing-parent-link',src);
@@ -55,10 +57,10 @@ if(!fs.existsSync('dist/404.html'))add('missing-404',mode);
 if(urls.size!==rows.length||pages.size!==rows.length)add('inventory-count',mode,rows.length);
 checks.inventory=pages.size;checks.reachable=depth.size;checks.maxDepth=Math.max(...depth.values());checks.sitemap=locs.size;checks.has404=fs.existsSync('dist/404.html');
 checks.semanticDigest=crypto.createHash('sha256').update(JSON.stringify([...pages].map(([u,p])=>[u,p.title,p.main,p.canonical,[...p.ids].sort(),p.links]))).digest('hex');
-checks.assets=Object.fromEntries(['.js','.css','.woff2'].map(ext=>[ext,files.filter(f=>f.endsWith(ext)).reduce((n,f)=>n+gzipSync(fs.readFileSync(f)).length,0)]));
+checks.assets=Object.fromEntries(['.js','.css','.woff2','.json'].map(ext=>[ext,files.filter(f=>f.endsWith(ext)).reduce((n,f)=>n+gzipSync(fs.readFileSync(f)).length,0)]));
 const server=http.createServer((req,res)=>{let u=new URL(req.url,'http://localhost');let rel=u.pathname.slice(base.length).replace(/^\/+/,'');let f=path.join('dist',rel);if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!fs.existsSync(f)){res.statusCode=404;res.end();return}res.setHeader('Content-Type',f.endsWith('.html')?'text/html':f.endsWith('.css')?'text/css':f.endsWith('.json')?'application/json':f.endsWith('.js')?'text/javascript':'application/octet-stream');res.end(fs.readFileSync(f))});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
-try{browser=await chromium.launch({headless:true});checks.browser=[];for(const url of [...urls.keys()].filter(u=>u===base+'/'||/semantic-information-architecture|evaluation-metrics|seo-metrics-kpis|\/semantic-seo\/$/.test(u))){
+try{browser=await chromium.launch({headless:true});checks.browser=[];for(const url of [...urls.keys()].filter(u=>process.env.FULL_BROWSER==='1'||u===base+'/'||/semantic-information-architecture|evaluation-metrics|seo-metrics-kpis|\/semantic-seo\/$/.test(u))){
  const context=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:true});const page=await context.newPage();await page.goto('http://127.0.0.1:'+server.address().port+url);const axe=await new AxeBuilder({page}).analyze();const metrics=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,resources:performance.getEntriesByType('resource').map(x=>({name:x.name,bytes:x.encodedBodySize})),main:!!document.querySelector('main')?.textContent.trim()}));const nojs=await browser.newContext({javaScriptEnabled:false});const np=await nojs.newPage();await np.goto('http://127.0.0.1:'+server.address().port+url);const nojsMain=await np.locator('main').textContent();checks.browser.push({url,violations:axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length})),metrics,nojsMain:!!nojsMain?.trim()});await nojs.close();await context.close();
  } const sp=await browser.newPage();await sp.goto('http://127.0.0.1:'+server.address().port+base+'/search/');await sp.locator('#query').fill('semantic');await sp.locator('button').click();await sp.locator('#results a').first().waitFor({timeout:10000});checks.search=true;await sp.close();}catch(e){add('browser-test-error',mode,String(e))}finally{await browser?.close();server.close()}
 for(const b of checks.browser||[]){if(!b.nojsMain)add('nojs-main',b.url);if(b.metrics.overflow)add('mobile-overflow',b.url);for(const v of b.violations)if(['critical','serious'].includes(v.impact))add('accessibility-'+v.id,b.url,v.nodes);}
