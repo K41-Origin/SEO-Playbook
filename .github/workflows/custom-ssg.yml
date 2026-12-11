@@ -1,7 +1,10 @@
 name: Custom SSG compatibility
 on:
   push:
-    branches: [prototype/custom-ssg]
+    branches: [implementation/custom-ssg]
+  pull_request:
+    branches: [main]
+    paths: ['website/**', '.github/workflows/custom-ssg.yml']
 permissions:
   contents: read
 jobs:
@@ -15,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-audit --no-fund
+      - run: if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
       - run: npx playwright install chromium
       - run: |
           mkdir -p evidence
@@ -26,6 +29,7 @@ jobs:
             npm run build
             node validate.mjs custom "$variant"
             cp validation.json "evidence/$variant.json"
+            cp source-evidence.json "evidence/$variant-source.json"
           done
           node --input-type=module -e 'import fs from "node:fs";const r=["pages","portable","repeat"].map(v=>JSON.parse(fs.readFileSync("evidence/"+v+".json")));if(r.some(x=>Object.keys(x.counts).length)||r[0].checks.semanticDigest!==r[2].checks.semanticDigest)process.exit(1)'
       - uses: actions/upload-artifact@v4
