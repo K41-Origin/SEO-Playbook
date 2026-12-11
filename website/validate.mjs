@@ -11,12 +11,15 @@ const rows=JSON.parse(fs.readFileSync('inventory.json')), urls=new Map(rows.map(
 const issues=[], checks={}, pages=new Map(), add=(type,source,target)=>issues.push({type,source,target});
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(path.join(d,x.name)):[path.join(d,x.name)]);
 const files=walk('dist');
+const allowed=new Set(rows.map(r=>'dist/'+r.route+'index.html'));for(const f of files)if(!allowed.has(f)&&!/^dist\/(?:assets\/(?:site\.css|katex\/(?:katex\.min\.css|fonts\/[\w.-]+\.woff2))|sitemap\.xml|404\.html|\.nojekyll|robots\.txt)$/.test(f))add('publication-allowlist',f);
 for(const [url,r] of urls){
  const f=path.join('dist',r.route,'index.html');
  if(!fs.existsSync(f)){add('missing-page',url);continue}
  const html=fs.readFileSync(f,'utf8'),$=load(html);
  const links=$('a[href]').map((i,e)=>$(e).attr('href')).get();
  pages.set(url,{links,ids:new Set($('[id]').map((i,e)=>$(e).attr('id')).get()),title:$('title').text(),main:$('main').text().trim(),canonical:$('link[rel=canonical]').attr('href')});
+ if($('html').attr('lang')!=='en')add('language',url);
+ if(r.route&&!$('nav[aria-label=Breadcrumb] [aria-current=page]').length)add('breadcrumb',url);
  if($('h1').length!==1)add('h1',url,$('h1').length);
  if(!$('main').text().trim())add('main',url);
  if(!$('title').text().trim())add('title',url);
@@ -46,7 +49,7 @@ const sitemap=files.filter(f=>/sitemap.*\.xml$/.test(f));const locs=new Set(site
 for(const url of urls.keys())if(!locs.has(origin+url))add('sitemap-missing',url);
 for(const url of locs)if(!urls.has(url.slice(origin.length))||!url.startsWith(origin+'/'))add('sitemap-extra',url);
 if(!fs.existsSync('dist/404.html'))add('missing-404',mode);
-if(urls.size!==173||rows.length!==173)add('inventory-count',mode,rows.length);
+if(urls.size!==rows.length||pages.size!==rows.length)add('inventory-count',mode,rows.length);
 checks.inventory=pages.size;checks.reachable=depth.size;checks.maxDepth=Math.max(...depth.values());checks.sitemap=locs.size;checks.has404=fs.existsSync('dist/404.html');
 checks.semanticDigest=crypto.createHash('sha256').update(JSON.stringify([...pages].map(([u,p])=>[u,p.title,p.main,p.canonical,[...p.ids].sort(),p.links]))).digest('hex');
 checks.assets=Object.fromEntries(['.js','.css','.woff2'].map(ext=>[ext,files.filter(f=>f.endsWith(ext)).reduce((n,f)=>n+gzipSync(fs.readFileSync(f)).length,0)]));
