@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import {rows,base,origin,esc,url,link,put,sourceDigest} from './lib/inventory.mjs';
 import {renderContent} from './lib/content.mjs';
 import {page} from './lib/template.mjs';
+import {search} from './lib/features.mjs';
+const records=[];
 const before=sourceDigest(), metadata=JSON.parse(fs.readFileSync('metadata.json','utf8')), pending=[];
 fs.rmSync('dist',{recursive:true,force:true});
 for(const r of rows){
@@ -9,8 +11,11 @@ for(const r of rows){
  const approved=metadata[r.f]?.description;
  if(!approved)pending.push(r.f);
  const description=approved||$('p').first().text().trim().slice(0,220)||r.title;
+ records.push({title:r.title,url:url(r),text:$.text()});
  put(r.route+'index.html',page(r,$,description));
 }
+search(records);
+put('assets/search.js',fs.readFileSync('assets/search.js'));
 put('assets/site.css',fs.readFileSync('assets/site.css'));
 fs.cpSync('node_modules/katex/dist/fonts','dist/assets/katex/fonts',{recursive:true,filter:p=>!p.endsWith('.ttf')&&!p.endsWith('.woff')});
 put('assets/katex/katex.min.css',fs.readFileSync('node_modules/katex/dist/katex.min.css'));
