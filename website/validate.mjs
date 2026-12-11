@@ -1,0 +1,61 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {gzipSync} from 'node:zlib';
+import {load} from 'cheerio';
+import {chromium} from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+import http from 'node:http';
+const [mode,variant]=process.argv.slice(2),base=process.env.BASE,origin=process.env.ORIGIN;
+const rows=JSON.parse(fs.readFileSync('inventory.json')), urls=new Map(rows.map(r=>[base+'/'+r.route,r]));
+const issues=[], checks={}, pages=new Map(), add=(type,source,target)=>issues.push({type,source,target});
+const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(path.join(d,x.name)):[path.join(d,x.name)]);
+const files=walk('dist');
+for(const [url,r] of urls){
+ const f=path.join('dist',r.route,'index.html');
+ if(!fs.existsSync(f)){add('missing-page',url);continue}
+ const html=fs.readFileSync(f,'utf8'),$=load(html);
+ const links=$('a[href]').map((i,e)=>$(e).attr('href')).get();
+ pages.set(url,{links,ids:new Set($('[id]').map((i,e)=>$(e).attr('id')).get()),title:$('title').text(),main:$('main').text().trim(),canonical:$('link[rel=canonical]').attr('href')});
+ if($('h1').length!==1)add('h1',url,$('h1').length);
+ if(!$('main').text().trim())add('main',url);
+ if(!$('title').text().trim())add('title',url);
+ if(!$('meta[name=description]').attr('content')?.trim())add('description-missing',url);
+ if($('link[rel=canonical]').length!==1||$('link[rel=canonical]').attr('href')!==origin+url)add('canonical',url,$('link[rel=canonical]').attr('href'));
+ if(/K41-Origin\/k41-core|concept-registry\.md/i.test(html))add('private-reference',url);
+ if($('img:not([alt])').length)add('image-alt',url);
+ if($('.katex-error').length)add('math-error',url);
+}
+const normalize=(href,src)=>{try{const u=new URL(href,origin+src);return u.origin===origin?u:null}catch{return null}};
+const edges=new Map();
+for(const [src,p] of pages){
+ const dests=new Set();edges.set(src,dests);
+ for(const href of p.links){
+ const u=normalize(href,src);if(!u)continue;
+ if(pages.has(u.pathname)){dests.add(u.pathname);if(u.hash){let id;try{id=decodeURIComponent(u.hash.slice(1))}catch{id=u.hash.slice(1)}if(!pages.get(u.pathname).ids.has(id))add('fragment',src,href)}}
+ else {const rel=u.pathname.startsWith(base+'/')?u.pathname.slice(base.length+1):null;if(rel===null||!fs.existsSync(path.join('dist',rel)))add('broken-link',src,href)}
+ }
+ const r=urls.get(src);if(r.route&&!dests.has(base+'/'))add('missing-root-link',src);
+ if(r.parent&&r.parent!==r.route&&!dests.has(base+'/'+r.parent))add('missing-parent-link',src);
+ if(!r.route||r.f.endsWith('/README.md'))for(const [target,t] of urls)if(target!==src&&(!r.route?t.f.endsWith('/README.md'):t.parent===r.route)&&!dests.has(target))add('missing-child-link',src,target);
+}
+const depth=new Map([[base+'/',0]]),queue=[base+'/'];for(const src of queue)for(const dest of edges.get(src)||[])if(!depth.has(dest)){depth.set(dest,depth.get(src)+1);queue.push(dest)}
+for(const url of urls.keys())if(!depth.has(url)||depth.get(url)>2)add('reachability-depth',url,depth.get(url));
+const titles=new Map();for(const [url,p] of pages){if(titles.has(p.title))add('duplicate-title',url,titles.get(p.title));titles.set(p.title,url)}
+const sitemap=files.filter(f=>/sitemap.*\.xml$/.test(f));const locs=new Set(sitemap.flatMap(f=>[...fs.readFileSync(f,'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])).filter(x=>!x.endsWith('.xml')));
+for(const url of urls.keys())if(!locs.has(origin+url))add('sitemap-missing',url);
+for(const url of locs)if(!urls.has(url.slice(origin.length))||!url.startsWith(origin+'/'))add('sitemap-extra',url);
+if(!fs.existsSync('dist/404.html'))add('missing-404',mode);
+if(urls.size!==173||rows.length!==173)add('inventory-count',mode,rows.length);
+checks.inventory=pages.size;checks.reachable=depth.size;checks.maxDepth=Math.max(...depth.values());checks.sitemap=locs.size;checks.has404=fs.existsSync('dist/404.html');
+checks.semanticDigest=crypto.createHash('sha256').update(JSON.stringify([...pages].map(([u,p])=>[u,p.title,p.main,p.canonical,[...p.ids].sort(),p.links]))).digest('hex');
+checks.assets=Object.fromEntries(['.js','.css','.woff2'].map(ext=>[ext,files.filter(f=>f.endsWith(ext)).reduce((n,f)=>n+gzipSync(fs.readFileSync(f)).length,0)]));
+const server=http.createServer((req,res)=>{let u=new URL(req.url,'http://localhost');let rel=u.pathname.slice(base.length).replace(/^\/+/,'');let f=path.join('dist',rel);if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!fs.existsSync(f)){res.statusCode=404;res.end();return}res.setHeader('Content-Type',f.endsWith('.html')?'text/html':f.endsWith('.css')?'text/css':f.endsWith('.js')?'text/javascript':'application/octet-stream');res.end(fs.readFileSync(f))});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
+try{browser=await chromium.launch({headless:true});checks.browser=[];for(const url of [...urls.keys()].filter(u=>u===base+'/'||/semantic-information-architecture|evaluation-metrics|seo-metrics-kpis|\/semantic-seo\/$/.test(u))){
+ const context=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:true});const page=await context.newPage();await page.goto('http://127.0.0.1:'+server.address().port+url);const axe=await new AxeBuilder({page}).analyze();const metrics=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,resources:performance.getEntriesByType('resource').map(x=>({name:x.name,bytes:x.encodedBodySize})),main:!!document.querySelector('main')?.textContent.trim()}));const nojs=await browser.newContext({javaScriptEnabled:false});const np=await nojs.newPage();await np.goto('http://127.0.0.1:'+server.address().port+url);const nojsMain=await np.locator('main').textContent();checks.browser.push({url,violations:axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length})),metrics,nojsMain:!!nojsMain?.trim()});await nojs.close();await context.close();
+ }}catch(e){add('browser-test-error',mode,String(e))}finally{await browser?.close();server.close()}
+for(const b of checks.browser||[]){if(!b.nojsMain)add('nojs-main',b.url);if(b.metrics.overflow)add('mobile-overflow',b.url);for(const v of b.violations)if(['critical','serious'].includes(v.impact))add('accessibility-'+v.id,b.url,v.nodes);}
+if(!checks.browser?.length)add('browser-coverage',mode);
+const counts={};for(const i of issues)counts[i.type]=(counts[i.type]||0)+1;
+fs.writeFileSync('validation.json',JSON.stringify({mode,variant,checks,counts,issues},null,2));console.log(JSON.stringify({mode,variant,checks:{...checks,browser:checks.browser?.map(b=>({url:b.url,violations:b.violations,nojsMain:b.nojsMain,overflow:b.metrics.overflow}))},counts,issues:issues.filter(i=>i.type!=='description-missing')},null,2));
