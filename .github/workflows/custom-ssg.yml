@@ -19,13 +19,15 @@ jobs:
         with:
           node-version: '22'
       - run: if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
-      - run: npm audit --audit-level=high --json > audit.json
-        continue-on-error: true
+      - run: |
+          mkdir -p evidence
+          cp package-lock.json evidence/
+          npm audit --audit-level=high --json > evidence/audit.json
+        
       - run: npx playwright install chromium
       - run: |
           mkdir -p evidence
           cp package-lock.json evidence/
-          cp audit.json evidence/
           for variant in pages portable repeat; do
             export BASE=/SEO-Playbook ORIGIN=https://k41-origin.github.io
             if [ "$variant" = portable ]; then export BASE="" ORIGIN=https://example.invalid; fi
