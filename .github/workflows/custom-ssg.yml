@@ -1,10 +1,12 @@
-name: Custom SSG compatibility
+name: Website validation
 on:
-  push:
-    branches: [implementation/custom-ssg]
+  workflow_dispatch:
   pull_request:
     branches: [main]
-    paths: ['website/**', '.github/workflows/custom-ssg.yml']
+    paths: ['**.md', 'website/**', '.github/workflows/custom-ssg.yml']
+concurrency:
+  group: website-validation-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -28,7 +30,6 @@ jobs:
       - run: npx playwright install chromium
       - run: |
           mkdir -p evidence
-          cp package-lock.json evidence/
           for variant in pages portable repeat; do
             export BASE=/SEO-Playbook ORIGIN=https://k41-origin.github.io
             if [ "$variant" = portable ]; then export BASE="" ORIGIN=https://example.invalid; fi
@@ -45,3 +46,4 @@ jobs:
         with:
           name: custom-ssg-evidence
           path: website/evidence
+          retention-days: 30
