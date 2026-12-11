@@ -1,0 +1,35 @@
+name: Custom SSG compatibility
+on:
+  push:
+    branches: [prototype/custom-ssg]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install chromium
+      - run: |
+          mkdir -p evidence
+          cp package-lock.json evidence/
+          for variant in pages portable repeat; do
+            export BASE=/SEO-Playbook ORIGIN=https://k41-origin.github.io
+            if [ "$variant" = portable ]; then export BASE="" ORIGIN=https://example.invalid; fi
+            npm run build
+            node validate.mjs custom "$variant"
+            cp validation.json "evidence/$variant.json"
+          done
+          node --input-type=module -e 'import fs from "node:fs";const r=["pages","portable","repeat"].map(v=>JSON.parse(fs.readFileSync("evidence/"+v+".json")));if(r.some(x=>Object.keys(x.counts).length)||r[0].checks.semanticDigest!==r[2].checks.semanticDigest)process.exit(1)'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: custom-ssg-evidence
+          path: website/evidence
