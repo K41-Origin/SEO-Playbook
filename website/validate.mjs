@@ -25,12 +25,16 @@ for(const [url,r] of urls){
  if($('meta[name=robots]').attr('content')?.includes('noindex'))add('knowledge-noindex',url);
  if($('h1').length!==1)add('h1',url,$('h1').length);
  if(!$('main').text().trim())add('main',url);
- if(!$('title').text().trim())add('title',url);
- if(process.env.FOUNDATION_RELEASE!=='1'&&!$('meta[name=description]').attr('content')?.trim())add('description-missing',url);
+ if(!$('title').text().trim()||$('title').text()!==r.documentTitle)add('title',url);
+ if(r.descriptionRequired&&!$('meta[name=description]').attr('content')?.trim())add('description-missing',url);
  if($('link[rel=canonical]').length!==1||$('link[rel=canonical]').attr('href')!==origin+url)add('canonical',url,$('link[rel=canonical]').attr('href'));
  if(/K41-Origin\/k41-core|concept-registry\.md/i.test(html))add('private-reference',url);
  if($('img:not([alt])').length)add('image-alt',url);
  if($('.katex-error').length)add('math-error',url);
+ const math=!!$('.katex').length,mathCss=$('link[rel=stylesheet]').toArray().some(e=>$(e).attr('href')===base+'/assets/katex/katex.min.css');
+ if(math!==mathCss)add('math-stylesheet',url);
+ checks.mathPages=(checks.mathPages||0)+Number(math);
+ checks.mathStylesheetPages=(checks.mathStylesheetPages||0)+Number(mathCss);
 }
 const searchHtml=load(fs.readFileSync('dist/search/index.html','utf8'));if(searchHtml('meta[name=robots]').attr('content')!=='noindex')add('search-indexability','search');
 const records=JSON.parse(fs.readFileSync('dist/assets/search-index.json','utf8'));if(records.length!==rows.length||new Set(records.map(r=>r.url)).size!==rows.length||records.some(r=>!urls.has(r.url)||!r.text))add('search-inventory','search');
