@@ -318,5 +318,49 @@
   "topic:07.10": {
     "title": "On-Page SEO Auditing & Quality Assessment | SEO-Playbook",
     "description": "Audit titles, descriptions, headings, URLs, image elements, and HTML semantics using scoped evidence and remediation checks."
+  },
+  "domain:08": {
+    "title": "Content SEO | SEO-Playbook",
+    "description": "Explore content strategy, planning, briefs, editorial production, quality assurance, revision, maintenance, and content inventory auditing for SEO."
+  },
+  "topic:08.1": {
+    "title": "Introduction to Content SEO | SEO-Playbook",
+    "description": "Understand content SEO objectives, scope, editorial responsibilities, and relationships with other search disciplines."
+  },
+  "topic:08.2": {
+    "title": "Content Strategy & Governance | SEO-Playbook",
+    "description": "Develop content strategy and governance around audience needs, editorial objectives, ownership, and quality standards."
+  },
+  "topic:08.3": {
+    "title": "Content Planning & Portfolio Management | SEO-Playbook",
+    "description": "Plan content portfolios using audience needs, topic coverage, priorities, dependencies, and publication decisions."
+  },
+  "topic:08.4": {
+    "title": "Content Briefs & Editorial Specifications | SEO-Playbook",
+    "description": "Translate research and editorial objectives into actionable content briefs with scope, requirements, and evidence expectations."
+  },
+  "topic:08.5": {
+    "title": "Content Outlining & Information Development | SEO-Playbook",
+    "description": "Design content outlines that organize information around reader tasks, logical progression, and meaningful coverage."
+  },
+  "topic:08.6": {
+    "title": "Content Creation & Production Workflow | SEO-Playbook",
+    "description": "Understand content production workflows, research, drafting, editorial collaboration, and publication preparation."
+  },
+  "topic:08.7": {
+    "title": "Editorial Review, Accuracy & Quality Assurance | SEO-Playbook",
+    "description": "Evaluate content quality through factual accuracy, usefulness, clarity, evidence, and editorial acceptance criteria."
+  },
+  "topic:08.8": {
+    "title": "Content Optimization & Revision | SEO-Playbook",
+    "description": "Revise existing content using diagnosed gaps, reader needs, evidence, and clearly scoped improvement decisions."
+  },
+  "topic:08.9": {
+    "title": "Content Maintenance, Updating & Lifecycle Management | SEO-Playbook",
+    "description": "Maintain published content through lifecycle reviews, freshness checks, ownership, and appropriate update or retirement decisions."
+  },
+  "topic:08.10": {
+    "title": "Content Inventory & Editorial Auditing | SEO-Playbook",
+    "description": "Audit content inventories to identify coverage gaps, duplication, outdated material, and prioritized editorial actions."
   }
 }
