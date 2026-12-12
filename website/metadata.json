@@ -498,5 +498,37 @@
   "topic:11.8": {
     "title": "Internal-Link Maintenance and Governance | SEO-Playbook",
     "description": "Maintain internal linking through content changes, resource migrations, ownership, and recurring quality checks."
+  },
+  "domain:12": {
+    "title": "Off-Page SEO | SEO-Playbook",
+    "description": "Explore off-page SEO, ethical link earning, outreach, digital PR, backlink analysis, link risk management, and online reputation."
+  },
+  "topic:12.1": {
+    "title": "Off-Page SEO Fundamentals and External Signals | SEO-Playbook",
+    "description": "Understand off-page SEO foundations, external references, reputation, and the boundaries of off-site optimization."
+  },
+  "topic:12.2": {
+    "title": "Link Earning and Ethical Link Acquisition | SEO-Playbook",
+    "description": "Explore ethical link earning through useful resources, editorial references, and legitimate relationship building."
+  },
+  "topic:12.3": {
+    "title": "Link Prospecting, Outreach, and Relationship Development | SEO-Playbook",
+    "description": "Identify relevant outreach prospects and develop evidence-led, respectful outreach processes."
+  },
+  "topic:12.4": {
+    "title": "Digital PR and Earned Media | SEO-Playbook",
+    "description": "Understand digital PR campaigns, newsworthy assets, media relationships, and earned coverage."
+  },
+  "topic:12.5": {
+    "title": "Backlink Profile Analysis and Link Evaluation | SEO-Playbook",
+    "description": "Analyze backlink profiles using source relevance, link attributes, data limitations, and contextual evidence."
+  },
+  "topic:12.6": {
+    "title": "Link Spam Policies, Risk, and Remediation | SEO-Playbook",
+    "description": "Identify link spam risks and evaluate appropriate remediation options without assuming every unwanted link requires action."
+  },
+  "topic:12.7": {
+    "title": "Brand Mentions and Off-Site Reputation | SEO-Playbook",
+    "description": "Explore brand mentions, online reputation, and external references without assuming unlinked mentions are ranking signals."
   }
 }
