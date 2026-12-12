@@ -59,6 +59,15 @@ try{
  }
 }catch(e){report.issues.push({error:String(e.stack??e)})}
 finally{await browser?.close();await new Promise(r=>server.close(r));}
+const summarize=values=>{const a=values.filter(Number.isFinite).sort((x,y)=>x-y);return {n:a.length,min:a[0]??null,median:a.length?(a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2:null,max:a.at(-1)??null}};
+report.summary=[];
+for(const route of new Set(report.samples.map(s=>s.route)))for(const cache of ['cold','warm']){
+ const samples=report.samples.filter(s=>s.route===route&&s.cache===cache);
+ report.summary.push({route,cache,ttfb:summarize(samples.map(s=>s.ttfb)),fcp:summarize(samples.map(s=>s.fcp)),lcp:summarize(samples.map(s=>s.lcp?.ms)),cls:summarize(samples.map(s=>s.cls)),blockingEstimate:summarize(samples.map(s=>s.longTaskBlockingEstimate))});
+}
+report.candidateBudgets={status:'observational only',unit:'bytes',js:50000,css:40000,fonts:100000};
+report.assetObservations=report.samples.map(s=>{const sum=re=>s.resources.filter(r=>re.test(r.name)).reduce((n,r)=>n+r.encoded,0);return {route:s.route,repeat:s.repeat,cache:s.cache,js:sum(/\.js$/),css:sum(/\.css$/),fonts:sum(/\.woff2?$/)}});
+report.field={status:'not_collected',reason:'No authorized field acquisition in this lab workflow'};
 fs.writeFileSync('performance-assurance.json',JSON.stringify(report,null,2));
 console.log(JSON.stringify({resources:files.length,samples:report.samples.length,search:report.search.length,issues:report.issues},null,2));
 if(report.issues.length)process.exitCode=1;
