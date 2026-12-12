@@ -1,0 +1,1213 @@
+{
+  "topic:16.1": {
+    "commit": "6e87ab2b33575eb044ae922da973f8a03f458b54",
+    "date": "2026-12-02",
+    "fingerprint": "6f2b096b4aa95e244a8f4658e64022e73617abc1062f89303b2969758eac63b5",
+    "reason": "Contextual navigation to published research methods topic",
+    "reviewStatus": "candidate"
+  },
+  "topic:16.2": {
+    "commit": "6e87ab2b33575eb044ae922da973f8a03f458b54",
+    "date": "2026-12-02",
+    "fingerprint": "099c4c4df5cad76869a2b4f2ee173cc0c93b91e1675ee66534b99dbb3d1825eb",
+    "reason": "Contextual navigation to published research methods topic",
+    "reviewStatus": "candidate"
+  },
+  "topic:16.3": {
+    "commit": "6e87ab2b33575eb044ae922da973f8a03f458b54",
+    "date": "2026-12-02",
+    "fingerprint": "40fc50b4d47378f4231c52f27663e302fb7dc5a28660ca9113f3fcaebb91ef0a",
+    "reason": "Contextual navigation to published research methods topic",
+    "reviewStatus": "candidate"
+  },
+  "topic:16.4": {
+    "commit": "6e87ab2b33575eb044ae922da973f8a03f458b54",
+    "date": "2026-12-02",
+    "fingerprint": "fa788fb0965fca5c16fd9a81d54bcf2fda61fafebd1c397f16ddac996f33e6a8",
+    "reason": "Contextual navigation to published research methods topic",
+    "reviewStatus": "candidate"
+  },
+  "topic:16.5": {
+    "commit": "6e87ab2b33575eb044ae922da973f8a03f458b54",
+    "date": "2026-12-02",
+    "fingerprint": "4b8315892a00a8e801d962733c8eeb3968fcfd116decae4c4020f9ddf6b2842d",
+    "reason": "Contextual navigation to published research methods topic",
+    "reviewStatus": "candidate"
+  },
+  "topic:16.6": {
+    "commit": "6e87ab2b33575eb044ae922da973f8a03f458b54",
+    "date": "2026-12-02",
+    "fingerprint": "a1a41d155bbc79af336946bca033b638f9484fb262e956bcf91038b37c0b3820",
+    "reason": "Contextual navigation to published research methods topic",
+    "reviewStatus": "candidate"
+  },
+  "topic:16.7": {
+    "commit": "6e87ab2b33575eb044ae922da973f8a03f458b54",
+    "date": "2026-12-02",
+    "fingerprint": "d245450a62f8dd99466335b2900792cc560792a9c8acf86d03c9ffb56ce9037b",
+    "reason": "Contextual navigation to published research methods topic",
+    "reviewStatus": "candidate"
+  },
+  "topic:16.8": {
+    "commit": "6e87ab2b33575eb044ae922da973f8a03f458b54",
+    "date": "2026-12-02",
+    "fingerprint": "3be535a75ef1399716c9ec7a948738bcc9d0bc0f91fdf78cecc39ef67251ecf1",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "root": {
+    "commit": "6e87ab2b33575eb044ae922da973f8a03f458b54",
+    "date": "2026-12-02",
+    "fingerprint": "4e087b44177cfd8e47f51d84535857fa0fd3f7cd6dbf9edca5e66bc2081526c7",
+    "reason": "Material navigation: Domain 16 scope and completion update.",
+    "reviewStatus": "candidate"
+  },
+  "topic:01.1": {
+    "commit": "21331a9f4bc73500fb952a171b47e0406c9a96bb",
+    "date": "2026-11-23",
+    "fingerprint": "468bd05e620b1acfa8b94808cc6344f5c6dca138b985862d01ba5eb102481d90",
+    "reason": "Substantive revision: technical eligibility and discipline scope.",
+    "reviewStatus": "candidate"
+  },
+  "topic:01.2": {
+    "commit": "4e194b04086b415751e16c637741ecda687de301",
+    "date": "2026-11-30",
+    "fingerprint": "96aa62396a1a1f080342c22c02f6b90cc984e7ccaa1cedb077444cc64281bf42",
+    "reason": "Contextual navigation: operational measurement relationship.",
+    "reviewStatus": "candidate"
+  },
+  "topic:01.3": {
+    "commit": "41362013cd7fc61e5a254dd0f1bd658a3e4d709b",
+    "date": "2026-12-01",
+    "fingerprint": "f95301c2e177af926f2d0d6a48130cb217a4ef6345930d6f59ca27c0db05d6d3",
+    "reason": "Contextual navigation: AI-mediated ecosystem transformation.",
+    "reviewStatus": "candidate"
+  },
+  "topic:01.4": {
+    "commit": "c0eb2981e60f5f2dfbbd30fba54ca6a6254af123",
+    "date": "2026-11-30",
+    "fingerprint": "e7d35c75a8289bfeb9a7151e31d069ce8f23817d315594073a4f1bb8bf9cc5f2",
+    "reason": "Substantive revision: attribution and causation boundaries.",
+    "reviewStatus": "candidate"
+  },
+  "topic:01.5": {
+    "commit": "b42c0104c6da2e6c904005bc05c5c0bd4b9cc9f2",
+    "date": "2026-11-24",
+    "fingerprint": "bc897351f027f0139235730b0b902945075f0734db39e6cbf0b409f067c880d6",
+    "reason": "Substantive revision: off-page SEO ownership boundaries.",
+    "reviewStatus": "candidate"
+  },
+  "domain:01": {
+    "commit": "c0eb2981e60f5f2dfbbd30fba54ca6a6254af123",
+    "date": "2026-11-30",
+    "fingerprint": "837f04938f47b4d9005a4e2c16d58178105a053aafcfade32ce2678574fb37a9",
+    "reason": "Contextual navigation: attribution and causal evaluation ownership; later anchor relocation excluded.",
+    "reviewStatus": "candidate"
+  },
+  "topic:02.1": {
+    "commit": "c0304a93901fe594434f12225f6f0c52f98c8655",
+    "date": "2026-12-01",
+    "fingerprint": "5e60901214c7b779bbdf413718d3077707219802a432d61287fa05d17bdd9fa9",
+    "reason": "Contextual navigation: historical search paradigm evolution.",
+    "reviewStatus": "candidate"
+  },
+  "topic:02.3": {
+    "commit": "6403a1130c7d80aa3a1fd684d71a3d0f3c089afa",
+    "date": "2026-11-23",
+    "fingerprint": "75364bd37158501f11ecbc1006567d399f45b84c876334aaa4a4704fa7278988",
+    "reason": "Substantive revision: IndexNow and Bing submission support.",
+    "reviewStatus": "candidate"
+  },
+  "topic:02.4": {
+    "commit": "d13424c0afe400e92f1520cb4560b495cf6b23c1",
+    "date": "2026-11-23",
+    "fingerprint": "0afe0fd2d2efd71f352aad9eff3ad03322a256115efa8ff877277223424ff6f3",
+    "reason": "Substantive revision: AI training preference standards status.",
+    "reviewStatus": "candidate"
+  },
+  "topic:02.9": {
+    "commit": "c884afe2437917a8432a99ac7bbfeb5b0fc995ec",
+    "date": "2026-12-01",
+    "fingerprint": "c3f3c67eb916d85d045dca8ed17f1ec4876a6d7f6443fe80e9b5cf3615c5d566",
+    "reason": "Contextual navigation: answer-oriented discovery and synthesis.",
+    "reviewStatus": "candidate"
+  },
+  "topic:02.10": {
+    "commit": "68fa40763e9794eacb3285a033f51024f57670ff",
+    "date": "2026-11-23",
+    "fingerprint": "9da8de37a26f7df649fffac672736f7ba9e07ca848074ffa73a681135a0c6080",
+    "reason": "Substantive correction: Borg infrastructure explanation; later access-date edits excluded.",
+    "reviewStatus": "candidate"
+  },
+  "topic:02.11": {
+    "commit": "742d133f818dd416c428157f6a293108984eabf1",
+    "date": "2026-12-01",
+    "fingerprint": "6e8936719ddc5decc8b2666b6bcf473a6689acf6194a64219dd8a478f71a64ad",
+    "reason": "Contextual navigation: AI-mediated discovery evolution.",
+    "reviewStatus": "candidate"
+  },
+  "topic:02.12": {
+    "commit": "556e329c5fb5f8a52331da0b3b0a104d069b16c6",
+    "date": "2026-11-15",
+    "fingerprint": "cee498b5f744232b5833b7a221daf8f9ec357557ab963c75b28230b52908c70d",
+    "reason": "Substantive correction: IR textbook attribution and evaluation scope; later access-date edits excluded.",
+    "reviewStatus": "candidate"
+  },
+  "topic:02.2": {
+    "commit": "b30666989011a0287515cc2e4d82973c5477cc41",
+    "date": "2026-11-21",
+    "fingerprint": "5dc3378f3de77042545e72ac14b5f3f81aad9d004ebefc3ee4f080721c984815",
+    "reason": "Contextual navigation",
+    "reviewStatus": "candidate"
+  },
+  "topic:02.5": {
+    "commit": "29213fd511ec1472fbc93a22ddc3cc25c4ef7e46",
+    "date": "2026-11-17",
+    "fingerprint": "deb80df1043bf1384092b96627d99fdaba9be336dac1fccdc828fe0522919d9d",
+    "reason": "Contextual navigation",
+    "reviewStatus": "candidate"
+  },
+  "topic:02.6": {
+    "commit": "0ee6ca68dcd9953b7c80c60da25ef3f9ff72e419",
+    "date": "2026-11-17",
+    "fingerprint": "da08e795f8fc488803598e9cbfedc2bf8209be70bbb95e00bf260f1cd64ec9bc",
+    "reason": "Contextual navigation",
+    "reviewStatus": "candidate"
+  },
+  "topic:02.7": {
+    "commit": "30e275159f84b56b4b87461b2cad3dea6b67a965",
+    "date": "2026-11-23",
+    "fingerprint": "4da7f82519862c68b8ac5562b00a08287b8f17e425df26d64367c282fb35f5bc",
+    "reason": "Correct Bing semantic matching interpretation",
+    "reviewStatus": "candidate"
+  },
+  "topic:02.8": {
+    "commit": "bc6d25fcacff7eeb68df72ea317a7e7bc35410b6",
+    "date": "2026-11-19",
+    "fingerprint": "6e56f14fb4eb41049474c72f72241898936f91dc726cc9bc4c660c223976a16c",
+    "reason": "Distinguish neural ranking and retrieval",
+    "reviewStatus": "candidate"
+  },
+  "domain:02": {
+    "commit": "22d4f204e7908d14c2455496045792a14bd13596",
+    "date": "2026-11-14",
+    "fingerprint": "1333561b3d8d95f7ff0243267490bf207c12a4656a181a80e16f3db430251136",
+    "reason": "Explicit ranking stage in pipeline",
+    "reviewStatus": "candidate"
+  },
+  "topic:03.1": {
+    "commit": "57e63b0ab29a00ec33a5f9830984c0176a4b317e",
+    "date": "2026-11-15",
+    "fingerprint": "7c5efaccb0ba43dc9dbd844c4accdd288405b027ca77f2186fdb1a447f2a3acf",
+    "reason": "Ranking lifecycle navigation",
+    "reviewStatus": "candidate"
+  },
+  "topic:03.2": {
+    "commit": "c5d3d4ddf6b38aa90f536183d1c617c920333700",
+    "date": "2026-11-17",
+    "fingerprint": "1382d816b977dcf8996c2b2469a1dc1f5980de13ab19d29585ff9c7df20b520b",
+    "reason": "Retrieval fusion versus ranking stages",
+    "reviewStatus": "candidate"
+  },
+  "topic:03.3": {
+    "commit": "1139b2294be13e4f810d624a5a16cdcfe1c6d9f5",
+    "date": "2026-11-15",
+    "fingerprint": "4bd6c11b3f76a6765ba4a81032377ef85b6dd5cbb49e86be1f422b73458cf746",
+    "reason": "Ranking inputs versus evaluation metrics",
+    "reviewStatus": "candidate"
+  },
+  "topic:03.4": {
+    "commit": "4840547b5f999abdb2a7aebb0c6e2c0f46cb6c5d",
+    "date": "2026-11-19",
+    "fingerprint": "f79b1b58bdd5fe709f90c17872c2eb6bd76becee5c40387cb6fd660cf34a7903",
+    "reason": "Page relevance implementation boundary",
+    "reviewStatus": "candidate"
+  },
+  "topic:03.5": {
+    "commit": "b42c0104c6da2e6c904005bc05c5c0bd4b9cc9f2",
+    "date": "2026-11-24",
+    "fingerprint": "2b80685164061b04aa231af4aa9e16cac1f0659f62aa31b13eb8a1e5de52bce2",
+    "reason": "Backlink evaluation ownership",
+    "reviewStatus": "candidate"
+  },
+  "topic:03.6": {
+    "commit": "e9976f105b9460ec1b5a1bbc2874fa3d4e908c77",
+    "date": "2026-11-19",
+    "fingerprint": "87ff16e09da7449b47507e12a54765432ff0d630a07215ec529ec7966671c8d8",
+    "reason": "Editorial review and revision boundaries",
+    "reviewStatus": "candidate"
+  },
+  "topic:03.7": {
+    "commit": "b42c0104c6da2e6c904005bc05c5c0bd4b9cc9f2",
+    "date": "2026-11-24",
+    "fingerprint": "f6e29d4817f03a4e78bf460eba2c263518c083f02924f05a4cf14d2f9d5898f6",
+    "reason": "Policy compliance and remediation scope",
+    "reviewStatus": "candidate"
+  },
+  "topic:03.8": {
+    "commit": "430dbe2b815af740a54c60a7b092e914a967650b",
+    "date": "2026-11-14",
+    "fingerprint": "9070c74b38f274ddcac36e6f17256bf32b313f2bf586b31b9ec40f8531021e5a",
+    "reason": "Initial content publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:03.9": {
+    "commit": "0523dabdf6c11f4b69f1a3ab584a6a86d21df1e8",
+    "date": "2026-11-15",
+    "fingerprint": "8be316a28a8f4fac259cc00e58786ae77246b24459c720fe775e0a762fee0f86",
+    "reason": "Google personalization controls revision",
+    "reviewStatus": "candidate"
+  },
+  "topic:03.10": {
+    "commit": "32cf4311cf79e8424d776a305d6551b69aa149d1",
+    "date": "2026-11-15",
+    "fingerprint": "f82ade72c8f6f0851ed21465d46c7d8a600339c93f23cb4e2d5514e6e1d01970",
+    "reason": "Local ranking terminology correction",
+    "reviewStatus": "candidate"
+  },
+  "topic:03.11": {
+    "commit": "bd1605fd3de0a0c91740ca701d7261f14352244c",
+    "date": "2026-12-01",
+    "fingerprint": "d219ef6782e0e8c0113ddbdac0cc3c1e440c8d0c265419cc4cdc13764bb6f108",
+    "reason": "AI search evolution relationship",
+    "reviewStatus": "candidate"
+  },
+  "topic:03.12": {
+    "commit": "5957339544b2622e65631d0a375c280d18498dd6",
+    "date": "2026-11-19",
+    "fingerprint": "3971e3dfbedd565790df005b6c5b120ce29029828e132f3a01955112729cb5da",
+    "reason": "Evaluation methodology boundary",
+    "reviewStatus": "candidate"
+  },
+  "topic:03.13": {
+    "commit": "b1bfca9b2e3441b5fe42cc49ac215c091b9dac2e",
+    "date": "2026-12-01",
+    "fingerprint": "f56c95d85bf631c3da2b367d1cd70be0cdb7b6c09c12bf05441eec4493001ec2",
+    "reason": "Search paradigm evolution boundary",
+    "reviewStatus": "candidate"
+  },
+  "domain:03": {
+    "commit": "5814fd57c494a2d7371518470dabab48a1413bf0",
+    "date": "2026-11-19",
+    "fingerprint": "dceefca5adc66d069d78d0dc814089dd86c09d4cf8795e2a398886fa7977551b",
+    "reason": "Neural ranking ownership",
+    "reviewStatus": "candidate"
+  },
+  "topic:04.1": {
+    "commit": "17350dbd14694116e7547ab4e3f257dce0d3eec1",
+    "date": "2026-12-01",
+    "fingerprint": "96c49df02cdf011ce8feaaf1ceab4c2ea892ef4b15fb5b24d877a515d0f8905e",
+    "reason": "AI discovery context",
+    "reviewStatus": "candidate"
+  },
+  "topic:04.2": {
+    "commit": "f755fd50a0fc742e57e38a60b5bf5ff00a36ff6f",
+    "date": "2026-11-17",
+    "fingerprint": "03ee777531052f2410e83c20b77beed83ef91f664b080a87c67697ae8182fef6",
+    "reason": "Multimodal representation revision",
+    "reviewStatus": "candidate"
+  },
+  "topic:04.3": {
+    "commit": "d60461dd1a5eb30dd205fb8d4bcab3b3025a98d6",
+    "date": "2026-11-17",
+    "fingerprint": "cae9c3e651dfb4820f5a553efdb7a8bcb076e90c00e5de1c5d21836e7303a54c",
+    "reason": "Published indexing topic integration",
+    "reviewStatus": "candidate"
+  },
+  "topic:04.4": {
+    "commit": "c6b4c7f83a3ae9dc541f217e9df38011189ba8c3",
+    "date": "2026-11-17",
+    "fingerprint": "a06fd9a9adfbc395895745cc2cd3fb20e356befc156a6e0430cee442ad542a1e",
+    "reason": "Finite state dictionary clarification",
+    "reviewStatus": "candidate"
+  },
+  "topic:04.5": {
+    "commit": "3c2c583c97ec0785e88ad82dc875cfded7d6eebc",
+    "date": "2026-11-17",
+    "fingerprint": "20ae1a8633f492112d452b806e4f1bdc43deb65dec60c60e7ecd29a93fa489bd",
+    "reason": "Published ranked retrieval integration",
+    "reviewStatus": "candidate"
+  },
+  "topic:04.6": {
+    "commit": "a196d9268861981fcc2febad52cc9d1934a7d7bb",
+    "date": "2026-11-17",
+    "fingerprint": "400d622c6dc7b0f2881a1d66b11d5d60727699a94d5241ab9434a169fce495f6",
+    "reason": "Dense representation relationship",
+    "reviewStatus": "candidate"
+  },
+  "topic:04.7": {
+    "commit": "98f12ff90888325777c4e27ff2f93c776a6c1627",
+    "date": "2026-11-17",
+    "fingerprint": "173f86b0e49311e01103f37b6793e2e9c953e6f821131ac0dd4f41c6b6e7e5cb",
+    "reason": "PRP independence assumption",
+    "reviewStatus": "candidate"
+  },
+  "topic:04.8": {
+    "commit": "1d9ff65f3ecca528cf10098750424c135d39fc5e",
+    "date": "2026-11-19",
+    "fingerprint": "11f7b5a063c98bd2b71ebd723d62bedc7b349777659e6d4fd404b3bbb05c876b",
+    "reason": "Keyword expansion ownership boundary",
+    "reviewStatus": "candidate"
+  },
+  "topic:04.9": {
+    "commit": "c884afe2437917a8432a99ac7bbfeb5b0fc995ec",
+    "date": "2026-12-01",
+    "fingerprint": "e14b8000e37e7c77f656611d8a22730e165ffdfb0688b682efccb9094e671cb6",
+    "reason": "Retrieval and synthesis relationship",
+    "reviewStatus": "candidate"
+  },
+  "topic:04.10": {
+    "commit": "c884afe2437917a8432a99ac7bbfeb5b0fc995ec",
+    "date": "2026-12-01",
+    "fingerprint": "4baf979e9e30af35b9ca787d4562dc0fcfb399cb57d4e7069af7b2673e122f30",
+    "reason": "Retrieval and synthesis relationship",
+    "reviewStatus": "candidate"
+  },
+  "topic:04.11": {
+    "commit": "4fc184b2b7acc0d23948125f244cf27eca109f43",
+    "date": "2026-11-19",
+    "fingerprint": "be344785d876c524c73e1414ea6abf9d6fce00e368275446c7fcbd9bf0eecbe5",
+    "reason": "TREC judgment scale correction",
+    "reviewStatus": "candidate"
+  },
+  "topic:04.12": {
+    "commit": "7484d400c81bd3004fa38394fa17d1d079ee8153",
+    "date": "2026-11-17",
+    "fingerprint": "0a4cb57299e66522de4429105670123b0d0e4a7e812cdbb857f0ba721352f01d",
+    "reason": "nDCG worked example correction",
+    "reviewStatus": "candidate"
+  },
+  "domain:04": {
+    "commit": "6c770d9361a2c6b8233047e464f6ebef592040ba",
+    "date": "2026-11-17",
+    "fingerprint": "c538cd4f2e52cd33b1c0416da5d185115fe5adbcc9bc1f8314f36c1c2936a14c",
+    "reason": "Completed topic inventory and evaluation scope",
+    "reviewStatus": "candidate"
+  },
+  "topic:05.1": {
+    "commit": "93d538b73ab4d74c6314750da884dc2edd20ee17",
+    "date": "2026-11-18",
+    "fingerprint": "84244010005b4c8f40e09b7fa983284554c5851ebdf97558ad2b842cc7fc6977",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:05.2": {
+    "commit": "33abfd7b6bcdec1dcc2373866dbfe03dd94bf420",
+    "date": "2026-11-19",
+    "fingerprint": "21ab8372af44b074bdf7822e554cb58f1dbb17c78269d9ce5c47edbdfe6d7b41",
+    "reason": "Entity identification relationship",
+    "reviewStatus": "candidate"
+  },
+  "topic:05.3": {
+    "commit": "0b7750d48eee1bcc699b76d0fee5b76204cb271d",
+    "date": "2026-11-18",
+    "fingerprint": "090df68b680e8f5bbe1e858af38fcb42297b364568c8e949d27cd19f65a8436a",
+    "reason": "Contextual navigation to metrics",
+    "reviewStatus": "candidate"
+  },
+  "topic:05.4": {
+    "commit": "6e7396372d185b0454129e28c80c50d564e71023",
+    "date": "2026-11-18",
+    "fingerprint": "03c7a5121d572ab8929de08a43eeafe801e32b8891041e39b8cbfae8d03d1105",
+    "reason": "Audience evidence boundary",
+    "reviewStatus": "candidate"
+  },
+  "topic:05.5": {
+    "commit": "6c05ddfcba5a80cb1bac8d16a46da2bf6579a70a",
+    "date": "2026-11-18",
+    "fingerprint": "ff3cfc47acb87e1cf302048fcc1140cd2dadf97d9fa9f8b8ca9cafc6a3cc38a2",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:05.6": {
+    "commit": "535ab053550ebdb6aedb44ad8f57a5b88a6bea70",
+    "date": "2026-11-19",
+    "fingerprint": "4f04800ca75472bfe7a1a937b7bff78df4a2baa1cdd66145b8c012e5ea2b00ae",
+    "reason": "SERP research ownership clarification",
+    "reviewStatus": "candidate"
+  },
+  "topic:05.7": {
+    "commit": "36f96fb44553dad66a6b8e086308bec05b218f76",
+    "date": "2026-11-18",
+    "fingerprint": "87c73fc660c5042b62bad3eb96d59cdf5c9fbe216d9fd66546f236347e74b68b",
+    "reason": "Jaccard similarity clarification",
+    "reviewStatus": "candidate"
+  },
+  "topic:05.8": {
+    "commit": "54523d8ee1a45b156fc34b60d8b6f003458dcd23",
+    "date": "2026-11-19",
+    "fingerprint": "976f0ed199a83c012d69e7a890199557d0f067b59188abd4700e53dca86d110d",
+    "reason": "Published mapping handoff",
+    "reviewStatus": "candidate"
+  },
+  "topic:05.9": {
+    "commit": "06e15bb0cd4964950d6bfdd3188024fc29a85be1",
+    "date": "2026-11-21",
+    "fingerprint": "8758194022f072331bdf6a4b8d8580a3db9f6bc499e32662d3f22fd1358dee16",
+    "reason": "Semantic architecture boundary",
+    "reviewStatus": "candidate"
+  },
+  "domain:05": {
+    "commit": "02f9c7910487c674fa68e090162feea5c9b059e1",
+    "date": "2026-11-19",
+    "fingerprint": "4084ab1ed00f1902020bbf2759d5696ca433ea38833dacfe9be60c29ec974e8d",
+    "reason": "Content SEO integration",
+    "reviewStatus": "candidate"
+  },
+  "topic:06.1": {
+    "commit": "8f70c0ff44309cf5c74f05f1870ee58342469808",
+    "date": "2026-11-19",
+    "fingerprint": "e4f13b22335797cf9db25944547cdd9594b1a2eabc2219dc3ba87716a45684d8",
+    "reason": "Source-page distinction",
+    "reviewStatus": "candidate"
+  },
+  "topic:06.10": {
+    "commit": "4847e42383f2668a5c428bdddef4dbb54dbdfe84",
+    "date": "2026-11-19",
+    "fingerprint": "eac2116813063caefc9d8d96d2a43882bfef7292f41d6e9f3b513c4f9d603a31",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:06.11": {
+    "commit": "0acc7cc1aeb7713a952336e81f2483f360dae5bc",
+    "date": "2026-12-02",
+    "fingerprint": "7bdcfac5885be7c427229344725b73d75931ca5a546092a7703172d03d78fd04",
+    "reason": "Attribution scope expansion",
+    "reviewStatus": "candidate"
+  },
+  "topic:06.2": {
+    "commit": "5ef513206a134ead97c2f02ee7186daaa47713a6",
+    "date": "2026-11-19",
+    "fingerprint": "2da93f429ff3185e8c41c8f4673f5e26ecce36836a5632656270f8e74bd44516",
+    "reason": "Snippet authoring boundary",
+    "reviewStatus": "candidate"
+  },
+  "topic:06.3": {
+    "commit": "65900f1a31a83b735495773e6edeafc29e5037d3",
+    "date": "2026-11-25",
+    "fingerprint": "78adf7a7219a43d6bd10326e10482da8c894e91cf4e3b3d083394d5a6789ac6c",
+    "reason": "Structured data ownership revision",
+    "reviewStatus": "candidate"
+  },
+  "topic:06.4": {
+    "commit": "d9668c4339b42aaf7fafa3f42a4c6a2cc5347b88",
+    "date": "2026-11-19",
+    "fingerprint": "a1f9720d6afe25b4ebcf0dba78b689b7000fabaf0507c62e588281cd5f92fa10",
+    "reason": "Feature classification correction",
+    "reviewStatus": "candidate"
+  },
+  "topic:06.5": {
+    "commit": "98bbb39982390785dfac3e9a751af04938a9bd3b",
+    "date": "2026-11-21",
+    "fingerprint": "8b7e01e3069bd44952213d3151492fb62bae902913f524f9cad0f4d6ed04dd8e",
+    "reason": "Entity disambiguation boundary",
+    "reviewStatus": "candidate"
+  },
+  "topic:06.6": {
+    "commit": "ba42b18309ce1bd7e6482a0fee6cae60f358ed1e",
+    "date": "2026-11-19",
+    "fingerprint": "66de1fe66756c3559a2cf88c401d43126c4d73e89ff69e81b816389da26c8cd2",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:06.7": {
+    "commit": "bbd0db5e7586ad0eda75f65dfca9a77352d556c0",
+    "date": "2026-11-19",
+    "fingerprint": "b1876c655c0b0fa8e647d4270995dcb3bf215246c34eb1ad22761a8b0a099419",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:06.8": {
+    "commit": "7c071e72b09ac48d47fae0625ef31b1eec9e9f4e",
+    "date": "2026-11-19",
+    "fingerprint": "500b3798dac9457e719838cfa7d0b519368551f5680e009a4b08d735ff82b405",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:06.9": {
+    "commit": "5654a0afec9cf91aa15638b978fce23eca4b2b94",
+    "date": "2026-11-19",
+    "fingerprint": "12c0ba79994255236d66580f383da6485cc4ec5fb7aece3a5dda1e351a4b17f4",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "domain:06": {
+    "commit": "3456996d90b5e3372c443c6c6373b2cb0eaa29aa",
+    "date": "2026-11-21",
+    "fingerprint": "36579af44e31de032324c8c78154ed6407491f4b4fc932359b0b357bdc789342",
+    "reason": "Expanded reader-facing audit evidence and limitations",
+    "reviewStatus": "candidate"
+  },
+  "topic:07.1": {
+    "commit": "2c296f44e0557352e4fd13a4b74e9de5af44f816",
+    "date": "2026-11-21",
+    "fingerprint": "1cf813bd123ba8ffa32a99721e723b881ab22e4f9afff6ddf00264756dbf938f",
+    "reason": "Direct navigation to published audit topic",
+    "reviewStatus": "candidate"
+  },
+  "topic:07.2": {
+    "commit": "9cb15e649f625a691f37499f3332af7f034876f8",
+    "date": "2026-11-19",
+    "fingerprint": "96662e2ccc50074f42355546e0c6b3189468cf80765db9c74a856c3e5088db5f",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:07.3": {
+    "commit": "15ff48ba33aefb052836b2533988c6bb42948816",
+    "date": "2026-11-19",
+    "fingerprint": "4a62a908af46155c1944699b73eb13460c3a63ab66c944575fc09df694393ecf",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:07.4": {
+    "commit": "769dbd385826900eb5c0b4d7f5a624304f554340",
+    "date": "2026-11-19",
+    "fingerprint": "a9139e5827de3a68b4f2dee556522466f6503221cc07523159f98bc6691c7d77",
+    "reason": "Workflow and audit navigation",
+    "reviewStatus": "candidate"
+  },
+  "topic:07.5": {
+    "commit": "e621640fd9716d6912366f5face925cb8a03e272",
+    "date": "2026-11-19",
+    "fingerprint": "c107c5963dacbdeab4758957ba2b150f0c6cad815d4c70e9bdf938dcd23c77ae",
+    "reason": "Specific editorial structure handoff",
+    "reviewStatus": "candidate"
+  },
+  "topic:07.6": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "c523942ed2e3098d5cb209771d4e3969f3163532801cdd09565d8b82c1c46c66",
+    "reason": "Canonical English main content migration",
+    "reviewStatus": "candidate"
+  },
+  "topic:07.7": {
+    "commit": "e1a9578ff571f6d2c70587036e26fcb199002a53",
+    "date": "2026-11-22",
+    "fingerprint": "d14f86db2708650d66846ea271b6befd764c81b920fc1e62ff286ba5ae72170c",
+    "reason": "Expanded HTML image examples",
+    "reviewStatus": "candidate"
+  },
+  "topic:07.8": {
+    "commit": "d0fcfb7cb109d265c81feebb141fd431e319b254",
+    "date": "2026-11-22",
+    "fingerprint": "5c1049f40ceaace7a0470afb92b1b30b887fe6a45e33914ec637b219079c841d",
+    "reason": "Expanded semantic HTML examples",
+    "reviewStatus": "candidate"
+  },
+  "topic:07.9": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "022e2ddbdf737109d97f286a54887dc9972b144910c63540b31b4f699c046c63",
+    "reason": "Canonical English main content migration",
+    "reviewStatus": "candidate"
+  },
+  "topic:07.10": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "9d4420f8879124591b3e6bf5f2e97f8dd2930d6577990f3a61b8513705d3f105",
+    "reason": "Canonical English main content migration",
+    "reviewStatus": "candidate"
+  },
+  "domain:07": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "2b2f2c6920991ad93bd00282e18ea58346a99dc87b1ff3d29a4a77de32a0e3f4",
+    "reason": "Canonical publication navigation migration",
+    "reviewStatus": "candidate"
+  },
+  "topic:08.1": {
+    "commit": "224bbab556480e42d88433c83dddf6fb536ac5a8",
+    "date": "2026-11-21",
+    "fingerprint": "973881a20b748b152b5fb56d4813bcd77bf1289bc21cd59bfb367e9bca09cf8e",
+    "reason": "Restored contextual navigation",
+    "reviewStatus": "candidate"
+  },
+  "topic:08.2": {
+    "commit": "1b020f86dec607d9a01b8a54c8a383a00ae30742",
+    "date": "2026-11-19",
+    "fingerprint": "cee41a98c94802db4fbaafb13925fbb88d44a9974aab7f3eb92cfdcf23b19565",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:08.3": {
+    "commit": "f51d633cfd60bee7080a98d54b08273d4054dec3",
+    "date": "2026-12-01",
+    "fingerprint": "509ec7a1d0a4d9230bbf70360a93aa3f8648758c85daf02b78e943a03cb8a386",
+    "reason": "Enterprise portfolio ownership boundary",
+    "reviewStatus": "candidate"
+  },
+  "topic:08.4": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "e58c46fc6513a5209a262ea7ebf70b873f7c60d39c11e3c009fa5749f419c04e",
+    "reason": "Canonical English main content migration",
+    "reviewStatus": "candidate"
+  },
+  "topic:08.5": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "8c2390eb52c1cf5c0ef674795fee1aff2c81a9e28b0d4bdd8f5100364aaf27cf",
+    "reason": "Canonical English main content migration",
+    "reviewStatus": "candidate"
+  },
+  "topic:08.6": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "337387bf22fd9bc160e56d91a9651f560ceee74f2df761849d75ec06c4b78c29",
+    "reason": "Canonical English main content migration",
+    "reviewStatus": "candidate"
+  },
+  "topic:08.7": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "124faa1e8a91988f3a11a1a17f5935f9b42f6db45e74faba5e00504a62ec85ec",
+    "reason": "Canonical English main content migration",
+    "reviewStatus": "candidate"
+  },
+  "topic:08.8": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "50e95f5c4962eb156f0fe245b00acbb171e633ff16ba16022eb9ef5516f21013",
+    "reason": "Canonical English main content migration",
+    "reviewStatus": "candidate"
+  },
+  "topic:08.9": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "5cd1005913f0f9f445521be94e247401ce957ffa45d53d6a78df1ebeca808e00",
+    "reason": "Canonical English main content migration",
+    "reviewStatus": "candidate"
+  },
+  "topic:08.10": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "d472af61328f9fc435fa13c21c8f112182f3d3c28dfd1985b7972464a3501dac",
+    "reason": "Canonical English main content migration",
+    "reviewStatus": "candidate"
+  },
+  "domain:08": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "2df8f1a6742aa23bd4affbbdea6846df23de91c9778c86799448176bc95af26b",
+    "reason": "Canonical publication navigation migration",
+    "reviewStatus": "candidate"
+  },
+  "topic:09.3": {
+    "commit": "ff808f7d669a1badbb363e0d551a14d9ac0bfce8",
+    "date": "2026-11-21",
+    "fingerprint": "144f7ae97dbc49f5f2d448bba235dd4d657ae5e6bd27603143b7bc7f6c9c6363",
+    "reason": "Published relationship modeling handoff",
+    "reviewStatus": "candidate"
+  },
+  "topic:09.8": {
+    "commit": "4c25dd17ce2cd6be4fa7134abbf45f6e4bc38e68",
+    "date": "2026-11-21",
+    "fingerprint": "40be86a6cf5e015923fea3c04c16a2aa362330dbf1125036ca3bb0a1edd4c4a2",
+    "reason": "Semantic governance integration",
+    "reviewStatus": "candidate"
+  },
+  "topic:10.1": {
+    "commit": "c33afc9bbc50290e3f95700e147ca17b03e6fbe0",
+    "date": "2026-11-24",
+    "fingerprint": "d2f0675ed7fbef02dfb187d56622b1a32691c5fd660abcb9374d4189f218ea72",
+    "reason": "Crawl budget scope clarification",
+    "reviewStatus": "candidate"
+  },
+  "topic:10.2": {
+    "commit": "65900f1a31a83b735495773e6edeafc29e5037d3",
+    "date": "2026-11-25",
+    "fingerprint": "0f1afdda627d8b320fadcfc24f15b068c8739dfb5629b9a96328f7af7a400a91",
+    "reason": "Technical path handling revision",
+    "reviewStatus": "candidate"
+  },
+  "topic:10.3": {
+    "commit": "65900f1a31a83b735495773e6edeafc29e5037d3",
+    "date": "2026-11-25",
+    "fingerprint": "0245f4d0ccfff3ec585633db894ac794153546b99ffaf972e8b6ee71f5ac819c",
+    "reason": "Crawl management scope revision",
+    "reviewStatus": "candidate"
+  },
+  "topic:10.5": {
+    "commit": "b70c3b1dfe67c611a89803c95d988460f8819232",
+    "date": "2026-11-23",
+    "fingerprint": "5a2b8737c653071a1dd3cdf2c8dbb14c683229ca4e93360be80661ba26ed5228",
+    "reason": "Sitemap protocol and directory scope correction",
+    "reviewStatus": "candidate"
+  },
+  "topic:10.6": {
+    "commit": "21e3d92424fad276ce4f7e88fef561afca30300b",
+    "date": "2026-11-23",
+    "fingerprint": "4d65d431c9ace8c936b0b56634105df7c28b3959f2de34479733aedee9ad3023",
+    "reason": "Extensive indexability and canonicalization revision",
+    "reviewStatus": "candidate"
+  },
+  "topic:10.7": {
+    "commit": "65900f1a31a83b735495773e6edeafc29e5037d3",
+    "date": "2026-11-25",
+    "fingerprint": "60a43887a5d02bf052a37f0a2d9391adca332e14666cd1d3fe3a34b6c6497f7d",
+    "reason": "URL migration maintenance handoff",
+    "reviewStatus": "candidate"
+  },
+  "topic:10.11": {
+    "commit": "65900f1a31a83b735495773e6edeafc29e5037d3",
+    "date": "2026-11-25",
+    "fingerprint": "26bfe6313e21aafd05f0f3657ca25d07c2b5fcade8ff477083778eb4132572ea",
+    "reason": "Structured data ownership clarification",
+    "reviewStatus": "candidate"
+  },
+  "topic:10.12": {
+    "commit": "1f4edb33394a42684f8ba6e18ecf45c89c84ac8b",
+    "date": "2026-12-01",
+    "fingerprint": "c4ccdacff7b500e2894fb20573a52021a980a3b4aae2234cbf1685dbf0971ee5",
+    "reason": "Operational telemetry integration",
+    "reviewStatus": "candidate"
+  },
+  "topic:09.1": {
+    "commit": "c3da743d9d35bebb7d796a47f43b15c0de8e0737",
+    "date": "2026-11-19",
+    "fingerprint": "a98aa17725d63e339b7ec49979d0acd069a527f33433a3e52bd5327c179e2f66",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:09.2": {
+    "commit": "237f419dfa8d8064ac696bc23ca9156669a6eb96",
+    "date": "2026-11-19",
+    "fingerprint": "2aed2ce6dd25011f1ec1f835c84368bed1217cea1e78547577bf677f0f878b72",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:09.4": {
+    "commit": "a4d5957cd3a324a89e0587529e7b1428f6dfe2f4",
+    "date": "2026-11-25",
+    "fingerprint": "50a9ba4cd9381af55892a7a8cc89fa2eb6ff632554b989e2315ce2813157aa6a",
+    "reason": "Published internal linking ownership handoff",
+    "reviewStatus": "candidate"
+  },
+  "topic:09.5": {
+    "commit": "8efdffc50f7d5786400ac37cbfac956f7629316d",
+    "date": "2026-11-21",
+    "fingerprint": "224a0f05c52d8410d937d4123227051173346a22d14774e937dae21033b9b554",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:09.6": {
+    "commit": "c44b666e0e2d67a22cce19a9b147550b882fd186",
+    "date": "2026-11-21",
+    "fingerprint": "e9c204e3dab7e30d20d89d52c10538dfa6333be0192f09561526a8024b8d42d9",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:09.7": {
+    "commit": "82517222f67d9a7193c28c63b7bcb6146ceb28b5",
+    "date": "2026-11-21",
+    "fingerprint": "2a0e5cd9eecfa2d6cca0714f28a843b79a72465d1d3480c2d77a7b3543cbf6ff",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:09.9": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "c96080114402afa649cdbda7cede3958c5f4ec49697281e24d992ed89059a7b6",
+    "reason": "Canonical English migration candidate",
+    "reviewStatus": "candidate"
+  },
+  "topic:09.10": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "91d4c7d85d75e985912a8db72134b7efb8f08c78a7404671dc09936171217c58",
+    "reason": "Canonical English migration candidate",
+    "reviewStatus": "candidate"
+  },
+  "domain:09": {
+    "commit": "f711f2e1bae262e1910c8b3cc3bc7e0466a6c8ba",
+    "date": "2026-11-23",
+    "fingerprint": "101495d7d800776ff7d66a14b030c90b623e016e464fd36efff80c369925e0b3",
+    "reason": "Technical SEO publication integration",
+    "reviewStatus": "candidate"
+  },
+  "topic:10.4": {
+    "commit": "425fb8273b1b8ad85e13dd08415ad6bbd3e667a6",
+    "date": "2026-11-24",
+    "fingerprint": "d581937bf13281966ded58369c347c39c848452b2836f94d9552de77de007335",
+    "reason": "Crawl and indexing directive boundary revision",
+    "reviewStatus": "candidate"
+  },
+  "topic:10.8": {
+    "commit": "1d2cdb5b726d700d58ebdf44377ab26878b1a9ba",
+    "date": "2026-11-24",
+    "fingerprint": "8edd16a6dae88f757a5d38ecf1d8594a391c907a7de24d5cde558f61afe3d500",
+    "reason": "Rendering canonical ownership revision",
+    "reviewStatus": "candidate"
+  },
+  "topic:10.9": {
+    "commit": "6dcfe5a2846ca26886e1c8729d3a36a5fae4bbeb",
+    "date": "2026-11-24",
+    "fingerprint": "2bddddbb6cded7acc24a0d27a289d33dec0565be72575eef65b40340f00d9eea",
+    "reason": "Mobile lazy loading validation revision",
+    "reviewStatus": "candidate"
+  },
+  "topic:10.10": {
+    "commit": "23f70c08230295ba0e446d415e3ba7e7868c69ce",
+    "date": "2026-11-23",
+    "fingerprint": "d23e0931039368451387f0c6c46426d770f2c870f8777d5b33ef0ab2d6c9542e",
+    "reason": "Expanded performance and Core Web Vitals guidance",
+    "reviewStatus": "candidate"
+  },
+  "topic:10.13": {
+    "commit": "65900f1a31a83b735495773e6edeafc29e5037d3",
+    "date": "2026-11-25",
+    "fingerprint": "c8f929c74a6af3f4c36c4cdba84a097a982d92279e303e00171916967945db49",
+    "reason": "Technical audit ownership revision",
+    "reviewStatus": "candidate"
+  },
+  "domain:10": {
+    "commit": "aa6bbfaf39fad78fb6d2036fc864ea75a1bedd78",
+    "date": "2026-11-23",
+    "fingerprint": "509238c4598671c7fd284b75b917784c281c016b37e49cb08856d68a0e6eb4ad",
+    "reason": "Canonical topic navigation integration",
+    "reviewStatus": "candidate"
+  },
+  "topic:11.1": {
+    "commit": "ee0d246c02c7490656f6ce2eefa6ca15879164ce",
+    "date": "2026-11-24",
+    "fingerprint": "f00beb8174369b46f7eebf952af45db23429af1daba542667a036effeac7bb33",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:11.2": {
+    "commit": "f117fbdb9c16b02223d10114b9911ecb55f9342b",
+    "date": "2026-11-24",
+    "fingerprint": "c2d9781a910685806d5d3144bd7fdaefe162d6f8150df2c8b21dff971342ae8f",
+    "reason": "Page prioritization handoff",
+    "reviewStatus": "candidate"
+  },
+  "topic:11.3": {
+    "commit": "12dc9ce88ad9c93f1517ff3065e3205390a9b349",
+    "date": "2026-11-24",
+    "fingerprint": "d397491add246180e283cefbc20cfe4626e078b5224da3d5ba4a301100ccc1b7",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:11.4": {
+    "commit": "869612bcd9b355b8a2b7c7172624be0537580e2c",
+    "date": "2026-11-24",
+    "fingerprint": "d0fccfc5d440c9869b70ec6af0d3c1f7fd43656b5754fca85ba8609598719300",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:11.5": {
+    "commit": "f117fbdb9c16b02223d10114b9911ecb55f9342b",
+    "date": "2026-11-24",
+    "fingerprint": "ded230fed99bb41bcb0fba0bfdfbf398b18c8661d1f44f8ce9007bf6e6263efb",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:11.6": {
+    "commit": "101e7a114e1e13df8e07c8fc2362d28ad652f3c3",
+    "date": "2026-11-24",
+    "fingerprint": "6784685d39058e8c08cd8ca87101c1f5e8f14946042f368b86f94a419816fb74",
+    "reason": "Published audit handoff",
+    "reviewStatus": "candidate"
+  },
+  "topic:11.7": {
+    "commit": "101e7a114e1e13df8e07c8fc2362d28ad652f3c3",
+    "date": "2026-11-24",
+    "fingerprint": "fde23e298850acf6f5637d5a40c5d5a7e388c1ac2b51e04131d777fa32aec9e0",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:11.8": {
+    "commit": "d8170bdb0fc6a0fb621679daff088fe547afcaa9",
+    "date": "2026-11-24",
+    "fingerprint": "3b8285cb3932854c5b34916959028f7f214ca893de899b4c211fc36aa2d4d3d8",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "domain:11": {
+    "commit": "b42c0104c6da2e6c904005bc05c5c0bd4b9cc9f2",
+    "date": "2026-11-24",
+    "fingerprint": "fc08305b5b45ced947160874048002eca508a09dbf89b9be2f6bdd4c23a51844",
+    "reason": "Off-page domain integration",
+    "reviewStatus": "candidate"
+  },
+  "topic:12.1": {
+    "commit": "b42c0104c6da2e6c904005bc05c5c0bd4b9cc9f2",
+    "date": "2026-11-24",
+    "fingerprint": "fdc3ad72a5e6a274805ee35ff18adab21c0f43633729f649ee573afebba8f576",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:12.2": {
+    "commit": "5aad568f273b190a1429f4fe68118664961f8d5d",
+    "date": "2026-11-24",
+    "fingerprint": "691d20c54439091fae0f7dd6400d1f4ace5e168d357ee75ebdad5dd0ad2829c3",
+    "reason": "Failure mode guidance revision",
+    "reviewStatus": "candidate"
+  },
+  "topic:12.3": {
+    "commit": "b42c0104c6da2e6c904005bc05c5c0bd4b9cc9f2",
+    "date": "2026-11-24",
+    "fingerprint": "69ee2f96c5e36f34e17e54d75674eaab93e3a629e9144614c9c2da7eefa12d92",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:12.4": {
+    "commit": "18c3cc4f58d02e94d24434c45c22175b5b18412e",
+    "date": "2026-11-24",
+    "fingerprint": "b62da92fd2dcaced92e19a5f73f4b01c605301735250f78aec89638924fb486d",
+    "reason": "Editorial angle evaluation revision",
+    "reviewStatus": "candidate"
+  },
+  "topic:12.5": {
+    "commit": "36e63ff81423b94456d2d0ea52522a6800bf76bd",
+    "date": "2026-11-24",
+    "fingerprint": "d92ce6684f73da081cf80543881f5838826291418ebfeaf7dc38e4de26f7ff69",
+    "reason": "External and internal audit boundary",
+    "reviewStatus": "candidate"
+  },
+  "topic:12.6": {
+    "commit": "36e63ff81423b94456d2d0ea52522a6800bf76bd",
+    "date": "2026-11-24",
+    "fingerprint": "d39fcc776f64d0a0ec93507bfed5120694b40c66c73331f836c9f25ed49fdfca",
+    "reason": "Link policy guidance revision",
+    "reviewStatus": "candidate"
+  },
+  "topic:12.7": {
+    "commit": "8d8486014925913c2aecb080be91888735233e3c",
+    "date": "2026-11-24",
+    "fingerprint": "99ff8821bb4fbed63ac4e090126a5ac9b55dd879e70749308df48a5953c882ad",
+    "reason": "Mention monitoring evidence revision",
+    "reviewStatus": "candidate"
+  },
+  "domain:12": {
+    "commit": "b42c0104c6da2e6c904005bc05c5c0bd4b9cc9f2",
+    "date": "2026-11-24",
+    "fingerprint": "8870b5014dd54ef97ffbfdb43898b0545bda780d94e523497942e64a20482544",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:13.1": {
+    "commit": "bb57a10992dd92dfeb61738f18b0be3a015503b3",
+    "date": "2026-11-30",
+    "fingerprint": "50b73f05f0b6d2d44650bd6497a336d69e7139691573de8ccd2e7414bfa069f8",
+    "reason": "Market research handoff",
+    "reviewStatus": "candidate"
+  },
+  "topic:13.2": {
+    "commit": "679fc740c2d374a2bb047aedab2bd6b22d4b0b80",
+    "date": "2026-11-30",
+    "fingerprint": "3c3b87edd0049f747cd446f91b0db666d1dec50bfd4ef4fb2788007d5d156e0c",
+    "reason": "Market research evidence revision",
+    "reviewStatus": "candidate"
+  },
+  "topic:13.3": {
+    "commit": "bb890dd1d48e56945827b94b23f0958efed685d0",
+    "date": "2026-11-30",
+    "fingerprint": "85652d1311d72b225c2f77a6e716d869252997bd5eb8a6ee95f050a0c03cbaf9",
+    "reason": "Published multilingual strategy handoff",
+    "reviewStatus": "candidate"
+  },
+  "topic:13.4": {
+    "commit": "d2841cd5ce8d3308cdb391ae5e364ae5a89c0c0b",
+    "date": "2026-11-30",
+    "fingerprint": "54275ef6417f56b55b5f397badd03a140d01140f4eefa797221492d324022f99",
+    "reason": "Strategy scope revision",
+    "reviewStatus": "candidate"
+  },
+  "topic:13.5": {
+    "commit": "30fc7786b62dce4962e95141eb1de537b5f69402",
+    "date": "2026-11-30",
+    "fingerprint": "e327946d8529e7a8ac5b92b6e247d90fe55842a2e9ad964caad7ee92a3992024",
+    "reason": "Published local strategy handoff",
+    "reviewStatus": "candidate"
+  },
+  "topic:13.6": {
+    "commit": "30fc7786b62dce4962e95141eb1de537b5f69402",
+    "date": "2026-11-30",
+    "fingerprint": "0a5b8cbdde60c4c00b13218578896da4b7a3168b0d3b80207a976460af5c981e",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:13.7": {
+    "commit": "67c3c158268693a2ec0a1ee7ccca770df5485c55",
+    "date": "2026-11-30",
+    "fingerprint": "97c324c521f929474e2e973dc8af16b02c84bcf07b1b76fbd05c829608794931",
+    "reason": "Related topic publication status candidate requiring materiality review",
+    "reviewStatus": "candidate"
+  },
+  "topic:13.8": {
+    "commit": "4fba82889751a51d51c9b7f0fed2af2b95e189f9",
+    "date": "2026-11-30",
+    "fingerprint": "a7a98955697e3a7caf73bd24845ebcb1b8ec6788a453fab31099fef58c5fd7f5",
+    "reason": "Duplicate listing guidance revision",
+    "reviewStatus": "candidate"
+  },
+  "topic:13.9": {
+    "commit": "d106947b5d0aca3dcb2a9b212089520d63279fca",
+    "date": "2026-11-30",
+    "fingerprint": "2f88f55ce40ced42ddb96f791a62f59cd93c1a431c4311f03eef22fa5d63742e",
+    "reason": "Published multi-location strategy handoff",
+    "reviewStatus": "candidate"
+  },
+  "topic:13.10": {
+    "commit": "579b4491854cb89c24206aa2fc305047cfe874bf",
+    "date": "2026-11-30",
+    "fingerprint": "f24b0ec253b838d515d808b3c4691ba7d426651a514b6de88847f58e3bc9dd83",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "domain:13": {
+    "commit": "d7c9dabd135061b389927a3e6f5ccf3719a70365",
+    "date": "2026-11-30",
+    "fingerprint": "695f929a7ef8129bf67034e5afe096a9671836c2c527409386160e1081a2a609",
+    "reason": "Technical ownership boundary candidate",
+    "reviewStatus": "candidate"
+  },
+  "topic:14.1": {
+    "commit": "a79e06c080f53c7dbedf7a592a2f8a421310ee1b",
+    "date": "2026-11-30",
+    "fingerprint": "c0f5d87f5058afcbfda2e6858ac698a2f29187c05ccc0750ae1567be6f676d1e",
+    "reason": "Measurement responsibility integration",
+    "reviewStatus": "candidate"
+  },
+  "topic:14.2": {
+    "commit": "ba0fc2b789b5bdf88f0167cebd42df018591be33",
+    "date": "2026-11-30",
+    "fingerprint": "0f3e4c4710974c2dd1c4add78b72aa27ac4ce04d0afe12e4d5c1bd582bd548cf",
+    "reason": "Published analytics ownership handoff",
+    "reviewStatus": "candidate"
+  },
+  "topic:14.3": {
+    "commit": "22366c15ba41421f4a2c963e24285eac3cc43566",
+    "date": "2026-12-01",
+    "fingerprint": "254507a881a8a1724276362d125bed59b0a94c3a23dc59ce46d2093b154f50c7",
+    "reason": "Consent measurement dependency revision",
+    "reviewStatus": "candidate"
+  },
+  "topic:14.4": {
+    "commit": "22366c15ba41421f4a2c963e24285eac3cc43566",
+    "date": "2026-12-01",
+    "fingerprint": "5939654025bde3c59a814c431561f2bd66a9ffec02a9cd88baeed30b8bd17173",
+    "reason": "Search Console API capability correction",
+    "reviewStatus": "candidate"
+  },
+  "topic:14.5": {
+    "commit": "a79e06c080f53c7dbedf7a592a2f8a421310ee1b",
+    "date": "2026-11-30",
+    "fingerprint": "0510374256c7be76774302562981f366f33ad713c4577f7cc53c8a3ab68535b9",
+    "reason": "Engagement metric definition revision",
+    "reviewStatus": "candidate"
+  },
+  "topic:14.6": {
+    "commit": "a79e06c080f53c7dbedf7a592a2f8a421310ee1b",
+    "date": "2026-11-30",
+    "fingerprint": "b9f0f74cbc762ef4d90163414f0150824343366919639b82fc1bdb2ce8452af7",
+    "reason": "Trend analysis evidence revision",
+    "reviewStatus": "candidate"
+  },
+  "topic:14.7": {
+    "commit": "ba0fc2b789b5bdf88f0167cebd42df018591be33",
+    "date": "2026-11-30",
+    "fingerprint": "8ccd67c4985c63390b00a1255a9f9cf39d95a03ff1fb99dba5c1aec8e8c6a890",
+    "reason": "Published causal evaluation handoff",
+    "reviewStatus": "candidate"
+  },
+  "topic:14.8": {
+    "commit": "5fc736b90491778a7bc2528c323ec813bfbedba2",
+    "date": "2026-12-02",
+    "fingerprint": "fcacbbcb6249849cf3c09c2339cf8f595cb384e6be7a789b6a990df9d1f25b20",
+    "reason": "AI search business impact handoff",
+    "reviewStatus": "candidate"
+  },
+  "topic:14.9": {
+    "commit": "ba0fc2b789b5bdf88f0167cebd42df018591be33",
+    "date": "2026-11-30",
+    "fingerprint": "dbd2b41a07a6ee9a736345f6a9183e959dfb609eb96ae1dcc03c23263b0e08f2",
+    "reason": "Published causal evaluation handoff",
+    "reviewStatus": "candidate"
+  },
+  "topic:14.10": {
+    "commit": "ba0fc2b789b5bdf88f0167cebd42df018591be33",
+    "date": "2026-11-30",
+    "fingerprint": "a72a5aba12f3e6f6d3369c134a7f0c294c57a27e6d639311789afec4a8313431",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "domain:14": {
+    "commit": "ba0fc2b789b5bdf88f0167cebd42df018591be33",
+    "date": "2026-11-30",
+    "fingerprint": "b2f9a83282097d179d19e4aedab7bba6ed60b881fd6c78fee8f1f80b9b73e3b4",
+    "reason": "Complete topic inventory integration",
+    "reviewStatus": "candidate"
+  },
+  "topic:15.1": {
+    "commit": "849172c4971447778123b71132a74d449ef95eff",
+    "date": "2026-12-01",
+    "fingerprint": "40725b713381c1067de1aba024e4bd480b9e9519aae1077d0eac0a766ffdd931",
+    "reason": "Search guarantees clarification",
+    "reviewStatus": "candidate"
+  },
+  "topic:15.2": {
+    "commit": "5517a7774219373b1e7995e032f80a5e7e501eb1",
+    "date": "2026-12-01",
+    "fingerprint": "dfd11bc91eced127c85a453d2cac2898ed3a673e31d37502c83dfd135f48a79d",
+    "reason": "Change governance handoff",
+    "reviewStatus": "candidate"
+  },
+  "topic:15.3": {
+    "commit": "5517a7774219373b1e7995e032f80a5e7e501eb1",
+    "date": "2026-12-01",
+    "fingerprint": "8f4f1d68cf9a091d132f41821aaa42e679a7bd911a52554113b671de4b34175b",
+    "reason": "Operating model handoff to change governance",
+    "reviewStatus": "candidate"
+  },
+  "topic:15.4": {
+    "commit": "aa956e282a924513ff8d5ecc3be497bf600bd5a4",
+    "date": "2026-12-01",
+    "fingerprint": "db56d720df6bda0ffebd11e262efe46e944731c67c2ae61147f1fc56e5cf67eb",
+    "reason": "Portfolio scope clarification",
+    "reviewStatus": "candidate"
+  },
+  "topic:15.5": {
+    "commit": "aa956e282a924513ff8d5ecc3be497bf600bd5a4",
+    "date": "2026-12-01",
+    "fingerprint": "b0ddb99162260f8ab1626d2f93eccad488099ba12cada3abba34ce2ce448eb95",
+    "reason": "Lifecycle guidance revision",
+    "reviewStatus": "candidate"
+  },
+  "topic:15.6": {
+    "commit": "c27c8b87d0e8deeee7462eda8bc18cd9a1a9a12e",
+    "date": "2026-12-01",
+    "fingerprint": "d319f9263a36e8e5d765723111a92a903226483be086f0d6f228fe21ba4e367b",
+    "reason": "Search Console integration constraints",
+    "reviewStatus": "candidate"
+  },
+  "topic:15.7": {
+    "commit": "9499a7eb176668729913cdc120037976a4e46272",
+    "date": "2026-12-01",
+    "fingerprint": "c68a3a2d0c567eea5a1b89f2d811d959bbed81ff117a0d61f352bb7783912d45",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "topic:15.8": {
+    "commit": "5517a7774219373b1e7995e032f80a5e7e501eb1",
+    "date": "2026-12-01",
+    "fingerprint": "9b41a6cf83a66a0fb42df2800ed285290ff7a4ed29f41115dff9c90cc5d5fa88",
+    "reason": "Initial publication",
+    "reviewStatus": "candidate"
+  },
+  "domain:15": {
+    "commit": "5517a7774219373b1e7995e032f80a5e7e501eb1",
+    "date": "2026-12-01",
+    "fingerprint": "152e16612f17b28bbbb946370094a7c9ffd06636735a35240c9f62ff5f731098",
+    "reason": "Complete topic navigation",
+    "reviewStatus": "candidate"
+  },
+  "domain:16": {
+    "commit": "6e87ab2b33575eb044ae922da973f8a03f458b54",
+    "date": "2026-12-02",
+    "fingerprint": "1a151c2372de53d0d3e53e5a159549c78e51e24b54d8f8fd03abbb339da9000c",
+    "reason": "Research methods topic publication and navigation",
+    "reviewStatus": "candidate"
+  }
+}
