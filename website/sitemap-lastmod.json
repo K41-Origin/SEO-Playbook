@@ -46,5 +46,89 @@
     "date": "2026-12-02",
     "fingerprint": "3be535a75ef1399716c9ec7a948738bcc9d0bc0f91fdf78cecc39ef67251ecf1",
     "reason": "Content publication: initial researched Topic 16.8, 396 added lines."
+  },
+  "root": {
+    "commit": "6e87ab2b33575eb044ae922da973f8a03f458b54",
+    "date": "2026-12-02",
+    "fingerprint": "4e087b44177cfd8e47f51d84535857fa0fd3f7cd6dbf9edca5e66bc2081526c7",
+    "reason": "Material navigation: Domain 16 scope and completion update."
+  },
+  "topic:01.1": {
+    "commit": "21331a9f4bc73500fb952a171b47e0406c9a96bb",
+    "date": "2026-11-23",
+    "fingerprint": "468bd05e620b1acfa8b94808cc6344f5c6dca138b985862d01ba5eb102481d90",
+    "reason": "Substantive revision: technical eligibility and discipline scope."
+  },
+  "topic:01.2": {
+    "commit": "4e194b04086b415751e16c637741ecda687de301",
+    "date": "2026-11-30",
+    "fingerprint": "96aa62396a1a1f080342c22c02f6b90cc984e7ccaa1cedb077444cc64281bf42",
+    "reason": "Contextual navigation: operational measurement relationship."
+  },
+  "topic:01.3": {
+    "commit": "41362013cd7fc61e5a254dd0f1bd658a3e4d709b",
+    "date": "2026-12-01",
+    "fingerprint": "f95301c2e177af926f2d0d6a48130cb217a4ef6345930d6f59ca27c0db05d6d3",
+    "reason": "Contextual navigation: AI-mediated ecosystem transformation."
+  },
+  "topic:01.4": {
+    "commit": "c0eb2981e60f5f2dfbbd30fba54ca6a6254af123",
+    "date": "2026-11-30",
+    "fingerprint": "e7d35c75a8289bfeb9a7151e31d069ce8f23817d315594073a4f1bb8bf9cc5f2",
+    "reason": "Substantive revision: attribution and causation boundaries."
+  },
+  "topic:01.5": {
+    "commit": "b42c0104c6da2e6c904005bc05c5c0bd4b9cc9f2",
+    "date": "2026-11-24",
+    "fingerprint": "bc897351f027f0139235730b0b902945075f0734db39e6cbf0b409f067c880d6",
+    "reason": "Substantive revision: off-page SEO ownership boundaries."
+  },
+  "domain:01": {
+    "commit": "c0eb2981e60f5f2dfbbd30fba54ca6a6254af123",
+    "date": "2026-11-30",
+    "fingerprint": "837f04938f47b4d9005a4e2c16d58178105a053aafcfade32ce2678574fb37a9",
+    "reason": "Contextual navigation: attribution and causal evaluation ownership; later anchor relocation excluded."
+  },
+  "topic:02.1": {
+    "commit": "c0304a93901fe594434f12225f6f0c52f98c8655",
+    "date": "2026-12-01",
+    "fingerprint": "5e60901214c7b779bbdf413718d3077707219802a432d61287fa05d17bdd9fa9",
+    "reason": "Contextual navigation: historical search paradigm evolution."
+  },
+  "topic:02.3": {
+    "commit": "6403a1130c7d80aa3a1fd684d71a3d0f3c089afa",
+    "date": "2026-11-23",
+    "fingerprint": "75364bd37158501f11ecbc1006567d399f45b84c876334aaa4a4704fa7278988",
+    "reason": "Substantive revision: IndexNow and Bing submission support."
+  },
+  "topic:02.4": {
+    "commit": "d13424c0afe400e92f1520cb4560b495cf6b23c1",
+    "date": "2026-11-23",
+    "fingerprint": "0afe0fd2d2efd71f352aad9eff3ad03322a256115efa8ff877277223424ff6f3",
+    "reason": "Substantive revision: AI training preference standards status."
+  },
+  "topic:02.9": {
+    "commit": "c884afe2437917a8432a99ac7bbfeb5b0fc995ec",
+    "date": "2026-12-01",
+    "fingerprint": "c3f3c67eb916d85d045dca8ed17f1ec4876a6d7f6443fe80e9b5cf3615c5d566",
+    "reason": "Contextual navigation: answer-oriented discovery and synthesis."
+  },
+  "topic:02.10": {
+    "commit": "68fa40763e9794eacb3285a033f51024f57670ff",
+    "date": "2026-11-23",
+    "fingerprint": "9da8de37a26f7df649fffac672736f7ba9e07ca848074ffa73a681135a0c6080",
+    "reason": "Substantive correction: Borg infrastructure explanation; later access-date edits excluded."
+  },
+  "topic:02.11": {
+    "commit": "742d133f818dd416c428157f6a293108984eabf1",
+    "date": "2026-12-01",
+    "fingerprint": "6e8936719ddc5decc8b2666b6bcf473a6689acf6194a64219dd8a478f71a64ad",
+    "reason": "Contextual navigation: AI-mediated discovery evolution."
+  },
+  "topic:02.12": {
+    "commit": "556e329c5fb5f8a52331da0b3b0a104d069b16c6",
+    "date": "2026-11-15",
+    "fingerprint": "cee498b5f744232b5833b7a221daf8f9ec357557ab963c75b28230b52908c70d",
+    "reason": "Substantive correction: IR textbook attribution and evaluation scope; later access-date edits excluded."
   }
 }
