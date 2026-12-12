@@ -52,6 +52,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-evidence
+          path: release-evidence
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
@@ -68,6 +72,13 @@ jobs:
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
           import urllib.request
+          import json, hashlib
+          from pathlib import Path
+          evidence = json.loads(Path('release-evidence/sitemap-evidence.json').read_text())
+          inventory = json.loads(Path('release-evidence/inventory.json').read_text())
+          assert hashlib.sha256(Path('sitemap.xml').read_bytes()).hexdigest() == evidence['indexSha256']
+          expected = {r['canonical'] for r in inventory if r['indexable'] and r['sitemap']}
+          observed_partitions = set()
           ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
           site = 'https://k41-origin.github.io/SEO-Playbook/'
           root = ET.parse('sitemap.xml').getroot()
@@ -79,14 +90,20 @@ jobs:
               with urllib.request.urlopen(loc, timeout=30) as response:
                   assert response.status == 200 and response.url == loc
                   assert response.headers.get_content_type() in ('application/xml','text/xml')
-                  child = ET.fromstring(response.read())
+                  data = response.read()
+                  name = loc.removeprefix(site)
+                  assert name not in observed_partitions
+                  observed_partitions.add(name)
+                  assert hashlib.sha256(data).hexdigest() == evidence['partitions'][name]['sha256']
+                  child = ET.fromstring(data)
               assert child.tag == ns+'urlset'
               urls = [n.findtext(ns+'loc') for n in child]
               assert urls and len(urls)==len(set(urls)) and not seen.intersection(urls)
               assert all(u.startswith(site) for u in urls)
               seen.update(urls)
               print(loc, len(urls))
-          print('Live sitemap unique URLs:',len(seen))
+          assert seen == expected and observed_partitions == set(evidence['partitions'])
+          print('Live sitemap exact inventory and hashes verified:',len(seen))
           PY
           curl --fail "${SITE%/}/seo-fundamentals/" -o domain.html
           curl --fail "${SITE%/}/search/" -o search.html
