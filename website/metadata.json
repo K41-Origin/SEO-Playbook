@@ -462,5 +462,41 @@
   "topic:10.13": {
     "title": "Technical SEO Auditing & Quality Assurance | SEO-Playbook",
     "description": "Conduct technical SEO audits using evidence, reproducible checks, prioritized remediation, and verification."
+  },
+  "domain:11": {
+    "title": "Internal Linking | SEO-Playbook",
+    "description": "Explore internal linking architecture, navigation, contextual links, prioritization, orphan pages, link audits, and ongoing maintenance."
+  },
+  "topic:11.1": {
+    "title": "Internal Linking Fundamentals and Principles | SEO-Playbook",
+    "description": "Understand internal linking fundamentals, reader navigation, resource discovery, and the role of links within website architecture."
+  },
+  "topic:11.2": {
+    "title": "Internal-Link Architecture and Structural Design | SEO-Playbook",
+    "description": "Design internal link architecture around hierarchical navigation, contextual relationships, and coherent resource connections."
+  },
+  "topic:11.3": {
+    "title": "Navigation Links, Menus, and Breadcrumbs | SEO-Playbook",
+    "description": "Understand navigation links, breadcrumbs, and structural pathways that help readers locate and explore website content."
+  },
+  "topic:11.4": {
+    "title": "Contextual Internal Linking and Anchor Text | SEO-Playbook",
+    "description": "Develop contextual internal links and descriptive anchor text based on relevant reader needs and destination content."
+  },
+  "topic:11.5": {
+    "title": "Internal-Link Strategy and Page Prioritization | SEO-Playbook",
+    "description": "Prioritize internal linking opportunities using page responsibilities, reader journeys, existing coverage, and evidence."
+  },
+  "topic:11.6": {
+    "title": "Orphan Pages, Link Depth, and Link Coverage | SEO-Playbook",
+    "description": "Identify orphan pages, excessive link depth, and gaps in internal link coverage using website link inventories."
+  },
+  "topic:11.7": {
+    "title": "Internal-Link Auditing and Analysis | SEO-Playbook",
+    "description": "Audit internal links for broken destinations, structural gaps, anchor quality, and prioritized remediation."
+  },
+  "topic:11.8": {
+    "title": "Internal-Link Maintenance and Governance | SEO-Playbook",
+    "description": "Maintain internal linking through content changes, resource migrations, ownership, and recurring quality checks."
   }
 }
