@@ -13,17 +13,27 @@ jobs:
   proof:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
-    env:
-      FOUNDATION_RELEASE: '1'
     defaults:
       run:
         working-directory: website
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
+      - run: node --test metadata.test.mjs
+      - name: Prevent exception regression
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git cat-file -e "$BASE_SHA:website/description-exceptions.json" 2>/dev/null; then
+            git show "$BASE_SHA:website/description-exceptions.json" > /tmp/previous-exceptions.json
+            node --input-type=module -e 'import fs from "node:fs";import {checkExceptionRegression} from "./lib/metadata.mjs";checkExceptionRegression(JSON.parse(fs.readFileSync("description-exceptions.json")),JSON.parse(fs.readFileSync("/tmp/previous-exceptions.json")))'
+          fi
       - run: |
           mkdir -p evidence
           cp package-lock.json evidence/
