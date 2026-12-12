@@ -1,0 +1,21 @@
+export function assignIdentity(rows,config){
+ const {overrides,retired}=config;
+ if(!overrides||typeof overrides!=='object'||Array.isArray(overrides)||!Array.isArray(retired))throw Error('Invalid identity configuration');
+ const sources=new Set(rows.map(r=>r.f)), used=new Set(), dead=new Set(retired);
+ const valid=id=>typeof id==='string'&&/^(root|domain:\d{2}|topic:\d{2}\.\d+)$/.test(id);
+ if(dead.size!==retired.length||retired.some(id=>!valid(id)||id==='root'))throw Error('Invalid retired identity');
+ for(const f of Object.keys(overrides))if(!sources.has(f))throw Error('Unknown identity override source: '+f);
+ for(const r of rows){
+  const [d,n]=r.f.split('/'),domain=d.match(/^(\d{2})-/)?.[1],topic=n?.match(/^(\d{2}\.\d+)-/)?.[1];
+  const seed=r.type==='root'?'root':r.type==='domain'?'domain:'+domain:topic?.startsWith(domain+'.')?'topic:'+topic:null;
+  const id=Object.hasOwn(overrides,r.f)?overrides[r.f]:seed;
+  if(!valid(id)||(r.type==='root'?id!=='root':!id.startsWith(r.type+':'))||used.has(id)||dead.has(id))throw Error('Invalid, duplicate or retired identity: '+r.f);
+  r.id=id;used.add(id);
+ }
+ return rows;
+}
+export function checkIdentityRegression(previous,current,previousRetired,currentRetired){
+ const dead=new Set(currentRetired),now=new Map(current.map(r=>[r.f,r.id])),ids=new Set(current.map(r=>r.id));
+ for(const id of previousRetired)if(!dead.has(id))throw Error('Retirement removed: '+id);
+ for(const r of previous){if(now.has(r.f)&&now.get(r.f)!==r.id)throw Error('Existing source identity changed: '+r.f);if(!ids.has(r.id)&&!dead.has(r.id))throw Error('Missing identity without retirement: '+r.id);}
+}
