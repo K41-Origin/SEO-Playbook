@@ -6,7 +6,7 @@ export async function observe(address,{fetcher=fetch,timeout=20000,maxHops=5,max
  let current=initial,stage='request';
  try{
  for(;;){
- if(seen.has(current.href))throw Error('redirect-loop');
+ if(seen.has(current.href)){stage='redirect';throw Error('redirect-loop');}
  seen.add(current.href);
  const response=await fetcher(current.href,{redirect:'manual',signal});
  const headers=Object.fromEntries(['content-type','content-encoding','cache-control','etag','last-modified','link','x-robots-tag','retry-after'].map(k=>[k,response.headers.get(k)]));
