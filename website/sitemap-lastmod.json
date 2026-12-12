@@ -460,5 +460,137 @@
     "date": "2026-11-21",
     "fingerprint": "36579af44e31de032324c8c78154ed6407491f4b4fc932359b0b357bdc789342",
     "reason": "Expanded reader-facing audit evidence and limitations"
+  },
+  "topic:07.1": {
+    "commit": "2c296f44e0557352e4fd13a4b74e9de5af44f816",
+    "date": "2026-11-21",
+    "fingerprint": "1cf813bd123ba8ffa32a99721e723b881ab22e4f9afff6ddf00264756dbf938f",
+    "reason": "Direct navigation to published audit topic"
+  },
+  "topic:07.2": {
+    "commit": "9cb15e649f625a691f37499f3332af7f034876f8",
+    "date": "2026-11-19",
+    "fingerprint": "96662e2ccc50074f42355546e0c6b3189468cf80765db9c74a856c3e5088db5f",
+    "reason": "Initial publication"
+  },
+  "topic:07.3": {
+    "commit": "15ff48ba33aefb052836b2533988c6bb42948816",
+    "date": "2026-11-19",
+    "fingerprint": "4a62a908af46155c1944699b73eb13460c3a63ab66c944575fc09df694393ecf",
+    "reason": "Initial publication"
+  },
+  "topic:07.4": {
+    "commit": "769dbd385826900eb5c0b4d7f5a624304f554340",
+    "date": "2026-11-19",
+    "fingerprint": "a9139e5827de3a68b4f2dee556522466f6503221cc07523159f98bc6691c7d77",
+    "reason": "Workflow and audit navigation"
+  },
+  "topic:07.5": {
+    "commit": "e621640fd9716d6912366f5face925cb8a03e272",
+    "date": "2026-11-19",
+    "fingerprint": "c107c5963dacbdeab4758957ba2b150f0c6cad815d4c70e9bdf938dcd23c77ae",
+    "reason": "Specific editorial structure handoff"
+  },
+  "topic:07.6": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "c523942ed2e3098d5cb209771d4e3969f3163532801cdd09565d8b82c1c46c66",
+    "reason": "Canonical English main content migration"
+  },
+  "topic:07.7": {
+    "commit": "e1a9578ff571f6d2c70587036e26fcb199002a53",
+    "date": "2026-11-22",
+    "fingerprint": "d14f86db2708650d66846ea271b6befd764c81b920fc1e62ff286ba5ae72170c",
+    "reason": "Expanded HTML image examples"
+  },
+  "topic:07.8": {
+    "commit": "d0fcfb7cb109d265c81feebb141fd431e319b254",
+    "date": "2026-11-22",
+    "fingerprint": "5c1049f40ceaace7a0470afb92b1b30b887fe6a45e33914ec637b219079c841d",
+    "reason": "Expanded semantic HTML examples"
+  },
+  "topic:07.9": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "022e2ddbdf737109d97f286a54887dc9972b144910c63540b31b4f699c046c63",
+    "reason": "Canonical English main content migration"
+  },
+  "topic:07.10": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "9d4420f8879124591b3e6bf5f2e97f8dd2930d6577990f3a61b8513705d3f105",
+    "reason": "Canonical English main content migration"
+  },
+  "domain:07": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "2b2f2c6920991ad93bd00282e18ea58346a99dc87b1ff3d29a4a77de32a0e3f4",
+    "reason": "Canonical publication navigation migration"
+  },
+  "topic:08.1": {
+    "commit": "224bbab556480e42d88433c83dddf6fb536ac5a8",
+    "date": "2026-11-21",
+    "fingerprint": "973881a20b748b152b5fb56d4813bcd77bf1289bc21cd59bfb367e9bca09cf8e",
+    "reason": "Restored contextual navigation"
+  },
+  "topic:08.2": {
+    "commit": "1b020f86dec607d9a01b8a54c8a383a00ae30742",
+    "date": "2026-11-19",
+    "fingerprint": "cee41a98c94802db4fbaafb13925fbb88d44a9974aab7f3eb92cfdcf23b19565",
+    "reason": "Initial publication"
+  },
+  "topic:08.3": {
+    "commit": "f51d633cfd60bee7080a98d54b08273d4054dec3",
+    "date": "2026-12-01",
+    "fingerprint": "509ec7a1d0a4d9230bbf70360a93aa3f8648758c85daf02b78e943a03cb8a386",
+    "reason": "Enterprise portfolio ownership boundary"
+  },
+  "topic:08.4": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "e58c46fc6513a5209a262ea7ebf70b873f7c60d39c11e3c009fa5749f419c04e",
+    "reason": "Canonical English main content migration"
+  },
+  "topic:08.5": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "8c2390eb52c1cf5c0ef674795fee1aff2c81a9e28b0d4bdd8f5100364aaf27cf",
+    "reason": "Canonical English main content migration"
+  },
+  "topic:08.6": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "337387bf22fd9bc160e56d91a9651f560ceee74f2df761849d75ec06c4b78c29",
+    "reason": "Canonical English main content migration"
+  },
+  "topic:08.7": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "124faa1e8a91988f3a11a1a17f5935f9b42f6db45e74faba5e00504a62ec85ec",
+    "reason": "Canonical English main content migration"
+  },
+  "topic:08.8": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "50e95f5c4962eb156f0fe245b00acbb171e633ff16ba16022eb9ef5516f21013",
+    "reason": "Canonical English main content migration"
+  },
+  "topic:08.9": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "5cd1005913f0f9f445521be94e247401ce957ffa45d53d6a78df1ebeca808e00",
+    "reason": "Canonical English main content migration"
+  },
+  "topic:08.10": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "d472af61328f9fc435fa13c21c8f112182f3d3c28dfd1985b7972464a3501dac",
+    "reason": "Canonical English main content migration"
+  },
+  "domain:08": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "2df8f1a6742aa23bd4affbbdea6846df23de91c9778c86799448176bc95af26b",
+    "reason": "Canonical publication navigation migration"
   }
 }
