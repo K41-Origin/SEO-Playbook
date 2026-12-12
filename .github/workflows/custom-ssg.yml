@@ -43,7 +43,7 @@ jobs:
       - name: Audit current production baseline
         run: |
           node audit-live.mjs
-      - run: npx playwright install chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: |
           mkdir -p evidence
           for variant in pages portable repeat; do
@@ -54,8 +54,10 @@ jobs:
             npm run build
             node validate.mjs custom "$variant"
             if [ "$variant" = pages ]; then
-              node assure-rendering.mjs
+              status=0
+              node assure-rendering.mjs || status=$?
               cp rendering-assurance.json evidence/pages-rendering-assurance.json
+              test "$status" -eq 0
             fi
             cp validation.json "evidence/$variant.json"
             cp source-evidence.json "evidence/$variant-source.json"
