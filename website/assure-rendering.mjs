@@ -60,7 +60,7 @@ try {
       }
       await page.setViewportSize({width:390,height:844});
       await page.keyboard.press('Tab');
-      const skip=await page.evaluate(()=>({element:document.activeElement?.classList.contains('skip'),visible:!!document.activeElement&&getComputedStyle(document.activeElement).visibility!=='hidden'}));
+      const skip=await page.evaluate(()=>({element:document.activeElement?.classList.contains('skip'),visible:!!document.activeElement&&getComputedStyle(document.activeElement).visibility!=='hidden'&&document.activeElement.getBoundingClientRect().left>=0}));
       if(!skip.element||!skip.visible)add('skip-link-focus',r.route);
       if(skip.element){await page.keyboard.press('Enter');const focus=await page.evaluate(()=>location.hash==='#main'||document.activeElement?.id==='main');if(!focus)add('skip-link-activation',r.route);}
       report.checks++;
