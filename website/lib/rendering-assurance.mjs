@@ -14,7 +14,7 @@ export function semanticSnapshot(html){
   const script=$('script[type="application/ld+json"]').map((_,el)=>$(el).html()).get();
   return {
     main:clean(main.text()),
-    headings:main.find('h1,h2,h3,h4,h5,h6').map((_,el)=>[el.tagName,clean($(el).text())]).get(),
+    headings:main.find('h1,h2,h3,h4,h5,h6').toArray().map(el=>[el.tagName,clean($(el).text())]),
     links:main.find('a[href]').map((_,el)=>$(el).attr('href')).get(),
     title:clean($('head title').first().text()),
     description:$('head meta[name="description"]').attr('content')??null,
