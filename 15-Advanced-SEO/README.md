@@ -59,29 +59,29 @@ The approved architecture contains eight topics in four groups. Only topics that
 
 | Topic | Canonical title | Primary explanatory responsibility |
 |---|---|---|
-| [15.1](15.1-Advanced-SEO-Strategy-and-Cross-Disciplinary-Planning.md) | Advanced SEO Strategy and Cross-Disciplinary Planning | Connect organizational objectives and business context to strategic diagnosis, explicit SEO choices, coordinated specialist contributions, dependencies, sequencing, planning horizons, and adaptation. |
-| [15.2](15.2-Cross-Disciplinary-SEO-Architecture-and-Systems-Integration.md) | Cross-Disciplinary SEO Architecture and Systems Integration | Defines the conceptual reference architecture connecting content, semantic, technical, internal-link, off-page, and measurement capabilities; explains system boundaries, interfaces, shared constraints, dependencies, architecture views, and trade-offs. |
-| [15.3](15.3-Enterprise-SEO-Operating-Models-and-Organizational-Governance.md) | Enterprise SEO Operating Models and Organizational Governance | Explains enterprise operating-model patterns, role boundaries, decision rights, accountability, stakeholder governance, and cross-functional coordination. |
+| 15.1 | [Advanced SEO Strategy and Cross-Disciplinary Planning](15.1-Advanced-SEO-Strategy-and-Cross-Disciplinary-Planning.md) | Connect organizational objectives and business context to strategic diagnosis, explicit SEO choices, coordinated specialist contributions, dependencies, sequencing, planning horizons, and adaptation. |
+| 15.2 | [Cross-Disciplinary SEO Architecture and Systems Integration](15.2-Cross-Disciplinary-SEO-Architecture-and-Systems-Integration.md) | Defines the conceptual reference architecture connecting content, semantic, technical, internal-link, off-page, and measurement capabilities; explains system boundaries, interfaces, shared constraints, dependencies, architecture views, and trade-offs. |
+| 15.3 | [Enterprise SEO Operating Models and Organizational Governance](15.3-Enterprise-SEO-Operating-Models-and-Organizational-Governance.md) | Explains enterprise operating-model patterns, role boundaries, decision rights, accountability, stakeholder governance, and cross-functional coordination. |
 
 ### Group B — Enterprise SEO Management and Operations
 
 | Topic | Canonical title | Primary explanatory responsibility |
 |---|---|---|
-| [15.4](15.4-Enterprise-SEO-Portfolio-Management-and-Investment-Prioritization.md) | Enterprise SEO Portfolio Management and Investment Prioritization | Compare, sequence, and balance initiatives across SEO disciplines using strategic contribution, dependencies, risk, capacity, opportunity cost, and investment constraints. |
+| 15.4 | [Enterprise SEO Portfolio Management and Investment Prioritization](15.4-Enterprise-SEO-Portfolio-Management-and-Investment-Prioritization.md) | Compare, sequence, and balance initiatives across SEO disciplines using strategic contribution, dependencies, risk, capacity, opportunity cost, and investment constraints. |
 
 ### Group C — Scalable SEO Systems
 
 | Topic | Canonical title | Primary explanatory responsibility |
 |---|---|---|
-| [15.5](15.5-Programmatic-SEO-Systems-Architecture-and-Scalable-Implementation.md) | Programmatic SEO Systems Architecture and Scalable Implementation | Explains the governed page-generation system from eligibility and source data through semantic/editorial specifications, templates, generation, technical delivery, internal-link integration, measurement handoffs, quality gates, and lifecycle controls. |
-| [15.6](15.6-SEO-Systems-Integration-Workflow-Automation-and-Operational-Scalability.md) | SEO Systems Integration, Workflow Automation, and Operational Scalability | Explains enterprise interoperability across tools, data stores, APIs, workflow systems, and teams; workflow orchestration, automation boundaries, human review, operational reliability, observability, failure handling, and scaling controls. |
+| 15.5 | [Programmatic SEO Systems Architecture and Scalable Implementation](15.5-Programmatic-SEO-Systems-Architecture-and-Scalable-Implementation.md) | Explains the governed page-generation system from eligibility and source data through semantic/editorial specifications, templates, generation, technical delivery, internal-link integration, measurement handoffs, quality gates, and lifecycle controls. |
+| 15.6 | [SEO Systems Integration, Workflow Automation, and Operational Scalability](15.6-SEO-Systems-Integration-Workflow-Automation-and-Operational-Scalability.md) | Explains enterprise interoperability across tools, data stores, APIs, workflow systems, and teams; workflow orchestration, automation boundaries, human review, operational reliability, observability, failure handling, and scaling controls. |
 
 ### Group D — Enterprise SEO Risk and Change Management
 
 | Topic | Canonical title | Primary explanatory responsibility |
 |---|---|---|
-| [15.7](15.7-Enterprise-SEO-Risk-Management-and-Operational-Resilience.md) | Enterprise SEO Risk Management and Operational Resilience | Identify, aggregate, prioritize, monitor, and mitigate systemic risks spanning disciplines, teams, platforms, dependencies, and portfolios; include resilience and contingency planning. |
-| [15.8](15.8-Enterprise-SEO-Change-Management-and-Implementation-Governance.md) | Enterprise SEO Change Management and Implementation Governance | Governs material cross-functional SEO change from proposal and impact assessment through authorization, readiness, coordinated rollout, adoption, operational transition, and post-implementation review. |
+| 15.7 | [Enterprise SEO Risk Management and Operational Resilience](15.7-Enterprise-SEO-Risk-Management-and-Operational-Resilience.md) | Identify, aggregate, prioritize, monitor, and mitigate systemic risks spanning disciplines, teams, platforms, dependencies, and portfolios; include resilience and contingency planning. |
+| 15.8 | [Enterprise SEO Change Management and Implementation Governance](15.8-Enterprise-SEO-Change-Management-and-Implementation-Governance.md) | Governs material cross-functional SEO change from proposal and impact assessment through authorization, readiness, coordinated rollout, adoption, operational transition, and post-implementation review. |
 
 ## Learning Relationships
 
