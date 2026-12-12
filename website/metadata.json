@@ -274,5 +274,49 @@
   "topic:06.11": {
     "title": "AI-Powered SERP Features & Search Experiences | SEO-Playbook",
     "description": "Understand AI Overviews, AI Mode, generated answer presentation, source links, and interactive search experiences."
+  },
+  "domain:07": {
+    "title": "On-Page SEO | SEO-Playbook",
+    "description": "Explore page-level relevance, titles, descriptions, headings, URLs, image elements, semantic HTML, and on-page optimization workflows."
+  },
+  "topic:07.1": {
+    "title": "Introduction to On-Page SEO | SEO-Playbook",
+    "description": "Understand on-page SEO, its purpose, scope, components, and boundaries with adjacent SEO disciplines."
+  },
+  "topic:07.2": {
+    "title": "Page-Level Relevance & Optimization Principles | SEO-Playbook",
+    "description": "Learn to align page purpose, query fit, and page elements using defensible relevance principles."
+  },
+  "topic:07.3": {
+    "title": "Title Tags & Page Title Optimization | SEO-Playbook",
+    "description": "Explore descriptive HTML titles, H1 distinctions, branding, duplication, and title optimization mistakes."
+  },
+  "topic:07.4": {
+    "title": "Meta Descriptions & Snippet Optimization | SEO-Playbook",
+    "description": "Write useful page-specific meta descriptions and understand their relationship to search-generated snippets."
+  },
+  "topic:07.5": {
+    "title": "Heading Structure & Hierarchy Optimization | SEO-Playbook",
+    "description": "Understand logical heading hierarchy, descriptive headings, HTML semantics, and accessibility considerations."
+  },
+  "topic:07.6": {
+    "title": "URL Structure & Page-Level URL Optimization | SEO-Playbook",
+    "description": "Explore readable URL wording, slugs, path organization, consistency, and page-level design trade-offs."
+  },
+  "topic:07.7": {
+    "title": "Image SEO & Image Element Optimization | SEO-Playbook",
+    "description": "Understand image relevance, alternative text, filenames, captions, and informative versus decorative images."
+  },
+  "topic:07.8": {
+    "title": "HTML Semantics & Page Element Optimization | SEO-Playbook",
+    "description": "Explore semantic HTML elements, meaningful document structure, and accessibility without ranking guarantees."
+  },
+  "topic:07.9": {
+    "title": "On-Page Optimization Workflow & Implementation | SEO-Playbook",
+    "description": "Learn a repeatable on-page optimization workflow from evidence review and prioritization to implementation and quality control."
+  },
+  "topic:07.10": {
+    "title": "On-Page SEO Auditing & Quality Assessment | SEO-Playbook",
+    "description": "Audit titles, descriptions, headings, URLs, image elements, and HTML semantics using scoped evidence and remediation checks."
   }
 }
