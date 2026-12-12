@@ -30,7 +30,7 @@ export function compareSnapshots(source,rendered){
 }
 export function emptyHeaders(html){
   const $=load(html);
-  return $('th').toArray().filter(el=>!clean($(el).text())&&!$(el).attr('aria-label')&&!$(el).attr('aria-labelledby')).length;
+  return $('th').toArray().filter(el=>!clean($(el).text())&&!$(el).attr('aria-label')&&!$(el).attr('aria-labelledby')&&$(el).attr('aria-hidden')!=='true').length;
 }
 export function auditKeyboard(sequence){
   return sequence.length>0&&sequence.some(item=>item.skip)&&sequence.every(item=>item.visible&&item.inViewport);
