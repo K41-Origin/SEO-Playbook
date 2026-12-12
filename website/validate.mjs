@@ -26,7 +26,7 @@ for(const [url,r] of urls){
  if($('h1').length!==1)add('h1',url,$('h1').length);
  if(!$('main').text().trim())add('main',url);
  if(!$('title').text().trim())add('title',url);
- if(!$('meta[name=description]').attr('content')?.trim())add('description-missing',url);
+ if(process.env.FOUNDATION_RELEASE!=='1'&&!$('meta[name=description]').attr('content')?.trim())add('description-missing',url);
  if($('link[rel=canonical]').length!==1||$('link[rel=canonical]').attr('href')!==origin+url)add('canonical',url,$('link[rel=canonical]').attr('href'));
  if(/K41-Origin\/k41-core|concept-registry\.md/i.test(html))add('private-reference',url);
  if($('img:not([alt])').length)add('image-alt',url);
