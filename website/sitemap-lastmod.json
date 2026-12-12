@@ -742,5 +742,107 @@
     "date": "2026-11-23",
     "fingerprint": "509238c4598671c7fd284b75b917784c281c016b37e49cb08856d68a0e6eb4ad",
     "reason": "Canonical topic navigation integration"
+  },
+  "topic:11.1": {
+    "commit": "ee0d246c02c7490656f6ce2eefa6ca15879164ce",
+    "date": "2026-11-24",
+    "fingerprint": "f00beb8174369b46f7eebf952af45db23429af1daba542667a036effeac7bb33",
+    "reason": "Initial publication"
+  },
+  "topic:11.2": {
+    "commit": "f117fbdb9c16b02223d10114b9911ecb55f9342b",
+    "date": "2026-11-24",
+    "fingerprint": "c2d9781a910685806d5d3144bd7fdaefe162d6f8150df2c8b21dff971342ae8f",
+    "reason": "Page prioritization handoff"
+  },
+  "topic:11.3": {
+    "commit": "12dc9ce88ad9c93f1517ff3065e3205390a9b349",
+    "date": "2026-11-24",
+    "fingerprint": "d397491add246180e283cefbc20cfe4626e078b5224da3d5ba4a301100ccc1b7",
+    "reason": "Initial publication"
+  },
+  "topic:11.4": {
+    "commit": "869612bcd9b355b8a2b7c7172624be0537580e2c",
+    "date": "2026-11-24",
+    "fingerprint": "d0fccfc5d440c9869b70ec6af0d3c1f7fd43656b5754fca85ba8609598719300",
+    "reason": "Initial publication"
+  },
+  "topic:11.5": {
+    "commit": "f117fbdb9c16b02223d10114b9911ecb55f9342b",
+    "date": "2026-11-24",
+    "fingerprint": "ded230fed99bb41bcb0fba0bfdfbf398b18c8661d1f44f8ce9007bf6e6263efb",
+    "reason": "Initial publication"
+  },
+  "topic:11.6": {
+    "commit": "101e7a114e1e13df8e07c8fc2362d28ad652f3c3",
+    "date": "2026-11-24",
+    "fingerprint": "6784685d39058e8c08cd8ca87101c1f5e8f14946042f368b86f94a419816fb74",
+    "reason": "Published audit handoff"
+  },
+  "topic:11.7": {
+    "commit": "101e7a114e1e13df8e07c8fc2362d28ad652f3c3",
+    "date": "2026-11-24",
+    "fingerprint": "fde23e298850acf6f5637d5a40c5d5a7e388c1ac2b51e04131d777fa32aec9e0",
+    "reason": "Initial publication"
+  },
+  "topic:11.8": {
+    "commit": "d8170bdb0fc6a0fb621679daff088fe547afcaa9",
+    "date": "2026-11-24",
+    "fingerprint": "3b8285cb3932854c5b34916959028f7f214ca893de899b4c211fc36aa2d4d3d8",
+    "reason": "Initial publication"
+  },
+  "domain:11": {
+    "commit": "b42c0104c6da2e6c904005bc05c5c0bd4b9cc9f2",
+    "date": "2026-11-24",
+    "fingerprint": "fc08305b5b45ced947160874048002eca508a09dbf89b9be2f6bdd4c23a51844",
+    "reason": "Off-page domain integration"
+  },
+  "topic:12.1": {
+    "commit": "b42c0104c6da2e6c904005bc05c5c0bd4b9cc9f2",
+    "date": "2026-11-24",
+    "fingerprint": "fdc3ad72a5e6a274805ee35ff18adab21c0f43633729f649ee573afebba8f576",
+    "reason": "Initial publication"
+  },
+  "topic:12.2": {
+    "commit": "5aad568f273b190a1429f4fe68118664961f8d5d",
+    "date": "2026-11-24",
+    "fingerprint": "691d20c54439091fae0f7dd6400d1f4ace5e168d357ee75ebdad5dd0ad2829c3",
+    "reason": "Failure mode guidance revision"
+  },
+  "topic:12.3": {
+    "commit": "b42c0104c6da2e6c904005bc05c5c0bd4b9cc9f2",
+    "date": "2026-11-24",
+    "fingerprint": "69ee2f96c5e36f34e17e54d75674eaab93e3a629e9144614c9c2da7eefa12d92",
+    "reason": "Initial publication"
+  },
+  "topic:12.4": {
+    "commit": "18c3cc4f58d02e94d24434c45c22175b5b18412e",
+    "date": "2026-11-24",
+    "fingerprint": "b62da92fd2dcaced92e19a5f73f4b01c605301735250f78aec89638924fb486d",
+    "reason": "Editorial angle evaluation revision"
+  },
+  "topic:12.5": {
+    "commit": "36e63ff81423b94456d2d0ea52522a6800bf76bd",
+    "date": "2026-11-24",
+    "fingerprint": "d92ce6684f73da081cf80543881f5838826291418ebfeaf7dc38e4de26f7ff69",
+    "reason": "External and internal audit boundary"
+  },
+  "topic:12.6": {
+    "commit": "36e63ff81423b94456d2d0ea52522a6800bf76bd",
+    "date": "2026-11-24",
+    "fingerprint": "d39fcc776f64d0a0ec93507bfed5120694b40c66c73331f836c9f25ed49fdfca",
+    "reason": "Link policy guidance revision"
+  },
+  "topic:12.7": {
+    "commit": "8d8486014925913c2aecb080be91888735233e3c",
+    "date": "2026-11-24",
+    "fingerprint": "99ff8821bb4fbed63ac4e090126a5ac9b55dd879e70749308df48a5953c882ad",
+    "reason": "Mention monitoring evidence revision"
+  },
+  "domain:12": {
+    "commit": "b42c0104c6da2e6c904005bc05c5c0bd4b9cc9f2",
+    "date": "2026-11-24",
+    "fingerprint": "8870b5014dd54ef97ffbfdb43898b0545bda780d94e523497942e64a20482544",
+    "reason": "Initial publication"
   }
 }
