@@ -24,16 +24,16 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
-      - run: node --test metadata.test.mjs identity.test.mjs sitemap.test.mjs
-      - name: Prevent identity regression
+      - run: node --test metadata.test.mjs identity.test.mjs sitemap.test.mjs document-contract.test.mjs live-observation.test.mjs rendering-assurance.test.mjs
+      - name: Prevent identity and route regression
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           if git cat-file -e "$BASE_SHA:website/identity.json" 2>/dev/null; then
             git worktree add --detach /tmp/identity-base "$BASE_SHA"
-            (cd /tmp/identity-base/website && node --input-type=module -e 'import {rows} from "./lib/inventory.mjs";import fs from "node:fs";console.log(JSON.stringify({rows:rows.map(({f,id})=>({f,id})),retired:JSON.parse(fs.readFileSync("identity.json")).retired}))') > /tmp/identity-base.json
-            node --input-type=module -e 'import fs from "node:fs";import {rows} from "./lib/inventory.mjs";import {checkIdentityRegression} from "./lib/identity.mjs";const p=JSON.parse(fs.readFileSync("/tmp/identity-base.json"));checkIdentityRegression(p.rows,rows,p.retired,JSON.parse(fs.readFileSync("identity.json")).retired)'
+            (cd /tmp/identity-base/website && node --input-type=module -e 'import {rows} from "./lib/inventory.mjs";import fs from "node:fs";console.log(JSON.stringify({rows:rows.map(({f,id,route})=>({f,id,route})),retired:JSON.parse(fs.readFileSync("identity.json")).retired}))') > /tmp/identity-base.json
+            node --input-type=module -e 'import fs from "node:fs";import {rows} from "./lib/inventory.mjs";import {checkIdentityRegression,checkRouteRegression} from "./lib/identity.mjs";const p=JSON.parse(fs.readFileSync("/tmp/identity-base.json"));checkIdentityRegression(p.rows,rows,p.retired,JSON.parse(fs.readFileSync("identity.json")).retired);checkRouteRegression(p.rows,rows)'
           fi
       - run: |
           mkdir -p evidence
@@ -43,7 +43,7 @@ jobs:
       - name: Audit current production baseline
         run: |
           node audit-live.mjs
-      - run: npx playwright install chromium
+      - run: npx playwright install --with-deps chromium firefox webkit
       - run: |
           mkdir -p evidence
           for variant in pages portable repeat; do
@@ -53,12 +53,18 @@ jobs:
             if [ "$variant" = pages ]; then export FULL_BROWSER=1; fi
             npm run build
             node validate.mjs custom "$variant"
+            if [ "$variant" = pages ]; then
+              status=0
+              node assure-rendering.mjs || status=$?
+              cp rendering-assurance.json evidence/pages-rendering-assurance.json
+              test "$status" -eq 0
+            fi
             cp validation.json "evidence/$variant.json"
             cp source-evidence.json "evidence/$variant-source.json"
             cp sitemap-evidence.json "evidence/$variant-sitemap.json"
             cp sitemap-provenance-evidence.json "evidence/$variant-provenance.json"
           done
-          node --input-type=module -e 'import fs from "node:fs";const r=["pages","portable","repeat"].map(v=>JSON.parse(fs.readFileSync("evidence/"+v+".json")));if(r.some(x=>Object.keys(x.counts).length)||r[0].checks.semanticDigest!==r[2].checks.semanticDigest||JSON.stringify(r[0].checks.sitemapDocument)!==JSON.stringify(r[2].checks.sitemapDocument))process.exit(1)'
+          node --input-type=module -e 'import fs from "node:fs";const r=["pages","portable","repeat"].map(v=>JSON.parse(fs.readFileSync("evidence/"+v+".json")));if(r.some(x=>Object.keys(x.counts).length)||r[0].checks.semanticDigest!==r[2].checks.semanticDigest||JSON.stringify(r[0].checks.graph)!==JSON.stringify(r[2].checks.graph)||JSON.stringify(r[0].checks.sitemapDocument)!==JSON.stringify(r[2].checks.sitemapDocument))process.exit(1)'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -17,7 +17,16 @@ export async function renderContent(r){
  visit(tree,['link','definition'],n=>{const [d,a]=n.url.split('#');if(!d.endsWith('.md'))return;const t=map.get(path.posix.normalize(path.posix.join(path.posix.dirname(r.f),d)));if(t)n.url=url(t)+(a?'#'+(t.type==='root'&&a==='domain-structure'?'knowledge-architecture':a):'')});
  visit(tree,'listItem',n=>{if(typeof n.checked==='boolean'){const p=n.children.find(x=>x.type==='paragraph');if(p)p.children.unshift({type:'text',value:n.checked?'[Checked] ':'[Unchecked] '});n.checked=null}});
  const $=load(processor.stringify(await processor.run(tree)),null,false);
- $('table').each((i,e)=>{$(e).wrap('<div class="scroll" role="region" aria-label="Scrollable table '+(i+1)+'" tabindex="0"></div>')});
+ $('table').each((i,e)=>{
+  $(e).find('thead th').attr('scope','col');
+  const rowHeaders=new Set(['Retrieval status','Opportunity potential','Discovery power']);
+  if(rowHeaders.has($(e).find('thead th').first().text().trim())){
+    $(e).find('tbody tr').each((_,tr)=>{
+      const cell=$(tr).children('td').first();
+      if(cell.length)cell.replaceWith($('<th scope="row"></th>').html(cell.html()));
+    });
+  }
+  $(e).wrap('<div class="scroll" role="region" aria-label="Scrollable table '+(i+1)+'" tabindex="0"></div>')});
  $('.katex-display,pre').each((i,e)=>{$(e).wrap('<div class="scroll" role="region" aria-label="Scrollable expression or code '+(i+1)+'" tabindex="0"></div>')});
 return $;
 }
