@@ -16,6 +16,9 @@ for(const [url,r] of urls){
  const f=path.join('dist',r.route,'index.html');
  if(!fs.existsSync(f)){add('missing-page',url);continue}
  const html=fs.readFileSync(f,'utf8'),$=load(html);
+ const verification=$('meta[name=google-site-verification]');
+ const expected=!r.route&&origin==='https://k41-origin.github.io'&&base==='/SEO-Playbook';
+ if(expected?(verification.length!==1||$('head meta[name=google-site-verification]').attr('content')!=='Er9ANId3K6sXEe1Z2nbrJC1qiZBqE7Qknp1RS0HwSyk'):verification.length!==0)add('google-verification',url);
  const links=$('a[href]').map((i,e)=>$(e).attr('href')).get();
  pages.set(url,{links,ids:new Set($('[id]').map((i,e)=>$(e).attr('id')).get()),title:$('title').text(),main:$('main').text().trim(),canonical:$('link[rel=canonical]').attr('href')});
  if($('html').attr('lang')!=='en')add('language',url);

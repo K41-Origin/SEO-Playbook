@@ -60,6 +60,7 @@ jobs:
         run: |
           curl --fail --retry 5 --retry-all-errors "${SITE%/}/" -o home.html
           grep -F '/SEO-Playbook/assets/site.css' home.html
+          grep -F '<meta name="google-site-verification" content="Er9ANId3K6sXEe1Z2nbrJC1qiZBqE7Qknp1RS0HwSyk">' home.html
           curl --fail --retry 5 --retry-all-errors "${SITE%/}/sitemap.xml" -o sitemap.xml
           grep -F 'https://k41-origin.github.io/SEO-Playbook/' sitemap.xml
           curl --fail "${SITE%/}/seo-fundamentals/" -o domain.html
