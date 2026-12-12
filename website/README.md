@@ -9,3 +9,6 @@ Modules: inventory (identity/routes/source hash), content (AST rendering), templ
 Validation: set ORIGIN and BASE, run npm run build, then node validate.mjs custom pages after installing Chromium. Review validation.json and source-evidence.json. Automated checks are not comprehensive accessibility or content fidelity certification.
 
 Sitemap generation uses a deterministic UTF-8 XML serializer and exact inventory validation. Production delivery checks HTTP status, XML media type and parsed URL set. Modification dates are omitted until reliable substantive-change provenance exists; do not use build timestamps.
+
+### Sitemap lifecycle
+The stable sitemap.xml index references a core partition (root and domain hubs) and one topic partition per domain. Only eligible canonical inventory records are emitted. The public sitemap-lastmod.json registry accepts reviewed resource-ID keyed date, fingerprint and evidence records; unmatched or absent provenance omits lastmod. Never infer dates from build time. Review meaningful changes and update the registry with evidence; initial registry is empty because historical dates have not been certified. Build evidence reports partition counts, hashes and date coverage for search observability. No private build inputs.

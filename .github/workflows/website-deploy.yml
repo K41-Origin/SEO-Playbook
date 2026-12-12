@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
-      - run: node --test metadata.test.mjs identity.test.mjs
+      - run: node --test metadata.test.mjs identity.test.mjs sitemap.test.mjs
       - run: npm audit --audit-level=low
       - run: npx playwright install chromium
       - run: npm run build
@@ -38,6 +38,7 @@ jobs:
             website/validation.json
             website/source-evidence.json
             website/inventory.json
+            website/sitemap-evidence.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: website/dist
@@ -66,14 +67,26 @@ jobs:
           grep -Ei '^200 (application|text)/xml([;[:space:]]|$)' sitemap-response.txt
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
-          from pathlib import Path
-          root = ET.parse('sitemap.xml').getroot()
+          import urllib.request
           ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
-          assert root.tag == ns + 'urlset'
-          urls = [node.findtext(ns + 'loc') for node in root]
-          assert urls and len(urls) == len(set(urls))
-          assert all(u and u.startswith('https://k41-origin.github.io/SEO-Playbook/') for u in urls)
-          print('Live sitemap:', len(urls), 'unique URLs;', Path('sitemap.xml').stat().st_size, 'bytes')
+          site = 'https://k41-origin.github.io/SEO-Playbook/'
+          root = ET.parse('sitemap.xml').getroot()
+          assert root.tag == ns + 'sitemapindex'
+          seen = set()
+          for entry in root:
+              loc = entry.findtext(ns+'loc')
+              assert loc.startswith(site+'sitemap-') and loc.endswith('.xml')
+              with urllib.request.urlopen(loc, timeout=30) as response:
+                  assert response.status == 200 and response.url == loc
+                  assert response.headers.get_content_type() in ('application/xml','text/xml')
+                  child = ET.fromstring(response.read())
+              assert child.tag == ns+'urlset'
+              urls = [n.findtext(ns+'loc') for n in child]
+              assert urls and len(urls)==len(set(urls)) and not seen.intersection(urls)
+              assert all(u.startswith(site) for u in urls)
+              seen.update(urls)
+              print(loc, len(urls))
+          print('Live sitemap unique URLs:',len(seen))
           PY
           curl --fail "${SITE%/}/seo-fundamentals/" -o domain.html
           curl --fail "${SITE%/}/search/" -o search.html
