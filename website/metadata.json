@@ -78,5 +78,61 @@
   "topic:02.12": {
     "title": "Search Engine Limitations and Trade-Offs | SEO-Playbook",
     "description": "Understand the constraints on web coverage, crawling, rendering, indexing, freshness, retrieval, and the observability of search engine internals."
+  },
+  "domain:03": {
+    "title": "Search Engine Algorithms | SEO-Playbook",
+    "description": "Explore how search engines evaluate and rank candidate results through relevance, signals, quality, spam detection, machine learning, and system evolution."
+  },
+  "topic:03.1": {
+    "title": "Search Ranking Systems: Concepts and Principles | SEO-Playbook",
+    "description": "Understand what search ranking systems do, how they evaluate candidates, and why result ordering depends on the query and available evidence."
+  },
+  "topic:03.2": {
+    "title": "Ranking Architecture and Multi-Stage Ranking | SEO-Playbook",
+    "description": "Explore how multi-stage ranking organizes candidate evaluation and balances relevance, computational cost, latency, and ranking effectiveness."
+  },
+  "topic:03.3": {
+    "title": "Ranking Signals and Signal Interaction | SEO-Playbook",
+    "description": "Understand ranking signals, page-level and site-wide evidence, signal interactions, and the limits of public knowledge about ranking weights."
+  },
+  "topic:03.4": {
+    "title": "Relevance and Query-Document Matching | SEO-Playbook",
+    "description": "Explore how ranking systems assess query-document relevance through meaning, context, and matching evidence beyond exact keyword overlap."
+  },
+  "topic:03.5": {
+    "title": "Link Analysis and PageRank | SEO-Playbook",
+    "description": "Understand how search engines use hyperlink graphs, PageRank, and other link evidence, and why backlink counts alone do not explain ranking."
+  },
+  "topic:03.6": {
+    "title": "Content Quality, Helpfulness and Originality Systems | SEO-Playbook",
+    "description": "Explore search-engine quality systems, helpfulness, originality, reliability, E-E-A-T, and the distinction between evaluation and direct ranking."
+  },
+  "topic:03.7": {
+    "title": "Spam Detection and Demotion Systems | SEO-Playbook",
+    "description": "Understand how search engines detect and treat spam, distinguish automated systems from manual actions, and reassess affected content."
+  },
+  "topic:03.8": {
+    "title": "Freshness and Temporal Ranking | SEO-Playbook",
+    "description": "Explore query-dependent freshness, temporal relevance, content age, and why newer information is not automatically a better search result."
+  },
+  "topic:03.9": {
+    "title": "Contextual Ranking and Personalization | SEO-Playbook",
+    "description": "Understand how location, language, device, time, and individual context can influence search results without assuming universal personalization."
+  },
+  "topic:03.10": {
+    "title": "Specialized and Result-Specific Ranking Systems | SEO-Playbook",
+    "description": "Explore ranking and selection systems for local results, reviews, news, site diversity, and deduplication, including their distinct responsibilities."
+  },
+  "topic:03.11": {
+    "title": "Machine Learning and Neural Ranking Systems | SEO-Playbook",
+    "description": "Understand how machine learning and neural models support search ranking, language understanding, semantic matching, and relevance estimation."
+  },
+  "topic:03.12": {
+    "title": "Ranking Evaluation and Testing | SEO-Playbook",
+    "description": "Explore offline evaluation, live experiments, human quality assessment, behavioral feedback, and trade-offs in search-engine ranking tests."
+  },
+  "topic:03.13": {
+    "title": "Ranking Updates and System Evolution | SEO-Playbook",
+    "description": "Understand how ranking systems change, how updates are tested and rolled out, and how to interpret volatility without assuming causation."
   }
 }
