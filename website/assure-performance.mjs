@@ -4,7 +4,7 @@ import http from 'node:http';
 import {gzipSync} from 'node:zlib';
 import {chromium} from 'playwright';
 const root=path.resolve('dist'),base=process.env.BASE??'/SEO-Playbook';
-const rows=JSON.parse(fs.readFileSync('inventory.json','utf8'));
+import {rows} from './lib/inventory.mjs';
 const files=rows.map(r=>{const b=fs.readFileSync(path.join(root,r.route,'index.html'));return {route:r.route,raw:b.length,gzipEstimate:gzipSync(b,{level:9}).length}});
 const report={scope:'local synthetic lab, not field CWV',commit:process.env.GITHUB_SHA??null,runner:process.env.RUNNER_OS??null,profile:{width:390,height:844,cpuRate:4,latencyMs:150,downloadBytesPerSecond:200000,uploadBytesPerSecond:93750,repeats:3},files,samples:[],search:[],issues:[]};
 const server=http.createServer((req,res)=>{
@@ -22,7 +22,7 @@ const origin='http://127.0.0.1:'+server.address().port+base+'/';
 let browser;
 try{
  browser=await chromium.launch();report.browser=browser.version();
- const math=rows.find(r=>fs.readFileSync(path.join(root,r.route,'index.html'),'utf8').includes('katex.min.css'));
+ const math=rows.find(r=>fs.readFileSync(path.join(root,r.route,'index.html'),'utf8').includes('katex'));
  const longest=[...files].sort((a,b)=>b.raw-a.raw)[0];
  const routes=[...new Set([rows[0].route,rows.find(r=>r.type==='domain').route,rows.find(r=>r.type==='topic').route,longest.route,math?.route,'search/'].filter(r=>r!==undefined))];
  for(const route of routes)for(let repeat=1;repeat<=3;repeat++){
