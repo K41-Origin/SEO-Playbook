@@ -54,21 +54,21 @@ The approved initial architecture contains ten topics. Topic titles and scopes b
 
 | Topic | Title | Topic scope |
 |---|---|---|
-| [13.1](13.1-International-SEO-Fundamentals-and-Geographic-Market-Targeting.md) | International SEO Fundamentals and Geographic Market Targeting | Defines international SEO, distinguishes multilingual and multiregional contexts, and introduces geographic market targeting and its strategic purpose. |
-| [13.2](13.2-International-Market-and-Audience-Research.md) | International Market and Audience Research | Covers market selection, audience needs, language evidence, regional demand, market suitability, and research inputs for international search decisions. |
-| [13.3](13.3-Language-Country-and-Regional-Targeting.md) | Language, Country, and Regional Targeting | Explains language and geographic targeting decisions, distinctions between language and country audiences, and the strategic requirements that inform technical targeting. |
-| [13.4](13.4-Multilingual-and-Multiregional-SEO-Strategy.md) | Multilingual and Multiregional SEO Strategy | Covers coordinated strategies for multilingual and multiregional sites, search-focused localization, content-market fit, and the strategic relationship between localized versions. Technical implementation remains in Domain 10. |
+| 13.1 | [International SEO Fundamentals and Geographic Market Targeting](13.1-International-SEO-Fundamentals-and-Geographic-Market-Targeting.md) | Defines international SEO, distinguishes multilingual and multiregional contexts, and introduces geographic market targeting and its strategic purpose. |
+| 13.2 | [International Market and Audience Research](13.2-International-Market-and-Audience-Research.md) | Covers market selection, audience needs, language evidence, regional demand, market suitability, and research inputs for international search decisions. |
+| 13.3 | [Language, Country, and Regional Targeting](13.3-Language-Country-and-Regional-Targeting.md) | Explains language and geographic targeting decisions, distinctions between language and country audiences, and the strategic requirements that inform technical targeting. |
+| 13.4 | [Multilingual and Multiregional SEO Strategy](13.4-Multilingual-and-Multiregional-SEO-Strategy.md) | Covers coordinated strategies for multilingual and multiregional sites, search-focused localization, content-market fit, and the strategic relationship between localized versions. Technical implementation remains in Domain 10. |
 
 ### Group B — Local SEO
 
 | Topic | Title | Topic scope |
 |---|---|---|
-| [13.5](13.5-Local-SEO-Fundamentals-and-Geographic-Business-Visibility.md) | Local SEO Fundamentals and Geographic Business Visibility | Defines local SEO, local business visibility, geographic relevance, and the main local-search surfaces and practitioner responsibilities. |
-| [13.6](13.6-Local-Search-Strategy-and-Geographic-Targeting.md) | Local Search Strategy and Geographic Targeting | Covers local audience and service-area strategy, geographic targeting decisions, and the application of local search research without duplicating Domain 05 methods. |
-| [13.7](13.7-Google-Business-Profile-and-Local-Business-Presence.md) | Google Business Profile and Local Business Presence | Covers eligibility, accurate business representation, profile setup and verification, access governance, policy compliance, and ongoing profile maintenance. |
-| [13.8](13.8-Local-Business-Listings-Citations-and-Information-Consistency.md) | Local Business Listings, Citations, and Information Consistency | Covers local directories and listings, citation practice, business-information consistency, and the limits of NAP-focused claims. |
-| [13.9](13.9-Local-Reviews-and-Reputation-Management.md) | Local Reviews and Reputation Management | Covers legitimate review acquisition, monitoring, response, operational governance, and platform-policy boundaries for local reviews. |
-| [13.10](13.10-Multi-Location-SEO-and-Location-Page-Strategy.md) | Multi-Location SEO and Location-Page Strategy | Covers multi-location and service-area business models, location portfolio governance, location architecture, location-page purpose and quality, and geographic content planning at scale. |
+| 13.5 | [Local SEO Fundamentals and Geographic Business Visibility](13.5-Local-SEO-Fundamentals-and-Geographic-Business-Visibility.md) | Defines local SEO, local business visibility, geographic relevance, and the main local-search surfaces and practitioner responsibilities. |
+| 13.6 | [Local Search Strategy and Geographic Targeting](13.6-Local-Search-Strategy-and-Geographic-Targeting.md) | Covers local audience and service-area strategy, geographic targeting decisions, and the application of local search research without duplicating Domain 05 methods. |
+| 13.7 | [Google Business Profile and Local Business Presence](13.7-Google-Business-Profile-and-Local-Business-Presence.md) | Covers eligibility, accurate business representation, profile setup and verification, access governance, policy compliance, and ongoing profile maintenance. |
+| 13.8 | [Local Business Listings, Citations, and Information Consistency](13.8-Local-Business-Listings-Citations-and-Information-Consistency.md) | Covers local directories and listings, citation practice, business-information consistency, and the limits of NAP-focused claims. |
+| 13.9 | [Local Reviews and Reputation Management](13.9-Local-Reviews-and-Reputation-Management.md) | Covers legitimate review acquisition, monitoring, response, operational governance, and platform-policy boundaries for local reviews. |
+| 13.10 | [Multi-Location SEO and Location-Page Strategy](13.10-Multi-Location-SEO-and-Location-Page-Strategy.md) | Covers multi-location and service-area business models, location portfolio governance, location architecture, location-page purpose and quality, and geographic content planning at scale. |
 
 ## Cross-Domain Relationships
 
