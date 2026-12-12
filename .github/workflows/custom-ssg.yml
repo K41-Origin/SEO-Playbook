@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
-      - run: node --test metadata.test.mjs identity.test.mjs sitemap.test.mjs
+      - run: node --test metadata.test.mjs identity.test.mjs sitemap.test.mjs rendering-assurance.test.mjs
       - name: Prevent identity regression
         if: github.event_name == 'pull_request'
         env:
@@ -53,6 +53,10 @@ jobs:
             if [ "$variant" = pages ]; then export FULL_BROWSER=1; fi
             npm run build
             node validate.mjs custom "$variant"
+            if [ "$variant" = pages ]; then
+              node assure-rendering.mjs
+              cp rendering-assurance.json evidence/pages-rendering-assurance.json
+            fi
             cp validation.json "evidence/$variant.json"
             cp source-evidence.json "evidence/$variant-source.json"
             cp sitemap-evidence.json "evidence/$variant-sitemap.json"
