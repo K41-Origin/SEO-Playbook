@@ -1,0 +1,44 @@
+name: Performance assurance
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: ['website/**', '**.md', '.github/workflows/performance-assurance.yml']
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Build canonical candidate
+        id: build
+        run: npm run build
+        env:
+          BASE: /SEO-Playbook
+          ORIGIN: https://k41-origin.github.io
+      - run: node assure-performance.mjs
+      - name: Pinned Lighthouse diagnostics
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        env:
+          GITHUB_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node assure-lighthouse.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: performance-assurance
+          path: |
+            website/performance-assurance.json
+            website/lighthouse-evidence/
+          retention-days: 30

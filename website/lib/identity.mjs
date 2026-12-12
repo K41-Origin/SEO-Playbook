@@ -19,3 +19,10 @@ export function checkIdentityRegression(previous,current,previousRetired,current
  for(const id of previousRetired)if(!dead.has(id))throw Error('Retirement removed: '+id);
  for(const r of previous){if(now.has(r.f)&&now.get(r.f)!==r.id)throw Error('Existing source identity changed: '+r.f);if(!ids.has(r.id)&&!dead.has(r.id))throw Error('Missing identity without retirement: '+r.id);}
 }
+
+// Fail closed until an explicit migration contract is implemented and reviewed.
+export function checkRouteRegression(previous,current){
+ const now=new Map(current.map(r=>[r.id,r.route]));
+ for(const r of [...previous,...current])if(typeof r.route!=='string')throw Error('Missing route evidence: '+r.id);
+ for(const r of previous)if(!now.has(r.id)||now.get(r.id)!==r.route)throw Error('Route migration or retirement requires reviewed contract: '+r.id);
+}
