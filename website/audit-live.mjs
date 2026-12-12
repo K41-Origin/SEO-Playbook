@@ -16,6 +16,7 @@ let sitemap={};try{
  sitemap={status:200,root:index.root,mediaType:index.mediaType,count:locs.length,duplicates:locs.length-new Set(locs).size,partitions,missing:rows.map(r=>origin+url(r)).filter(u=>!locs.includes(u)),extra:locs.filter(u=>!rows.some(r=>origin+url(r)===u))};
 }catch(e){sitemap={error:String(e)}}
 const discrepancies=results.filter(r=>r.error||r.status!==200||r.finalUrl!==r.url||r.canonical!==r.url||r.h1!==1||!r.title||r.robots?.includes('noindex'));
-fs.mkdirSync('evidence',{recursive:true});fs.writeFileSync('evidence/live-baseline.json',JSON.stringify({observedAt:new Date().toISOString(),results:results.sort((a,b)=>a.id.localeCompare(b.id)),sitemap,discrepancies},null,2));
-console.log(JSON.stringify({pages:results.length,discrepancies:discrepancies.length,sitemap}));
+let robots={};try{const response=await fetch(origin+'/robots.txt',{signal:AbortSignal.timeout(20000),redirect:'follow'});robots={status:response.status,finalUrl:response.url,mediaType:response.headers.get('content-type'),body:(await response.text()).slice(0,500000)};}catch(e){robots={error:String(e)};}
+fs.mkdirSync('evidence',{recursive:true});fs.writeFileSync('evidence/live-baseline.json',JSON.stringify({observedAt:new Date().toISOString(),results:results.sort((a,b)=>a.id.localeCompare(b.id)),sitemap,robots,discrepancies},null,2));
+console.log(JSON.stringify({pages:results.length,discrepancies:discrepancies.length,sitemap,robots}));
 // Observational baseline: report delivery discrepancies for review, not as candidate build failures.

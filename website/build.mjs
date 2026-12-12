@@ -1,5 +1,6 @@
 import fs from 'node:fs';
-import {plan,verify,digest} from './lib/sitemap.mjs';
+import {plan,verify} from './lib/sitemap.mjs';
+import {assess,history,fingerprint as semanticFingerprint} from './lib/provenance.mjs';
 import {loadMetadata} from './lib/metadata.mjs';
 import {rows,base,origin,esc,url,link,put,sourceDigest} from './lib/inventory.mjs';
 import {renderContent} from './lib/content.mjs';
@@ -13,7 +14,7 @@ for(const r of rows){
  const description=metadata[r.id].description;
  records.push({title:r.title,url:url(r),text:$.text()});
  const html=page(r,$,description,metadata[r.id]?.title);
- const fingerprint=digest(JSON.stringify([$.html(),description,metadata[r.id]?.title,r.title,origin+url(r)]));
+ const fingerprint=semanticFingerprint(r.body,metadata[r.id]?.title||r.title,description);
  fingerprints.set(r.id,fingerprint);
  put(r.route+'index.html',html);
 }
@@ -26,7 +27,10 @@ put('assets/katex/katex.min.css',fs.readFileSync('node_modules/katex/dist/katex.
 put('404.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found</title></head><body><main><h1>Page not found</h1>'+link(rows[0])+'</main></body></html>');
 put('.nojekyll','');
 if(!base)put('robots.txt','User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
-const inventory=rows.map(({f,route,parent,title,type,id})=>({f,route,parent,title,type,id,descriptionRequired:true,documentTitle:metadata[id]?.title||title+' | SEO-Playbook',canonical:origin+base+'/'+route,language:'en',indexable:true,sitemap:true,output:route+'index.html',fingerprint:fingerprints.get(id),...(provenance[id]?.fingerprint===fingerprints.get(id)&&provenance[id]?.evidence&&provenance[id]?.date?{lastmod:provenance[id].date}:{})}));
+const assessments=assess(rows.map(r=>({...r,fingerprint:fingerprints.get(r.id)})),provenance,history);
+const byId=new Map(assessments.map(a=>[a.id,a]));
+fs.writeFileSync('sitemap-provenance-evidence.json',JSON.stringify(assessments,null,2));
+const inventory=rows.map(({f,route,parent,title,type,id})=>({f,route,parent,title,type,id,descriptionRequired:true,documentTitle:metadata[id]?.title||title+' | SEO-Playbook',canonical:origin+base+'/'+route,language:'en',indexable:true,sitemap:true,output:route+'index.html',fingerprint:fingerprints.get(id),...(byId.get(id).status==='reviewed'?{lastmod:byId.get(id).lastmod}:{})}));
 const docs=plan(inventory,origin+base+'/');for(const [name,xml] of docs)put(name,xml);
 fs.writeFileSync('sitemap-evidence.json',JSON.stringify(verify(docs,inventory,origin+base+'/'),null,2));
 fs.writeFileSync('inventory.json',JSON.stringify(inventory,null,2));
