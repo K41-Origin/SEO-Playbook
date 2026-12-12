@@ -41,7 +41,7 @@ try{
    });
    const failures=[];page.on('requestfailed',q=>failures.push(q.url()));page.on('response',q=>{if(q.status()>=400)failures.push(q.status()+':'+q.url())});page.on('pageerror',e=>failures.push(e.message));
    for(const cache of ['cold','warm']){
-    const response=await page.goto(origin+route,{waitUntil:'load'});await page.waitForTimeout(2000);
+    const response=await page.goto(origin+route+(route==='search/'?'?qa-profile':''),{waitUntil:'load'});await page.waitForTimeout(2000);
     const metrics=await page.evaluate(()=>{const n=performance.getEntriesByType('navigation')[0],r=performance.getEntriesByType('resource').map(e=>({name:new URL(e.name).pathname,encoded:e.encodedBodySize,transfer:e.transferSize,duration:e.duration}));return {ttfb:n.responseStart,fcp:performance.getEntriesByName('first-contentful-paint')[0]?.startTime??null,lcp:window.lab.lcp,cls:window.lab.cls,longTaskBlockingEstimate:window.lab.longTasks.reduce((s,t)=>s+Math.max(0,t.duration-50),0),html:{encoded:n.encodedBodySize,transfer:n.transferSize},resources:r}});
     report.samples.push({route,repeat,cache,status:response?.status(),...metrics,failures:[...failures]});
     if(response?.status()!==200||failures.length)report.issues.push({route,repeat,cache,failures});
@@ -52,7 +52,9 @@ try{
      const start=await page.evaluate(()=>performance.now());
      await page.locator('#search button').click();
      await page.locator('#results a').first().waitFor({timeout:30000});
-     report.search.push({repeat,query,submitToResultMs:await page.evaluate(s=>performance.now()-s,start),resources:await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>e.name.endsWith('search-index.json')).map(e=>({duration:e.duration,encoded:e.encodedBodySize,transfer:e.transferSize})))});
+     const phases=await page.evaluate(()=>Object.fromEntries(performance.getEntriesByType('measure').filter(e=>e.name.startsWith('search:')).map(e=>[e.name,e.duration])));
+     if(!Number.isFinite(phases['search:submit-to-dom']))report.issues.push({route,repeat,query,error:'missing search phase evidence'});
+     report.search.push({repeat,query,phases,submitToResultMs:await page.evaluate(s=>performance.now()-s,start),resources:await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>e.name.endsWith('search-index.json')).map(e=>({duration:e.duration,encoded:e.encodedBodySize,transfer:e.transferSize})))});
     }
    }
   }finally{await context.close()}
