@@ -574,5 +574,49 @@
   "topic:13.10": {
     "title": "Multi-Location SEO and Location-Page Strategy | SEO-Playbook",
     "description": "Coordinate multi-location SEO through location-specific information, governance, local pages, and consistent business data."
+  },
+  "domain:14": {
+    "title": "SEO Analytics | SEO-Playbook",
+    "description": "Explore SEO measurement, metrics, data quality, Search Console, traffic analysis, segmentation, diagnostics, attribution, reporting, and experiments."
+  },
+  "topic:14.1": {
+    "title": "SEO Analytics Fundamentals and Measurement Principles | SEO-Playbook",
+    "description": "Understand SEO analytics foundations, measurement objectives, evidence limitations, and the distinction between observations and conclusions."
+  },
+  "topic:14.2": {
+    "title": "SEO Metrics, KPIs, and Measurement Frameworks | SEO-Playbook",
+    "description": "Define SEO metrics and KPIs around measurement objectives, meaningful denominators, and business relevance."
+  },
+  "topic:14.3": {
+    "title": "SEO Analytics Data Sources, Instrumentation, and Data Quality | SEO-Playbook",
+    "description": "Evaluate SEO data sources, instrumentation, measurement consistency, and data quality limitations."
+  },
+  "topic:14.4": {
+    "title": "Google Search Console and Search Performance Analysis | SEO-Playbook",
+    "description": "Interpret Google Search Console performance data, dimensions, metrics, and reporting limitations."
+  },
+  "topic:14.5": {
+    "title": "Organic Traffic Analytics and User Behavior Analysis | SEO-Playbook",
+    "description": "Analyze organic search traffic and user behavior using acquisition and engagement data with appropriate measurement context."
+  },
+  "topic:14.6": {
+    "title": "SEO Performance Segmentation, Trend Analysis, and Benchmarking | SEO-Playbook",
+    "description": "Compare SEO performance through segmentation, trend analysis, baselines, and meaningful benchmarks."
+  },
+  "topic:14.7": {
+    "title": "SEO Performance Diagnosis and Anomaly Analysis | SEO-Playbook",
+    "description": "Investigate SEO performance changes and anomalies using evidence, competing explanations, and diagnostic workflows."
+  },
+  "topic:14.8": {
+    "title": "SEO Attribution, Conversion Measurement, and Business Impact | SEO-Playbook",
+    "description": "Evaluate organic search conversions, attribution models, and business impact while recognizing measurement limitations."
+  },
+  "topic:14.9": {
+    "title": "SEO Reporting, Dashboards, and Data Visualization | SEO-Playbook",
+    "description": "Develop SEO reports and dashboards that communicate meaningful metrics, context, uncertainty, and actionable findings."
+  },
+  "topic:14.10": {
+    "title": "SEO Measurement, Experimentation, and Causal Evaluation | SEO-Playbook",
+    "description": "Design SEO experiments and evaluate causal hypotheses using comparison groups, confounding factors, and appropriate evidence."
   }
 }
