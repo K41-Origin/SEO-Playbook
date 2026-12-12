@@ -406,5 +406,61 @@
   "topic:09.10": {
     "title": "Semantic Model Validation, Maintenance & Governance | SEO-Playbook",
     "description": "Validate semantic models, entity consistency, relationships, coverage, and governance through evidence-led review."
+  },
+  "domain:10": {
+    "title": "Technical SEO | SEO-Playbook",
+    "description": "Explore technical SEO through URL architecture, crawlability, indexing controls, rendering, mobile delivery, performance, structured data, logs, and technical audits."
+  },
+  "topic:10.1": {
+    "title": "Introduction to Technical SEO | SEO-Playbook",
+    "description": "Understand technical SEO objectives, responsibilities, infrastructure dependencies, and boundaries with other SEO disciplines."
+  },
+  "topic:10.2": {
+    "title": "Website Architecture & URL Structure | SEO-Playbook",
+    "description": "Design stable website and URL architecture around resource identity, routing, hierarchy, and maintainability."
+  },
+  "topic:10.3": {
+    "title": "Crawlability & Crawl Management | SEO-Playbook",
+    "description": "Evaluate crawlability, resource discovery, crawl paths, and technical barriers to search-engine access."
+  },
+  "topic:10.4": {
+    "title": "Robots.txt & Crawler Access Control | SEO-Playbook",
+    "description": "Understand robots.txt and robots directives, their scope, limitations, and implementation considerations."
+  },
+  "topic:10.5": {
+    "title": "XML Sitemaps & URL Discovery Support | SEO-Playbook",
+    "description": "Design and validate XML sitemaps around eligible canonical URLs, discovery, and accurate modification information."
+  },
+  "topic:10.6": {
+    "title": "Indexability, Canonicalization & Duplicate URL Management | SEO-Playbook",
+    "description": "Evaluate indexability, canonical signals, duplicate resources, and conflicting indexing directives."
+  },
+  "topic:10.7": {
+    "title": "HTTP Status Codes, Redirects & URL Migration | SEO-Playbook",
+    "description": "Understand HTTP status codes, redirects, URL migrations, and technical verification of resource transitions."
+  },
+  "topic:10.8": {
+    "title": "JavaScript SEO & Rendering Optimization | SEO-Playbook",
+    "description": "Explore JavaScript rendering, initial HTML, resource dependencies, and search-engine access to rendered content."
+  },
+  "topic:10.9": {
+    "title": "Mobile SEO & Responsive Technical Implementation | SEO-Playbook",
+    "description": "Evaluate mobile delivery, responsive implementation, mobile-first indexing considerations, and content parity."
+  },
+  "topic:10.10": {
+    "title": "Website Performance & Core Web Vitals | SEO-Playbook",
+    "description": "Understand web performance, Core Web Vitals, measurement methods, and technical optimization trade-offs."
+  },
+  "topic:10.11": {
+    "title": "Structured Data Implementation & Validation | SEO-Playbook",
+    "description": "Implement and validate structured data that accurately represents visible content and applicable search feature requirements."
+  },
+  "topic:10.12": {
+    "title": "Server Logs, Crawl Diagnostics & Technical Monitoring | SEO-Playbook",
+    "description": "Analyze server logs to investigate crawler activity, response patterns, and technical search-access issues."
+  },
+  "topic:10.13": {
+    "title": "Technical SEO Auditing & Quality Assurance | SEO-Playbook",
+    "description": "Conduct technical SEO audits using evidence, reproducible checks, prioritized remediation, and verification."
   }
 }
