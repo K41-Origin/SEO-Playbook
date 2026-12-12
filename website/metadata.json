@@ -362,5 +362,49 @@
   "topic:08.10": {
     "title": "Content Inventory & Editorial Auditing | SEO-Playbook",
     "description": "Audit content inventories to identify coverage gaps, duplication, outdated material, and prioritized editorial actions."
+  },
+  "domain:09": {
+    "title": "Semantic SEO | SEO-Playbook",
+    "description": "Explore semantic SEO through entity identification, relationships, knowledge graphs, topical modeling, semantic information architecture, and validation."
+  },
+  "topic:09.1": {
+    "title": "Introduction to Semantic SEO | SEO-Playbook",
+    "description": "Understand semantic SEO foundations, meaning, context, entities, and the boundaries of semantic optimization."
+  },
+  "topic:09.2": {
+    "title": "Entity Fundamentals & Entity Identification | SEO-Playbook",
+    "description": "Learn to identify entities, distinguish them from keywords and topics, and establish their contextual identity."
+  },
+  "topic:09.3": {
+    "title": "Entity Attributes, Identity & Disambiguation | SEO-Playbook",
+    "description": "Explore entity attributes, identifiers, contextual evidence, and methods for resolving ambiguity."
+  },
+  "topic:09.4": {
+    "title": "Semantic Relationships & Relationship Modeling | SEO-Playbook",
+    "description": "Understand semantic relationships between entities, relationship types, and explicit contextual connections."
+  },
+  "topic:09.5": {
+    "title": "Ontologies, Taxonomies & Controlled Vocabularies | SEO-Playbook",
+    "description": "Explore ontologies, taxonomies, controlled vocabularies, and their roles in organizing domain knowledge."
+  },
+  "topic:09.6": {
+    "title": "Knowledge Graphs & Knowledge Representation | SEO-Playbook",
+    "description": "Understand knowledge graph concepts, nodes, edges, statements, and the representation of connected knowledge."
+  },
+  "topic:09.7": {
+    "title": "Topical Modeling & Knowledge Domains | SEO-Playbook",
+    "description": "Develop topical models that organize subjects, concepts, relationships, and meaningful topic boundaries."
+  },
+  "topic:09.8": {
+    "title": "Topical Coverage & Semantic Completeness | SEO-Playbook",
+    "description": "Evaluate semantic coverage, topical gaps, and coherence without relying on arbitrary entity or keyword quotas."
+  },
+  "topic:09.9": {
+    "title": "Semantic Information Architecture for Websites | SEO-Playbook",
+    "description": "Design semantic information architecture around knowledge relationships, hierarchy, page responsibilities, and reader navigation."
+  },
+  "topic:09.10": {
+    "title": "Semantic Model Validation, Maintenance & Governance | SEO-Playbook",
+    "description": "Validate semantic models, entity consistency, relationships, coverage, and governance through evidence-led review."
   }
 }
