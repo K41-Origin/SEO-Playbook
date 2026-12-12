@@ -530,5 +530,49 @@
   "topic:12.7": {
     "title": "Brand Mentions and Off-Site Reputation | SEO-Playbook",
     "description": "Explore brand mentions, online reputation, and external references without assuming unlinked mentions are ranking signals."
+  },
+  "domain:13": {
+    "title": "International & Local SEO | SEO-Playbook",
+    "description": "Explore international and local SEO through market research, multilingual targeting, geographic strategy, business profiles, citations, reviews, and multi-location management."
+  },
+  "topic:13.1": {
+    "title": "International SEO Fundamentals and Geographic Market Targeting | SEO-Playbook",
+    "description": "Understand international SEO foundations, market and language targeting, and the distinction between international and local search strategies."
+  },
+  "topic:13.2": {
+    "title": "International Market and Audience Research | SEO-Playbook",
+    "description": "Research international markets using audience language, regional demand, search behavior, competition, and local context."
+  },
+  "topic:13.3": {
+    "title": "Language, Country, and Regional Targeting | SEO-Playbook",
+    "description": "Understand language, country, and regional targeting decisions and their implications for international website organization."
+  },
+  "topic:13.4": {
+    "title": "Multilingual and Multiregional SEO Strategy | SEO-Playbook",
+    "description": "Develop multilingual and multi-regional SEO strategies around localization, content ownership, market needs, and implementation coordination."
+  },
+  "topic:13.5": {
+    "title": "Local SEO Fundamentals and Geographic Business Visibility | SEO-Playbook",
+    "description": "Understand local SEO foundations, geographic relevance, local discovery, and business information consistency."
+  },
+  "topic:13.6": {
+    "title": "Local Search Strategy and Geographic Targeting | SEO-Playbook",
+    "description": "Develop local search strategies around geographic markets, service areas, customer needs, and relevant landing pages."
+  },
+  "topic:13.7": {
+    "title": "Google Business Profile and Local Business Presence | SEO-Playbook",
+    "description": "Manage Google Business Profile information, eligibility, categories, updates, and local visibility considerations."
+  },
+  "topic:13.8": {
+    "title": "Local Business Listings, Citations, and Information Consistency | SEO-Playbook",
+    "description": "Evaluate local citations, business listings, and consistency of business information across relevant sources."
+  },
+  "topic:13.9": {
+    "title": "Local Reviews and Reputation Management | SEO-Playbook",
+    "description": "Manage local reviews and reputation through legitimate feedback practices, responses, and platform policy awareness."
+  },
+  "topic:13.10": {
+    "title": "Multi-Location SEO and Location-Page Strategy | SEO-Playbook",
+    "description": "Coordinate multi-location SEO through location-specific information, governance, local pages, and consistent business data."
   }
 }
