@@ -1,14 +1,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {chromium} from 'playwright';
+import {chromium,firefox,webkit} from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import {semanticSnapshot,compareSnapshots,emptyHeaders,QA05_VIEWPORTS} from './lib/rendering-assurance.mjs';
 
 const base=process.env.BASE??'/SEO-Playbook';
 const rows=JSON.parse(fs.readFileSync('inventory.json','utf8'));
 const issues=[];
+const crossBrowser=[];
 const add=(type,route,detail)=>issues.push({type,route,...(detail?{detail}: {})});
-const report={scope:'generated-artifact-browser',browser:'chromium',viewports:QA05_VIEWPORTS,resources:rows.length,checks:0,issues};
+const report={scope:'generated-artifact-browser',browser:'chromium',viewports:QA05_VIEWPORTS,resources:rows.length,checks:0,issues,crossBrowser};
 const root=path.resolve('dist');
 const server=(await import('node:http')).createServer((request,response)=>{
   const url=new URL(request.url,'http://localhost');
@@ -67,6 +68,58 @@ try {
     }
     await context.close();
    }
+ }
+ // Representative cross-engine accessibility and interaction evidence.
+ const matrixLabels=['Retrieval status','Opportunity potential','Discovery power'];
+ const matrixRows=rows.filter(r=>matrixLabels.some(label=>fs.readFileSync(path.join(root,r.route,'index.html'),'utf8').includes('>'+label+'</th>')));
+ if(matrixRows.length!==3)add('matrix-coverage','all',String(matrixRows.length));
+ const selected=[...new Map([...samples,...matrixRows,...rows.filter(r=>fs.readFileSync(path.join(root,r.route,'index.html'),'utf8').includes('katex.min.css')).slice(0,1)].map(r=>[r.route,r])).values()];
+ for(const [engine,driver] of Object.entries({chromium,firefox,webkit})){
+   const instance=await driver.launch();
+   try{
+     for(const r of selected){
+       const context=await instance.newContext({viewport:{width:390,height:844}});
+       try{
+         const page=await context.newPage();
+         const failures=[];
+         page.on('pageerror',e=>failures.push(e.message));
+         page.on('requestfailed',q=>failures.push(q.url()));
+         page.on('response',q=>{if(q.status()>=400)failures.push(q.status()+':'+q.url())});
+         await page.goto('http://127.0.0.1:'+port+base+'/'+r.route);
+         const entry={engine,version:instance.version(),route:r.route,viewports:[],focus:[],tables:[]};
+         crossBrowser.push(entry);
+         const drift=compareSnapshots(semanticSnapshot(fs.readFileSync(path.join(root,r.route,'index.html'),'utf8')),semanticSnapshot(await page.content()));
+         if(drift.length)add('cross-engine-parity',r.route,engine+':'+drift.join(','));
+         for(const v of QA05_VIEWPORTS){
+           await page.setViewportSize({width:v.width,height:v.height});
+           const geometry=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,main:document.querySelector('main')?.getBoundingClientRect().width>0}));
+           entry.viewports.push({name:v.name,...geometry});
+           if(geometry.overflow||!geometry.main)add('cross-engine-layout',r.route,engine+':'+v.name);
+         }
+         await page.setViewportSize({width:390,height:844});
+         await page.keyboard.press('Tab');
+         if(!await page.locator('.skip').evaluate(el=>el===document.activeElement))add('cross-engine-skip',r.route,engine);
+         await page.keyboard.press('Enter');
+         if(!await page.locator('main').evaluate(el=>el===document.activeElement))add('cross-engine-main-focus',r.route,engine);
+         for(let i=0;i<5;i++){
+           await page.keyboard.press('Tab');
+           const focus=await page.evaluate(()=>{const e=document.activeElement,b=e.getBoundingClientRect(),s=getComputedStyle(e);return {tag:e.tagName,visible:b.width>0&&b.height>0&&b.bottom>0&&b.top<innerHeight&&b.right>0&&b.left<innerWidth&&s.visibility==='visible',outline:s.outlineStyle!=='none'}});
+           entry.focus.push(focus);
+           if(!focus.visible||!focus.outline)add('cross-engine-focus',r.route,engine+':'+i);
+         }
+         for(const label of matrixLabels){
+           const table=page.getByRole('table').filter({has:page.getByRole('columnheader',{name:label,exact:true})});
+           if(await table.count()){
+             const snapshot=await table.ariaSnapshot();
+             entry.tables.push({label,snapshot});
+             if(await table.getByRole('rowheader').count()!==2||!snapshot.includes('rowheader')||!snapshot.includes('columnheader'))add('matrix-accessibility-tree',r.route,engine+':'+label);
+           }
+         }
+         if(matrixRows.some(m=>m.route===r.route)&&entry.tables.length!==1)add('matrix-accessibility-missing',r.route,engine);
+         if(failures.length)add('cross-engine-resource',r.route,engine+':'+failures.join(';'));
+       }finally{await context.close()}
+     }
+   }finally{await instance.close()}
  }
  // Utility interaction and no-JS fallback are separate from knowledge-page parity.
  for(const enabled of [false,true]){
