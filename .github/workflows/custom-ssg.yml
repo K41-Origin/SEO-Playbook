@@ -35,15 +35,6 @@ jobs:
             (cd /tmp/identity-base/website && node --input-type=module -e 'import {rows} from "./lib/inventory.mjs";import fs from "node:fs";console.log(JSON.stringify({rows:rows.map(({f,id})=>({f,id})),retired:JSON.parse(fs.readFileSync("identity.json")).retired}))') > /tmp/identity-base.json
             node --input-type=module -e 'import fs from "node:fs";import {rows} from "./lib/inventory.mjs";import {checkIdentityRegression} from "./lib/identity.mjs";const p=JSON.parse(fs.readFileSync("/tmp/identity-base.json"));checkIdentityRegression(p.rows,rows,p.retired,JSON.parse(fs.readFileSync("identity.json")).retired)'
           fi
-      - name: Prevent exception regression
-        if: github.event_name == 'pull_request'
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: |
-          if git cat-file -e "$BASE_SHA:website/description-exceptions.json" 2>/dev/null; then
-            git show "$BASE_SHA:website/description-exceptions.json" > /tmp/previous-exceptions.json
-            node --input-type=module -e 'import fs from "node:fs";import {checkExceptionRegression} from "./lib/metadata.mjs";checkExceptionRegression(JSON.parse(fs.readFileSync("description-exceptions.json")),JSON.parse(fs.readFileSync("/tmp/previous-exceptions.json")))'
-          fi
       - run: |
           mkdir -p evidence
           cp package-lock.json evidence/

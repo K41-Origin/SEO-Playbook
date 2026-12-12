@@ -17,7 +17,6 @@ jobs:
     env:
       BASE: /SEO-Playbook
       ORIGIN: https://k41-origin.github.io
-      RELEASE: '1'
       FULL_BROWSER: '1'
     steps:
       - uses: actions/checkout@v4
