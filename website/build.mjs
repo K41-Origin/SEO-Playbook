@@ -28,10 +28,10 @@ put('404.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta
 put('.nojekyll','');
 if(!base)put('robots.txt','User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 const metadataChanges=metadataHistory(rows);
-const assessments=assess(rows.map(r=>({...r,fingerprint:fingerprints.get(r.id)})),provenance,history).map(a=>({...a,metadataHistory:metadataChanges.get(a.id)}));
+const assessments=assess(rows.map(r=>({...r,fingerprint:fingerprints.get(r.id)})),provenance,history,metadataChanges).map(a=>({...a,metadataHistory:metadataChanges.get(a.id)}));
 const byId=new Map(assessments.map(a=>[a.id,a]));
 fs.writeFileSync('sitemap-provenance-evidence.json',JSON.stringify(assessments,null,2));
-const inventory=rows.map(({f,route,parent,title,type,id})=>({f,route,parent,title,type,id,descriptionRequired:true,documentTitle:metadata[id]?.title||title+' | SEO-Playbook',canonical:origin+base+'/'+route,language:'en',indexable:true,sitemap:true,output:route+'index.html',fingerprint:fingerprints.get(id),...(byId.get(id).status==='reviewed'?{lastmod:byId.get(id).lastmod}:{})}));
+const inventory=rows.map(({f,route,parent,title,type,id})=>({f,route,parent,title,type,id,descriptionRequired:true,documentTitle:metadata[id]?.title||title+' | SEO-Playbook',canonical:origin+base+'/'+route,language:'en',indexable:true,sitemap:true,output:route+'index.html',fingerprint:fingerprints.get(id),...(byId.get(id).status==='certified'?{lastmod:byId.get(id).lastmod}:{})}));
 const docs=plan(inventory,origin+base+'/');for(const [name,xml] of docs)put(name,xml);
 fs.writeFileSync('sitemap-evidence.json',JSON.stringify(verify(docs,inventory,origin+base+'/'),null,2));
 fs.writeFileSync('inventory.json',JSON.stringify(inventory,null,2));
