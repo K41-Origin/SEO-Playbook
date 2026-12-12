@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import {plan,verify} from './lib/sitemap.mjs';
-import {assess,history,fingerprint as semanticFingerprint} from './lib/provenance.mjs';
+import {assess,history,metadataHistory,fingerprint as semanticFingerprint} from './lib/provenance.mjs';
 import {loadMetadata} from './lib/metadata.mjs';
 import {rows,base,origin,esc,url,link,put,sourceDigest} from './lib/inventory.mjs';
 import {renderContent} from './lib/content.mjs';
@@ -27,7 +27,8 @@ put('assets/katex/katex.min.css',fs.readFileSync('node_modules/katex/dist/katex.
 put('404.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found</title></head><body><main><h1>Page not found</h1>'+link(rows[0])+'</main></body></html>');
 put('.nojekyll','');
 if(!base)put('robots.txt','User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
-const assessments=assess(rows.map(r=>({...r,fingerprint:fingerprints.get(r.id)})),provenance,history);
+const metadataChanges=metadataHistory(rows);
+const assessments=assess(rows.map(r=>({...r,fingerprint:fingerprints.get(r.id)})),provenance,history).map(a=>({...a,metadataHistory:metadataChanges.get(a.id)}));
 const byId=new Map(assessments.map(a=>[a.id,a]));
 fs.writeFileSync('sitemap-provenance-evidence.json',JSON.stringify(assessments,null,2));
 const inventory=rows.map(({f,route,parent,title,type,id})=>({f,route,parent,title,type,id,descriptionRequired:true,documentTitle:metadata[id]?.title||title+' | SEO-Playbook',canonical:origin+base+'/'+route,language:'en',indexable:true,sitemap:true,output:route+'index.html',fingerprint:fingerprints.get(id),...(byId.get(id).status==='reviewed'?{lastmod:byId.get(id).lastmod}:{})}));

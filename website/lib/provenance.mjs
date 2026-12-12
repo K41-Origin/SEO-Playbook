@@ -14,3 +14,11 @@ export function assess(rows,registry,readHistory){
  });
 }
 export function history(r){return git('log','--follow','--format=%H %cs','--','../'+r.f).split('\n').filter(Boolean).map(line=>{const [commit,date]=line.split(' ');return {commit,date};});}
+
+export function metadataHistory(rows){
+ const result=new Map(rows.map(r=>[r.id,[]]));
+ const commits=git('log','--format=%H %cs','--','metadata.json').split('\n').filter(Boolean).reverse();
+ let previous={};
+ for(const line of commits){const [commit,date]=line.split(' ');const current=JSON.parse(git('show',commit+':website/metadata.json'));for(const [id,list] of result){const before=previous[id]??{},after=current[id]??{};const fields=['title','description'].filter(k=>before[k]!==after[k]);if(fields.length)list.push({commit,date,fields,classification:'metadata-change',substantive:'unreviewed'});}previous=current;}
+ return result;
+}

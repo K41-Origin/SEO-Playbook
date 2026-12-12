@@ -1,1 +1,50 @@
-{}
+{
+  "topic:16.1": {
+    "commit": "6e87ab2b33575eb044ae922da973f8a03f458b54",
+    "date": "2026-12-02",
+    "fingerprint": "6f2b096b4aa95e244a8f4658e64022e73617abc1062f89303b2969758eac63b5",
+    "reason": "Contextual navigation: new reciprocal link to Topic 16.8 explains the research methods and evaluation relationship for this topic."
+  },
+  "topic:16.2": {
+    "commit": "6e87ab2b33575eb044ae922da973f8a03f458b54",
+    "date": "2026-12-02",
+    "fingerprint": "099c4c4df5cad76869a2b4f2ee173cc0c93b91e1675ee66534b99dbb3d1825eb",
+    "reason": "Contextual navigation: new reciprocal link to Topic 16.8 explains the research methods and evaluation relationship for this topic."
+  },
+  "topic:16.3": {
+    "commit": "6e87ab2b33575eb044ae922da973f8a03f458b54",
+    "date": "2026-12-02",
+    "fingerprint": "40fc50b4d47378f4231c52f27663e302fb7dc5a28660ca9113f3fcaebb91ef0a",
+    "reason": "Contextual navigation: new reciprocal link to Topic 16.8 explains the research methods and evaluation relationship for this topic."
+  },
+  "topic:16.4": {
+    "commit": "6e87ab2b33575eb044ae922da973f8a03f458b54",
+    "date": "2026-12-02",
+    "fingerprint": "fa788fb0965fca5c16fd9a81d54bcf2fda61fafebd1c397f16ddac996f33e6a8",
+    "reason": "Contextual navigation: new reciprocal link to Topic 16.8 explains the research methods and evaluation relationship for this topic."
+  },
+  "topic:16.5": {
+    "commit": "6e87ab2b33575eb044ae922da973f8a03f458b54",
+    "date": "2026-12-02",
+    "fingerprint": "4b8315892a00a8e801d962733c8eeb3968fcfd116decae4c4020f9ddf6b2842d",
+    "reason": "Contextual navigation: new reciprocal link to Topic 16.8 explains the research methods and evaluation relationship for this topic."
+  },
+  "topic:16.6": {
+    "commit": "6e87ab2b33575eb044ae922da973f8a03f458b54",
+    "date": "2026-12-02",
+    "fingerprint": "a1a41d155bbc79af336946bca033b638f9484fb262e956bcf91038b37c0b3820",
+    "reason": "Contextual navigation: new reciprocal link to Topic 16.8 explains the research methods and evaluation relationship for this topic."
+  },
+  "topic:16.7": {
+    "commit": "6e87ab2b33575eb044ae922da973f8a03f458b54",
+    "date": "2026-12-02",
+    "fingerprint": "d245450a62f8dd99466335b2900792cc560792a9c8acf86d03c9ffb56ce9037b",
+    "reason": "Contextual navigation: new reciprocal link to Topic 16.8 explains the research methods and evaluation relationship for this topic."
+  },
+  "topic:16.8": {
+    "commit": "6e87ab2b33575eb044ae922da973f8a03f458b54",
+    "date": "2026-12-02",
+    "fingerprint": "3be535a75ef1399716c9ec7a948738bcc9d0bc0f91fdf78cecc39ef67251ecf1",
+    "reason": "Content publication: initial researched Topic 16.8, 396 added lines."
+  }
+}
