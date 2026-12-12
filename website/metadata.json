@@ -654,5 +654,41 @@
   "topic:15.8": {
     "title": "Enterprise SEO Change Management and Implementation Governance | SEO-Playbook",
     "description": "Manage SEO changes through governance, impact assessment, controlled releases, verification, and rollback planning."
+  },
+  "domain:16": {
+    "title": "AI & Search Evolution | SEO-Playbook",
+    "description": "Explore AI-driven search evolution, generative answers, conversational and agentic interfaces, source attribution, publisher impacts, governance, and research methods."
+  },
+  "topic:16.1": {
+    "title": "AI and Search Evolution: Foundations, Concepts, and Paradigm Shifts | SEO-Playbook",
+    "description": "Understand AI-driven search evolution, its foundations, emerging capabilities, and distinctions between established mechanisms and uncertain developments."
+  },
+  "topic:16.2": {
+    "title": "Generative Search Paradigms and AI Answer Engines | SEO-Playbook",
+    "description": "Explore generative search and answer engines, their information retrieval and synthesis processes, and limitations of generated answers."
+  },
+  "topic:16.3": {
+    "title": "Conversational, Multimodal, and Agentic Search Evolution | SEO-Playbook",
+    "description": "Examine conversational, multimodal, and agentic search interfaces and their implications for information discovery and user interaction."
+  },
+  "topic:16.4": {
+    "title": "AI-Mediated Information Discovery and Search Ecosystem Transformation | SEO-Playbook",
+    "description": "Explore how AI-driven search changes the relationships among search platforms, users, publishers, and the wider information ecosystem."
+  },
+  "topic:16.5": {
+    "title": "Source Selection, Attribution, and Publisher Representation in AI Search | SEO-Playbook",
+    "description": "Examine source selection, citations, and attribution in AI-generated search answers, distinguishing documented behavior from hypotheses."
+  },
+  "topic:16.6": {
+    "title": "Publisher Visibility, Traffic Distribution, and Business Implications of AI Search | SEO-Playbook",
+    "description": "Evaluate potential effects of AI search on publisher visibility, referral traffic, and business outcomes using appropriate evidence."
+  },
+  "topic:16.7": {
+    "title": "Trust, Provenance, Governance, and Risk in AI-Driven Search | SEO-Playbook",
+    "description": "Explore trust, information quality, governance, and risks associated with AI-driven search systems and generated answers."
+  },
+  "topic:16.8": {
+    "title": "Research Methods, Evaluation, and Future Scenarios for Search Evolution | SEO-Playbook",
+    "description": "Investigate AI search evolution through reproducible research methods, evidence evaluation, uncertainty, and future scenarios."
   }
 }
