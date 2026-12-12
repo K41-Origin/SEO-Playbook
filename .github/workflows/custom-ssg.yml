@@ -54,6 +54,12 @@ jobs:
             npm run build
             node validate.mjs custom "$variant"
             if [ "$variant" = pages ]; then
+              schema_status=0
+              node assure-schema.mjs || schema_status=$?
+              cp schema-assurance.json schema-vocabulary.jsonld evidence/
+              test "$schema_status" -eq 0
+            fi
+            if [ "$variant" = pages ]; then
               status=0
               node assure-rendering.mjs || status=$?
               cp rendering-assurance.json evidence/pages-rendering-assurance.json
