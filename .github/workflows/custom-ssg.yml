@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; echo LOCKFILE_BEGIN; cat package-lock.json; echo LOCKFILE_END; fi
+      - run: npm ci --no-audit --no-fund
       - run: |
           mkdir -p evidence
           cp package-lock.json evidence/
