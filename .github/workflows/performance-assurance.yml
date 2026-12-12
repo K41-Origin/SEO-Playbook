@@ -9,7 +9,7 @@ permissions:
 jobs:
   baseline:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     defaults:
       run:
         working-directory: website
@@ -25,9 +25,16 @@ jobs:
           BASE: /SEO-Playbook
           ORIGIN: https://k41-origin.github.io
       - run: node assure-performance.mjs
+      - name: Pinned Lighthouse diagnostics
+        if: success() || failure()
+        env:
+          GITHUB_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node assure-lighthouse.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: performance-assurance
-          path: website/performance-assurance.json
+          path: |
+            website/performance-assurance.json
+            website/lighthouse-evidence/
           retention-days: 30
