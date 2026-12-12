@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {verifySitemap} from './lib/sitemap.mjs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {gzipSync} from 'node:zlib';
@@ -57,6 +58,7 @@ for(const [src,p] of pages){
 const depth=new Map([[base+'/',0]]),queue=[base+'/'];for(const src of queue)for(const dest of edges.get(src)||[])if(!depth.has(dest)){depth.set(dest,depth.get(src)+1);queue.push(dest)}
 for(const url of urls.keys())if(!depth.has(url)||depth.get(url)>2)add('reachability-depth',url,depth.get(url));
 const titles=new Map();for(const [url,p] of pages){if(titles.has(p.title))add('duplicate-title',url,titles.get(p.title));titles.set(p.title,url)}
+try{checks.sitemapDocument=verifySitemap(fs.readFileSync('dist/sitemap.xml','utf8'),[...urls.keys()].map(u=>origin+u));}catch(e){add('sitemap-document','sitemap.xml',String(e));}
 const sitemap=files.filter(f=>/sitemap.*\.xml$/.test(f));const locs=new Set(sitemap.flatMap(f=>[...fs.readFileSync(f,'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])).filter(x=>!x.endsWith('.xml')));
 for(const url of urls.keys())if(!locs.has(origin+url))add('sitemap-missing',url);
 for(const url of locs)if(!urls.has(url.slice(origin.length))||!url.startsWith(origin+'/'))add('sitemap-extra',url);

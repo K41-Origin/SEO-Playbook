@@ -61,8 +61,20 @@ jobs:
           curl --fail --retry 5 --retry-all-errors "${SITE%/}/" -o home.html
           grep -F '/SEO-Playbook/assets/site.css' home.html
           grep -F '<meta name="google-site-verification" content="Er9ANId3K6sXEe1Z2nbrJC1qiZBqE7Qknp1RS0HwSyk">' home.html
-          curl --fail --retry 5 --retry-all-errors "${SITE%/}/sitemap.xml" -o sitemap.xml
-          grep -F 'https://k41-origin.github.io/SEO-Playbook/' sitemap.xml
+          curl --fail --retry 5 --retry-all-errors -D sitemap-headers.txt -o sitemap.xml -w '%{http_code} %{content_type}\n' "${SITE%/}/sitemap.xml" > sitemap-response.txt
+          cat sitemap-response.txt
+          grep -Ei '^200 (application|text)/xml([;[:space:]]|$)' sitemap-response.txt
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          root = ET.parse('sitemap.xml').getroot()
+          ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+          assert root.tag == ns + 'urlset'
+          urls = [node.findtext(ns + 'loc') for node in root]
+          assert urls and len(urls) == len(set(urls))
+          assert all(u and u.startswith('https://k41-origin.github.io/SEO-Playbook/') for u in urls)
+          print('Live sitemap:', len(urls), 'unique URLs;', Path('sitemap.xml').stat().st_size, 'bytes')
+          PY
           curl --fail "${SITE%/}/seo-fundamentals/" -o domain.html
           curl --fail "${SITE%/}/search/" -o search.html
           test "$(curl -s -o /dev/null -w '%{http_code}' "${SITE%/}/__missing_foundation_probe__/")" = 404

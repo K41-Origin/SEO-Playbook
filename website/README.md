@@ -7,3 +7,5 @@ The existing public Markdown is canonical. The generator discovers the current p
 Modules: inventory (identity/routes/source hash), content (AST rendering), template (semantic page shell), build (artifact orchestration), validator (graph/HTML/browser checks). No private inputs. Search and structured data are implemented in the public engine. See noted.md for hosting migration.
 
 Validation: set ORIGIN and BASE, run npm run build, then node validate.mjs custom pages after installing Chromium. Review validation.json and source-evidence.json. Automated checks are not comprehensive accessibility or content fidelity certification.
+
+Sitemap generation uses a deterministic UTF-8 XML serializer and exact inventory validation. Production delivery checks HTTP status, XML media type and parsed URL set. Modification dates are omitted until reliable substantive-change provenance exists; do not use build timestamps.

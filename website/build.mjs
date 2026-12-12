@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {serializeSitemap} from './lib/sitemap.mjs';
 import {loadMetadata} from './lib/metadata.mjs';
 import {rows,base,origin,esc,url,link,put,sourceDigest} from './lib/inventory.mjs';
 import {renderContent} from './lib/content.mjs';
@@ -18,7 +19,7 @@ put('assets/search.js',fs.readFileSync('assets/search.js'));
 put('assets/site.css',fs.readFileSync('assets/site.css'));
 fs.cpSync('node_modules/katex/dist/fonts','dist/assets/katex/fonts',{recursive:true,filter:p=>!p.endsWith('.ttf')&&!p.endsWith('.woff')});
 put('assets/katex/katex.min.css',fs.readFileSync('node_modules/katex/dist/katex.min.css'));
-put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+rows.map(r=>'<url><loc>'+esc(origin+url(r))+'</loc></url>').join('')+'</urlset>');
+put('sitemap.xml',serializeSitemap(rows.map(r=>origin+url(r))));
 put('404.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found</title></head><body><main><h1>Page not found</h1>'+link(rows[0])+'</main></body></html>');
 put('.nojekyll','');
 if(!base)put('robots.txt','User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
