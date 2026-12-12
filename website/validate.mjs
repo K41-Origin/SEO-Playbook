@@ -31,6 +31,10 @@ for(const [url,r] of urls){
  if(/K41-Origin\/k41-core|concept-registry\.md/i.test(html))add('private-reference',url);
  if($('img:not([alt])').length)add('image-alt',url);
  if($('.katex-error').length)add('math-error',url);
+ const math=!!$('.katex').length,mathCss=$('link[rel=stylesheet]').toArray().some(e=>$(e).attr('href')===base+'/assets/katex/katex.min.css');
+ if(math!==mathCss)add('math-stylesheet',url);
+ checks.mathPages=(checks.mathPages||0)+Number(math);
+ checks.mathStylesheetPages=(checks.mathStylesheetPages||0)+Number(mathCss);
 }
 const searchHtml=load(fs.readFileSync('dist/search/index.html','utf8'));if(searchHtml('meta[name=robots]').attr('content')!=='noindex')add('search-indexability','search');
 const records=JSON.parse(fs.readFileSync('dist/assets/search-index.json','utf8'));if(records.length!==rows.length||new Set(records.map(r=>r.url)).size!==rows.length||records.some(r=>!urls.has(r.url)||!r.text))add('search-inventory','search');
