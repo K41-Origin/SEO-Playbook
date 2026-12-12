@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {assignIdentity,checkIdentityRegression} from './lib/identity.mjs';
+const row=f=>({f,type:'topic'});
+const old='01-SEO/01.1-Old.md',renamed='01-SEO/01.9-New.md';
+test('renumber preserves identity with override',()=>assert.equal(assignIdentity([row(renamed)],{overrides:{[renamed]:'topic:01.1'},retired:[]})[0].id,'topic:01.1'));
+test('reject stale override, collision and retired reuse',()=>{for(const config of [{overrides:{missing:'topic:01.1'},retired:[]},{overrides:{},retired:['topic:01.1']}])assert.throws(()=>assignIdentity([row(old)],config));assert.throws(()=>assignIdentity([row(old),row(renamed)],{overrides:{[renamed]:'topic:01.1'},retired:[]}));});
+test('retirement and continuity',()=>{const p=[{f:old,id:'topic:01.1'}];assert.doesNotThrow(()=>checkIdentityRegression(p,[{f:renamed,id:'topic:01.1'}],[],[]));assert.throws(()=>checkIdentityRegression(p,[],[],[]));assert.doesNotThrow(()=>checkIdentityRegression(p,[],[],['topic:01.1']));assert.throws(()=>checkIdentityRegression([],[],['topic:01.1'],[]));assert.throws(()=>checkIdentityRegression(p,[{f:old,id:'topic:01.9'}],[],['topic:01.1']));});
