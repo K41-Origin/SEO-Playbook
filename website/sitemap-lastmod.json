@@ -328,5 +328,137 @@
     "date": "2026-11-17",
     "fingerprint": "c538cd4f2e52cd33b1c0416da5d185115fe5adbcc9bc1f8314f36c1c2936a14c",
     "reason": "Completed topic inventory and evaluation scope"
+  },
+  "topic:05.1": {
+    "commit": "93d538b73ab4d74c6314750da884dc2edd20ee17",
+    "date": "2026-11-18",
+    "fingerprint": "84244010005b4c8f40e09b7fa983284554c5851ebdf97558ad2b842cc7fc6977",
+    "reason": "Initial publication"
+  },
+  "topic:05.2": {
+    "commit": "33abfd7b6bcdec1dcc2373866dbfe03dd94bf420",
+    "date": "2026-11-19",
+    "fingerprint": "21ab8372af44b074bdf7822e554cb58f1dbb17c78269d9ce5c47edbdfe6d7b41",
+    "reason": "Entity identification relationship"
+  },
+  "topic:05.3": {
+    "commit": "0b7750d48eee1bcc699b76d0fee5b76204cb271d",
+    "date": "2026-11-18",
+    "fingerprint": "090df68b680e8f5bbe1e858af38fcb42297b364568c8e949d27cd19f65a8436a",
+    "reason": "Contextual navigation to metrics"
+  },
+  "topic:05.4": {
+    "commit": "6e7396372d185b0454129e28c80c50d564e71023",
+    "date": "2026-11-18",
+    "fingerprint": "03c7a5121d572ab8929de08a43eeafe801e32b8891041e39b8cbfae8d03d1105",
+    "reason": "Audience evidence boundary"
+  },
+  "topic:05.5": {
+    "commit": "6c05ddfcba5a80cb1bac8d16a46da2bf6579a70a",
+    "date": "2026-11-18",
+    "fingerprint": "ff3cfc47acb87e1cf302048fcc1140cd2dadf97d9fa9f8b8ca9cafc6a3cc38a2",
+    "reason": "Initial publication"
+  },
+  "topic:05.6": {
+    "commit": "535ab053550ebdb6aedb44ad8f57a5b88a6bea70",
+    "date": "2026-11-19",
+    "fingerprint": "4f04800ca75472bfe7a1a937b7bff78df4a2baa1cdd66145b8c012e5ea2b00ae",
+    "reason": "SERP research ownership clarification"
+  },
+  "topic:05.7": {
+    "commit": "36f96fb44553dad66a6b8e086308bec05b218f76",
+    "date": "2026-11-18",
+    "fingerprint": "87c73fc660c5042b62bad3eb96d59cdf5c9fbe216d9fd66546f236347e74b68b",
+    "reason": "Jaccard similarity clarification"
+  },
+  "topic:05.8": {
+    "commit": "54523d8ee1a45b156fc34b60d8b6f003458dcd23",
+    "date": "2026-11-19",
+    "fingerprint": "976f0ed199a83c012d69e7a890199557d0f067b59188abd4700e53dca86d110d",
+    "reason": "Published mapping handoff"
+  },
+  "topic:05.9": {
+    "commit": "06e15bb0cd4964950d6bfdd3188024fc29a85be1",
+    "date": "2026-11-21",
+    "fingerprint": "8758194022f072331bdf6a4b8d8580a3db9f6bc499e32662d3f22fd1358dee16",
+    "reason": "Semantic architecture boundary"
+  },
+  "domain:05": {
+    "commit": "02f9c7910487c674fa68e090162feea5c9b059e1",
+    "date": "2026-11-19",
+    "fingerprint": "4084ab1ed00f1902020bbf2759d5696ca433ea38833dacfe9be60c29ec974e8d",
+    "reason": "Content SEO integration"
+  },
+  "topic:06.1": {
+    "commit": "8f70c0ff44309cf5c74f05f1870ee58342469808",
+    "date": "2026-11-19",
+    "fingerprint": "e4f13b22335797cf9db25944547cdd9594b1a2eabc2219dc3ba87716a45684d8",
+    "reason": "Source-page distinction"
+  },
+  "topic:06.10": {
+    "commit": "4847e42383f2668a5c428bdddef4dbb54dbdfe84",
+    "date": "2026-11-19",
+    "fingerprint": "eac2116813063caefc9d8d96d2a43882bfef7292f41d6e9f3b513c4f9d603a31",
+    "reason": "Initial publication"
+  },
+  "topic:06.11": {
+    "commit": "0acc7cc1aeb7713a952336e81f2483f360dae5bc",
+    "date": "2026-12-02",
+    "fingerprint": "7bdcfac5885be7c427229344725b73d75931ca5a546092a7703172d03d78fd04",
+    "reason": "Attribution scope expansion"
+  },
+  "topic:06.2": {
+    "commit": "5ef513206a134ead97c2f02ee7186daaa47713a6",
+    "date": "2026-11-19",
+    "fingerprint": "2da93f429ff3185e8c41c8f4673f5e26ecce36836a5632656270f8e74bd44516",
+    "reason": "Snippet authoring boundary"
+  },
+  "topic:06.3": {
+    "commit": "65900f1a31a83b735495773e6edeafc29e5037d3",
+    "date": "2026-11-25",
+    "fingerprint": "78adf7a7219a43d6bd10326e10482da8c894e91cf4e3b3d083394d5a6789ac6c",
+    "reason": "Structured data ownership revision"
+  },
+  "topic:06.4": {
+    "commit": "d9668c4339b42aaf7fafa3f42a4c6a2cc5347b88",
+    "date": "2026-11-19",
+    "fingerprint": "a1f9720d6afe25b4ebcf0dba78b689b7000fabaf0507c62e588281cd5f92fa10",
+    "reason": "Feature classification correction"
+  },
+  "topic:06.5": {
+    "commit": "98bbb39982390785dfac3e9a751af04938a9bd3b",
+    "date": "2026-11-21",
+    "fingerprint": "8b7e01e3069bd44952213d3151492fb62bae902913f524f9cad0f4d6ed04dd8e",
+    "reason": "Entity disambiguation boundary"
+  },
+  "topic:06.6": {
+    "commit": "ba42b18309ce1bd7e6482a0fee6cae60f358ed1e",
+    "date": "2026-11-19",
+    "fingerprint": "66de1fe66756c3559a2cf88c401d43126c4d73e89ff69e81b816389da26c8cd2",
+    "reason": "Initial publication"
+  },
+  "topic:06.7": {
+    "commit": "bbd0db5e7586ad0eda75f65dfca9a77352d556c0",
+    "date": "2026-11-19",
+    "fingerprint": "b1876c655c0b0fa8e647d4270995dcb3bf215246c34eb1ad22761a8b0a099419",
+    "reason": "Initial publication"
+  },
+  "topic:06.8": {
+    "commit": "7c071e72b09ac48d47fae0625ef31b1eec9e9f4e",
+    "date": "2026-11-19",
+    "fingerprint": "500b3798dac9457e719838cfa7d0b519368551f5680e009a4b08d735ff82b405",
+    "reason": "Initial publication"
+  },
+  "topic:06.9": {
+    "commit": "5654a0afec9cf91aa15638b978fce23eca4b2b94",
+    "date": "2026-11-19",
+    "fingerprint": "12c0ba79994255236d66580f383da6485cc4ec5fb7aece3a5dda1e351a4b17f4",
+    "reason": "Initial publication"
+  },
+  "domain:06": {
+    "commit": "3456996d90b5e3372c443c6c6373b2cb0eaa29aa",
+    "date": "2026-11-21",
+    "fingerprint": "36579af44e31de032324c8c78154ed6407491f4b4fc932359b0b357bdc789342",
+    "reason": "Expanded reader-facing audit evidence and limitations"
   }
 }
