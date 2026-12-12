@@ -39,6 +39,9 @@ jobs:
           cp package-lock.json evidence/
           npm audit --audit-level=low --json > evidence/audit.json
         
+      - name: Audit current production baseline
+        run: |
+          node audit-live.mjs
       - run: npx playwright install chromium
       - run: |
           mkdir -p evidence
