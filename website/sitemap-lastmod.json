@@ -844,5 +844,137 @@
     "date": "2026-11-24",
     "fingerprint": "8870b5014dd54ef97ffbfdb43898b0545bda780d94e523497942e64a20482544",
     "reason": "Initial publication"
+  },
+  "topic:13.1": {
+    "commit": "bb57a10992dd92dfeb61738f18b0be3a015503b3",
+    "date": "2026-11-30",
+    "fingerprint": "50b73f05f0b6d2d44650bd6497a336d69e7139691573de8ccd2e7414bfa069f8",
+    "reason": "Market research handoff"
+  },
+  "topic:13.2": {
+    "commit": "679fc740c2d374a2bb047aedab2bd6b22d4b0b80",
+    "date": "2026-11-30",
+    "fingerprint": "3c3b87edd0049f747cd446f91b0db666d1dec50bfd4ef4fb2788007d5d156e0c",
+    "reason": "Market research evidence revision"
+  },
+  "topic:13.3": {
+    "commit": "bb890dd1d48e56945827b94b23f0958efed685d0",
+    "date": "2026-11-30",
+    "fingerprint": "85652d1311d72b225c2f77a6e716d869252997bd5eb8a6ee95f050a0c03cbaf9",
+    "reason": "Published multilingual strategy handoff"
+  },
+  "topic:13.4": {
+    "commit": "d2841cd5ce8d3308cdb391ae5e364ae5a89c0c0b",
+    "date": "2026-11-30",
+    "fingerprint": "54275ef6417f56b55b5f397badd03a140d01140f4eefa797221492d324022f99",
+    "reason": "Strategy scope revision"
+  },
+  "topic:13.5": {
+    "commit": "30fc7786b62dce4962e95141eb1de537b5f69402",
+    "date": "2026-11-30",
+    "fingerprint": "e327946d8529e7a8ac5b92b6e247d90fe55842a2e9ad964caad7ee92a3992024",
+    "reason": "Published local strategy handoff"
+  },
+  "topic:13.6": {
+    "commit": "30fc7786b62dce4962e95141eb1de537b5f69402",
+    "date": "2026-11-30",
+    "fingerprint": "0a5b8cbdde60c4c00b13218578896da4b7a3168b0d3b80207a976460af5c981e",
+    "reason": "Initial publication"
+  },
+  "topic:13.7": {
+    "commit": "67c3c158268693a2ec0a1ee7ccca770df5485c55",
+    "date": "2026-11-30",
+    "fingerprint": "97c324c521f929474e2e973dc8af16b02c84bcf07b1b76fbd05c829608794931",
+    "reason": "Related topic publication status candidate requiring materiality review"
+  },
+  "topic:13.8": {
+    "commit": "4fba82889751a51d51c9b7f0fed2af2b95e189f9",
+    "date": "2026-11-30",
+    "fingerprint": "a7a98955697e3a7caf73bd24845ebcb1b8ec6788a453fab31099fef58c5fd7f5",
+    "reason": "Duplicate listing guidance revision"
+  },
+  "topic:13.9": {
+    "commit": "d106947b5d0aca3dcb2a9b212089520d63279fca",
+    "date": "2026-11-30",
+    "fingerprint": "2f88f55ce40ced42ddb96f791a62f59cd93c1a431c4311f03eef22fa5d63742e",
+    "reason": "Published multi-location strategy handoff"
+  },
+  "topic:13.10": {
+    "commit": "579b4491854cb89c24206aa2fc305047cfe874bf",
+    "date": "2026-11-30",
+    "fingerprint": "f24b0ec253b838d515d808b3c4691ba7d426651a514b6de88847f58e3bc9dd83",
+    "reason": "Initial publication"
+  },
+  "domain:13": {
+    "commit": "d7c9dabd135061b389927a3e6f5ccf3719a70365",
+    "date": "2026-11-30",
+    "fingerprint": "695f929a7ef8129bf67034e5afe096a9671836c2c527409386160e1081a2a609",
+    "reason": "Technical ownership boundary candidate"
+  },
+  "topic:14.1": {
+    "commit": "a79e06c080f53c7dbedf7a592a2f8a421310ee1b",
+    "date": "2026-11-30",
+    "fingerprint": "c0f5d87f5058afcbfda2e6858ac698a2f29187c05ccc0750ae1567be6f676d1e",
+    "reason": "Measurement responsibility integration"
+  },
+  "topic:14.2": {
+    "commit": "ba0fc2b789b5bdf88f0167cebd42df018591be33",
+    "date": "2026-11-30",
+    "fingerprint": "0f3e4c4710974c2dd1c4add78b72aa27ac4ce04d0afe12e4d5c1bd582bd548cf",
+    "reason": "Published analytics ownership handoff"
+  },
+  "topic:14.3": {
+    "commit": "22366c15ba41421f4a2c963e24285eac3cc43566",
+    "date": "2026-12-01",
+    "fingerprint": "254507a881a8a1724276362d125bed59b0a94c3a23dc59ce46d2093b154f50c7",
+    "reason": "Consent measurement dependency revision"
+  },
+  "topic:14.4": {
+    "commit": "22366c15ba41421f4a2c963e24285eac3cc43566",
+    "date": "2026-12-01",
+    "fingerprint": "5939654025bde3c59a814c431561f2bd66a9ffec02a9cd88baeed30b8bd17173",
+    "reason": "Search Console API capability correction"
+  },
+  "topic:14.5": {
+    "commit": "a79e06c080f53c7dbedf7a592a2f8a421310ee1b",
+    "date": "2026-11-30",
+    "fingerprint": "0510374256c7be76774302562981f366f33ad713c4577f7cc53c8a3ab68535b9",
+    "reason": "Engagement metric definition revision"
+  },
+  "topic:14.6": {
+    "commit": "a79e06c080f53c7dbedf7a592a2f8a421310ee1b",
+    "date": "2026-11-30",
+    "fingerprint": "b9f0f74cbc762ef4d90163414f0150824343366919639b82fc1bdb2ce8452af7",
+    "reason": "Trend analysis evidence revision"
+  },
+  "topic:14.7": {
+    "commit": "ba0fc2b789b5bdf88f0167cebd42df018591be33",
+    "date": "2026-11-30",
+    "fingerprint": "8ccd67c4985c63390b00a1255a9f9cf39d95a03ff1fb99dba5c1aec8e8c6a890",
+    "reason": "Published causal evaluation handoff"
+  },
+  "topic:14.8": {
+    "commit": "5fc736b90491778a7bc2528c323ec813bfbedba2",
+    "date": "2026-12-02",
+    "fingerprint": "fcacbbcb6249849cf3c09c2339cf8f595cb384e6be7a789b6a990df9d1f25b20",
+    "reason": "AI search business impact handoff"
+  },
+  "topic:14.9": {
+    "commit": "ba0fc2b789b5bdf88f0167cebd42df018591be33",
+    "date": "2026-11-30",
+    "fingerprint": "dbd2b41a07a6ee9a736345f6a9183e959dfb609eb96ae1dcc03c23263b0e08f2",
+    "reason": "Published causal evaluation handoff"
+  },
+  "topic:14.10": {
+    "commit": "ba0fc2b789b5bdf88f0167cebd42df018591be33",
+    "date": "2026-11-30",
+    "fingerprint": "a72a5aba12f3e6f6d3369c134a7f0c294c57a27e6d639311789afec4a8313431",
+    "reason": "Initial publication"
+  },
+  "domain:14": {
+    "commit": "ba0fc2b789b5bdf88f0167cebd42df018591be33",
+    "date": "2026-11-30",
+    "fingerprint": "b2f9a83282097d179d19e4aedab7bba6ed60b881fd6c78fee8f1f80b9b73e3b4",
+    "reason": "Complete topic inventory integration"
   }
 }
