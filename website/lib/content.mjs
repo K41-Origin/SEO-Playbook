@@ -17,7 +17,11 @@ export async function renderContent(r){
  visit(tree,['link','definition'],n=>{const [d,a]=n.url.split('#');if(!d.endsWith('.md'))return;const t=map.get(path.posix.normalize(path.posix.join(path.posix.dirname(r.f),d)));if(t)n.url=url(t)+(a?'#'+(t.type==='root'&&a==='domain-structure'?'knowledge-architecture':a):'')});
  visit(tree,'listItem',n=>{if(typeof n.checked==='boolean'){const p=n.children.find(x=>x.type==='paragraph');if(p)p.children.unshift({type:'text',value:n.checked?'[Checked] ':'[Unchecked] '});n.checked=null}});
  const $=load(processor.stringify(await processor.run(tree)),null,false);
- $('table').each((i,e)=>{$(e).wrap('<div class="scroll" role="region" aria-label="Scrollable table '+(i+1)+'" tabindex="0"></div>')});
+ $('table').each((i,e)=>{
+  // Blank corner cells in Markdown tables are structural, not missing names.
+  // Explicitly mark them as presentational; labelled row/column headers stay intact.
+  $(e).find('th').each((_,th)=>{if(!$(th).text().trim()&&!$(th).attr('aria-label')&&!$(th).attr('aria-labelledby'))$(th).attr('aria-hidden','true').attr('role','presentation')});
+  $(e).wrap('<div class="scroll" role="region" aria-label="Scrollable table '+(i+1)+'" tabindex="0"></div>')});
  $('.katex-display,pre').each((i,e)=>{$(e).wrap('<div class="scroll" role="region" aria-label="Scrollable expression or code '+(i+1)+'" tabindex="0"></div>')});
 return $;
 }
