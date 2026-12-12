@@ -60,25 +60,25 @@ The domain is organized into three groups. The sequence moves from collecting qu
 
 | Topic | Title | Canonical scope |
 |---|---|---|
-| [05.1](05.1-Introduction-to-Keyword-Research.md) | Introduction to Keyword Research | Defines keyword research, its purpose, outputs, workflow, and role in SEO strategy. Establishes the difference between a keyword, a query, a topic, and an information need without duplicating IR theory. |
-| [05.2](05.2-Seed-Keyword-and-Audience-Language-Discovery.md) | Seed Keyword & Audience-Language Discovery | Establishes initial seed concepts from audience needs, product/service knowledge, customer language, and first-party evidence. Records source context and separates observed wording from researcher interpretation; detailed query expansion remains in 05.3. |
-| [05.3](05.3-Keyword-Expansion-and-Query-Variations.md) | Keyword Expansion & Query Variations | Expands seeds into lexical variants, attributes, use cases, task and question patterns, comparisons, and locale-specific formulations; preserves source provenance and meaningful distinctions while controlling discovery bias and duplicate records. |
-| [05.4](05.4-Keyword-Data-Sources-and-Metrics.md) | Keyword Data Sources & Metrics | Evaluates Keyword Planner, Search Console, Google Trends, third-party platforms, first-party business data, and qualitative sources; defines search volume, impressions, clicks, CTR, position, CPC, advertiser competition, keyword difficulty, and traffic-potential caveats. |
+| 05.1 | [Introduction to Keyword Research](05.1-Introduction-to-Keyword-Research.md) | Defines keyword research, its purpose, outputs, workflow, and role in SEO strategy. Establishes the difference between a keyword, a query, a topic, and an information need without duplicating IR theory. |
+| 05.2 | [Seed Keyword & Audience-Language Discovery](05.2-Seed-Keyword-and-Audience-Language-Discovery.md) | Establishes initial seed concepts from audience needs, product/service knowledge, customer language, and first-party evidence. Records source context and separates observed wording from researcher interpretation; detailed query expansion remains in 05.3. |
+| 05.3 | [Keyword Expansion & Query Variations](05.3-Keyword-Expansion-and-Query-Variations.md) | Expands seeds into lexical variants, attributes, use cases, task and question patterns, comparisons, and locale-specific formulations; preserves source provenance and meaningful distinctions while controlling discovery bias and duplicate records. |
+| 05.4 | [Keyword Data Sources & Metrics](05.4-Keyword-Data-Sources-and-Metrics.md) | Evaluates Keyword Planner, Search Console, Google Trends, third-party platforms, first-party business data, and qualitative sources; defines search volume, impressions, clicks, CTR, position, CPC, advertiser competition, keyword difficulty, and traffic-potential caveats. |
 
 ### Group B — Search Intent & SERP Interpretation
 
 | Topic | Title | Canonical scope |
 |---|---|---|
-| [05.5](05.5-Search-Intent-Concepts-and-Taxonomies.md) | Search Intent Concepts & Taxonomies | Explains informational, navigational, transactional, and commercial-investigation models; covers mixed, layered, ambiguous, and context-dependent intent, with confidence-based classification hypotheses. |
-| [05.6](05.6-SERP-Based-Intent-Analysis-and-Validation.md) | SERP-Based Intent Analysis & Validation | Inspects result types, destination page formats, result diversity, and observation context to validate, refine, or reject 05.5 intent hypotheses. Records SERP features without owning their taxonomy or mechanics. |
+| 05.5 | [Search Intent Concepts & Taxonomies](05.5-Search-Intent-Concepts-and-Taxonomies.md) | Explains informational, navigational, transactional, and commercial-investigation models; covers mixed, layered, ambiguous, and context-dependent intent, with confidence-based classification hypotheses. |
+| 05.6 | [SERP-Based Intent Analysis & Validation](05.6-SERP-Based-Intent-Analysis-and-Validation.md) | Inspects result types, destination page formats, result diversity, and observation context to validate, refine, or reject 05.5 intent hypotheses. Records SERP features without owning their taxonomy or mechanics. |
 
 ### Group C — Keyword Strategy & Research Outputs
 
 | Topic | Title | Canonical scope |
 |---|---|---|
-| [05.7](05.7-Keyword-Clustering-and-Query-Grouping.md) | Keyword Clustering & Query Grouping | Groups queries using intent, SERP overlap, lexical similarity, semantic and task relevance; defines merge/split decisions, cluster confidence, and research handoffs. Distinguishes SEO query clusters from semantic topic models and search-engine URL canonicalization. |
-| [05.8](05.8-Keyword-Opportunity-and-Prioritization.md) | Keyword Opportunity & Prioritization | Assesses strategic and audience relevance, demand evidence, intent fit, current visibility, feasibility, effort, risk, and uncertainty; documents transparent prioritization decisions without treating any score as universal. |
-| [05.9](05.9-Keyword-to-Page-Mapping-and-Research-Deliverables.md) | Keyword-to-Page Mapping & Research Deliverables | Maps prioritized clusters to suitable existing or proposed pages; evaluates page-purpose fit, mapping conflicts, query overlap, consolidation and new-page decisions; packages evidence-backed handoff deliverables without owning content production or technical implementation. |
+| 05.7 | [Keyword Clustering & Query Grouping](05.7-Keyword-Clustering-and-Query-Grouping.md) | Groups queries using intent, SERP overlap, lexical similarity, semantic and task relevance; defines merge/split decisions, cluster confidence, and research handoffs. Distinguishes SEO query clusters from semantic topic models and search-engine URL canonicalization. |
+| 05.8 | [Keyword Opportunity & Prioritization](05.8-Keyword-Opportunity-and-Prioritization.md) | Assesses strategic and audience relevance, demand evidence, intent fit, current visibility, feasibility, effort, risk, and uncertainty; documents transparent prioritization decisions without treating any score as universal. |
+| 05.9 | [Keyword-to-Page Mapping & Research Deliverables](05.9-Keyword-to-Page-Mapping-and-Research-Deliverables.md) | Maps prioritized clusters to suitable existing or proposed pages; evaluates page-purpose fit, mapping conflicts, query overlap, consolidation and new-page decisions; packages evidence-backed handoff deliverables without owning content production or technical implementation. |
 
 ## Research Principles
 

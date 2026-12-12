@@ -30,18 +30,18 @@ The emphasis is on **what the system does, how its major components fit together
 
 | ID | Topic | Scope |
 |---|---|---|
-| [02.1](02.1-Introduction-to-Search-Engines.md) | **Introduction to Search Engines** | What search engines are, what problems they solve, their core functions, and the distinction between web search and other search systems. |
-| [02.2](02.2-Search-Engine-Architecture.md) | **Search Engine Architecture** | The major components of a search engine, their responsibilities, and how information flows between them. |
-| [02.3](02.3-Web-Discovery.md) | **Web Discovery** | How search systems identify URLs and other discoverable resources that may enter their processing pipeline. |
-| [02.4](02.4-Web-Crawling.md) | **Web Crawling** | How crawlers request resources, handle responses, revisit known URLs, and manage crawl activity. |
-| [02.5](02.5-Document-Processing-and-Rendering.md) | **Document Processing & Rendering** | How acquired resources are rendered, parsed, and transformed into information that downstream systems can process. |
-| [02.6](02.6-Search-Indexing.md) | **Search Indexing** | How processed information is organized, stored, updated, and made available for search. |
-| [02.7](02.7-Query-Processing.md) | **Query Processing** | How a search system receives, interprets, and prepares query input for downstream retrieval. |
-| [02.8](02.8-Search-Retrieval.md) | **Search Retrieval** | How a system uses a query to locate candidate information from its searchable collections. |
-| [02.9](02.9-Search-Result-Generation-and-Serving.md) | **Search Result Generation & Serving** | How evaluated candidates move through result assembly and delivery to the search experience. Ranking algorithms and SERP presentation are covered elsewhere. |
-| [02.10](02.10-Search-Engine-Infrastructure.md) | **Search Engine Infrastructure** | The distributed computing, storage, networking, and operational foundations required to run search at scale. |
-| [02.11](02.11-Search-Engine-Types-and-Models.md) | **Search Engine Types & Models** | How search engines differ by scope, corpus, acquisition method, and search architecture, with web search as the main reference context. |
-| [02.12](02.12-Search-Engine-Limitations.md) | **Search Engine Limitations** | System-level constraints, incomplete coverage, freshness trade-offs, uncertainty, and reasons search results cannot represent the entire web perfectly. |
+| 02.1 | [**Introduction to Search Engines**](02.1-Introduction-to-Search-Engines.md) | What search engines are, what problems they solve, their core functions, and the distinction between web search and other search systems. |
+| 02.2 | [**Search Engine Architecture**](02.2-Search-Engine-Architecture.md) | The major components of a search engine, their responsibilities, and how information flows between them. |
+| 02.3 | [**Web Discovery**](02.3-Web-Discovery.md) | How search systems identify URLs and other discoverable resources that may enter their processing pipeline. |
+| 02.4 | [**Web Crawling**](02.4-Web-Crawling.md) | How crawlers request resources, handle responses, revisit known URLs, and manage crawl activity. |
+| 02.5 | [**Document Processing & Rendering**](02.5-Document-Processing-and-Rendering.md) | How acquired resources are rendered, parsed, and transformed into information that downstream systems can process. |
+| 02.6 | [**Search Indexing**](02.6-Search-Indexing.md) | How processed information is organized, stored, updated, and made available for search. |
+| 02.7 | [**Query Processing**](02.7-Query-Processing.md) | How a search system receives, interprets, and prepares query input for downstream retrieval. |
+| 02.8 | [**Search Retrieval**](02.8-Search-Retrieval.md) | How a system uses a query to locate candidate information from its searchable collections. |
+| 02.9 | [**Search Result Generation & Serving**](02.9-Search-Result-Generation-and-Serving.md) | How evaluated candidates move through result assembly and delivery to the search experience. Ranking algorithms and SERP presentation are covered elsewhere. |
+| 02.10 | [**Search Engine Infrastructure**](02.10-Search-Engine-Infrastructure.md) | The distributed computing, storage, networking, and operational foundations required to run search at scale. |
+| 02.11 | [**Search Engine Types & Models**](02.11-Search-Engine-Types-and-Models.md) | How search engines differ by scope, corpus, acquisition method, and search architecture, with web search as the main reference context. |
+| 02.12 | [**Search Engine Limitations**](02.12-Search-Engine-Limitations.md) | System-level constraints, incomplete coverage, freshness trade-offs, uncertainty, and reasons search results cannot represent the entire web perfectly. |
 
 This is the domain's topic architecture. Individual topic documents should explain their assigned subject in depth rather than repeating the whole search pipeline.
 

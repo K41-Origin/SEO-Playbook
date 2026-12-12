@@ -36,33 +36,33 @@ The domain is organized into four groups and twelve topics.
 
 | ID | Topic | Canonical scope |
 |---|---|---|
-| [04.1](04.1-Introduction-to-Information-Retrieval.md) | **Introduction to Information Retrieval** | The IR problem, information needs, queries, documents, relevance, retrieval tasks, and the distinction between retrieval and ranking. |
-| [04.2](04.2-Information-Representation-and-Document-Modeling.md) | **Information Representation & Document Modeling** | Representing documents, passages, fields, metadata, and collections as retrievable information units. |
-| [04.3](04.3-Text-Processing-and-Term-Representation.md) | **Text Processing & Term Representation** | Tokenization, normalization, linguistic processing, term selection, and transformations used to prepare text for retrieval models. |
+| 04.1 | [**Introduction to Information Retrieval**](04.1-Introduction-to-Information-Retrieval.md) | The IR problem, information needs, queries, documents, relevance, retrieval tasks, and the distinction between retrieval and ranking. |
+| 04.2 | [**Information Representation & Document Modeling**](04.2-Information-Representation-and-Document-Modeling.md) | Representing documents, passages, fields, metadata, and collections as retrievable information units. |
+| 04.3 | [**Text Processing & Term Representation**](04.3-Text-Processing-and-Term-Representation.md) | Tokenization, normalization, linguistic processing, term selection, and transformations used to prepare text for retrieval models. |
 
 ### Group B — Indexing & Retrieval Models
 
 | ID | Topic | Canonical scope |
 |---|---|---|
-| [04.4](04.4-Information-Retrieval-Indexing-and-Data-Structures.md) | **Information Retrieval Indexing & Data Structures** | Retrieval-oriented index structures, dictionaries, postings, positional information, index construction, and compression. |
-| [04.5](04.5-Boolean-Retrieval-Model.md) | **Boolean Retrieval Model** | Boolean operators, exact-match retrieval, set-based query evaluation, postings operations, and the strengths and limitations of Boolean retrieval. |
-| [04.6](04.6-Vector-Space-Model-and-Term-Weighting.md) | **Vector Space Model & Term Weighting** | Document and query vectors, term weighting, TF-IDF, similarity functions, and ranked retrieval using vector-space representations. |
-| [04.7](04.7-Probabilistic-Information-Retrieval-Models.md) | **Probabilistic Information Retrieval Models** | Probability-based relevance estimation, the Binary Independence Model, BM25, and related probabilistic retrieval approaches. |
+| 04.4 | [**Information Retrieval Indexing & Data Structures**](04.4-Information-Retrieval-Indexing-and-Data-Structures.md) | Retrieval-oriented index structures, dictionaries, postings, positional information, index construction, and compression. |
+| 04.5 | [**Boolean Retrieval Model**](04.5-Boolean-Retrieval-Model.md) | Boolean operators, exact-match retrieval, set-based query evaluation, postings operations, and the strengths and limitations of Boolean retrieval. |
+| 04.6 | [**Vector Space Model & Term Weighting**](04.6-Vector-Space-Model-and-Term-Weighting.md) | Document and query vectors, term weighting, TF-IDF, similarity functions, and ranked retrieval using vector-space representations. |
+| 04.7 | [**Probabilistic Information Retrieval Models**](04.7-Probabilistic-Information-Retrieval-Models.md) | Probability-based relevance estimation, the Binary Independence Model, BM25, and related probabilistic retrieval approaches. |
 
 ### Group C — Advanced & Modern Retrieval
 
 | ID | Topic | Canonical scope |
 |---|---|---|
-| [04.8](04.8-Relevance-Feedback-and-Query-Expansion.md) | **Relevance Feedback & Query Expansion** | Explicit and implicit feedback, pseudo-relevance feedback, Rocchio and probabilistic query updates, and local/global query expansion methods. |
-| [04.9](04.9-Semantic-and-Neural-Information-Retrieval.md) | **Semantic & Neural Information Retrieval** | Semantic matching, embeddings, dense and neural sparse retrieval, bi-encoders, ANN search, cross-encoder and late-interaction architectures, and their trade-offs. |
-| [04.10](04.10-Hybrid-and-Advanced-Retrieval-Methods.md) | **Hybrid & Advanced Retrieval Methods** | Combines lexical, sparse, dense, and neural retrieval branches; covers candidate merging, score/rank fusion, RRF, multi-stage retrieval, orchestration, and effectiveness–efficiency trade-offs. |
+| 04.8 | [**Relevance Feedback & Query Expansion**](04.8-Relevance-Feedback-and-Query-Expansion.md) | Explicit and implicit feedback, pseudo-relevance feedback, Rocchio and probabilistic query updates, and local/global query expansion methods. |
+| 04.9 | [**Semantic & Neural Information Retrieval**](04.9-Semantic-and-Neural-Information-Retrieval.md) | Semantic matching, embeddings, dense and neural sparse retrieval, bi-encoders, ANN search, cross-encoder and late-interaction architectures, and their trade-offs. |
+| 04.10 | [**Hybrid & Advanced Retrieval Methods**](04.10-Hybrid-and-Advanced-Retrieval-Methods.md) | Combines lexical, sparse, dense, and neural retrieval branches; covers candidate merging, score/rank fusion, RRF, multi-stage retrieval, orchestration, and effectiveness–efficiency trade-offs. |
 
 ### Group D — Information Retrieval Evaluation
 
 | ID | Topic | Canonical scope |
 |---|---|---|
-| [04.11](04.11-Relevance-Assessment-and-Evaluation-Frameworks.md) | **Relevance Assessment & Evaluation Frameworks** | Defines relevance criteria and judgments, assessors and agreement, test collections, qrels, pooling, offline/user-centered/online evaluation frameworks, and methodological limitations. |
-| [04.12](04.12-Information-Retrieval-Evaluation-Metrics.md) | **Information Retrieval Evaluation Metrics** | Formal definitions, formulas, interpretation, and limitations of Precision, Recall, F-measure, P@k, R@k, AP/MAP, MRR, DCG/nDCG, bpref, ERR, RBP, and related measures. |
+| 04.11 | [**Relevance Assessment & Evaluation Frameworks**](04.11-Relevance-Assessment-and-Evaluation-Frameworks.md) | Defines relevance criteria and judgments, assessors and agreement, test collections, qrels, pooling, offline/user-centered/online evaluation frameworks, and methodological limitations. |
+| 04.12 | [**Information Retrieval Evaluation Metrics**](04.12-Information-Retrieval-Evaluation-Metrics.md) | Formal definitions, formulas, interpretation, and limitations of Precision, Recall, F-measure, P@k, R@k, AP/MAP, MRR, DCG/nDCG, bpref, ERR, RBP, and related measures. |
 
 Topic IDs define canonical ownership. Topics 04.1–04.12 are documented. The twelve-topic roadmap is now fully developed; future work should focus on maintaining technical accuracy and cross-domain integration.
 

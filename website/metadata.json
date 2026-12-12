@@ -1,1 +1,694 @@
-{}
+{
+  "root": {
+    "title": "SEO-Playbook — Search Engine Optimization Knowledge Base",
+    "description": "Explore an evidence-driven SEO knowledge base covering search engines, information retrieval, optimization, analytics, and the evolution of AI-powered search."
+  },
+  "domain:01": {
+    "title": "SEO Fundamentals | SEO-Playbook",
+    "description": "Understand the foundations of SEO, including core concepts, organic search visibility, ecosystem relationships, objectives, and connected SEO disciplines."
+  },
+  "topic:01.1": {
+    "title": "What Is SEO? Core Concepts and Principles | SEO-Playbook",
+    "description": "Learn what search engine optimization means, how SEO connects users and search engines, and why relevant organic visibility matters more than traffic alone."
+  },
+  "topic:01.2": {
+    "title": "Search Visibility: Meaning, Metrics and Interpretation | SEO-Playbook",
+    "description": "Understand search visibility, how it differs from rankings, and how impressions, clicks, CTR, and average position help explain organic search performance."
+  },
+  "topic:01.3": {
+    "title": "SEO Ecosystem: Participants and Relationships | SEO-Playbook",
+    "description": "Explore the SEO ecosystem and how search engines, users, publishers, technology providers, and other participants shape online discovery."
+  },
+  "topic:01.4": {
+    "title": "SEO Objectives, Goals and Business Value | SEO-Playbook",
+    "description": "Learn how to connect SEO objectives to meaningful outcomes, select useful KPIs, and evaluate organic search contribution without overstating attribution."
+  },
+  "topic:01.5": {
+    "title": "Types of SEO: Core Disciplines and Specializations | SEO-Playbook",
+    "description": "Explore technical, on-page, content, off-page, and other SEO disciplines, their specialist contexts, and how they work together to support organic search."
+  },
+  "domain:02": {
+    "title": "Search Engine Fundamentals | SEO-Playbook",
+    "description": "Explore how search engines discover, crawl, process, index, retrieve, and serve information, including their architecture, infrastructure, and limitations."
+  },
+  "topic:02.1": {
+    "title": "What Is a Search Engine? | SEO-Playbook",
+    "description": "Understand what search engines do, how web search works at a high level, and how search engines differ from browsers and websites."
+  },
+  "topic:02.2": {
+    "title": "Search Engine Architecture: Components and Data Flows | SEO-Playbook",
+    "description": "Explore the logical components of a search engine, from content preparation and indexing to query processing, retrieval, and response delivery."
+  },
+  "topic:02.3": {
+    "title": "Web Discovery: How Search Engines Find URLs | SEO-Playbook",
+    "description": "Learn how search engines discover URLs through links, sitemaps, and other sources, and why discovery does not guarantee crawling or indexing."
+  },
+  "topic:02.4": {
+    "title": "Web Crawling: How Search Engines Retrieve Pages | SEO-Playbook",
+    "description": "Understand crawler requests, robots.txt access, HTTP responses, crawl scheduling, and revisit behavior, including the limits of successful crawling."
+  },
+  "topic:02.5": {
+    "title": "Document Processing and Rendering in Search Engines | SEO-Playbook",
+    "description": "Learn how search engines parse retrieved documents, load resources, render JavaScript, and extract information for downstream processing."
+  },
+  "topic:02.6": {
+    "title": "Search Indexing: How Search Engines Organize Information | SEO-Playbook",
+    "description": "Understand how search engines select, organize, update, and remove searchable information, including duplicate detection and canonicalization."
+  },
+  "topic:02.7": {
+    "title": "Query Processing in Search Engines | SEO-Playbook",
+    "description": "Explore how search engines interpret submitted queries, handle language and spelling variations, and prepare input for candidate retrieval."
+  },
+  "topic:02.8": {
+    "title": "Search Retrieval: Finding Candidate Information | SEO-Playbook",
+    "description": "Learn how search engines retrieve candidate information from searchable collections, how retrieval models differ, and why retrieval is not ranking."
+  },
+  "topic:02.9": {
+    "title": "Search Result Generation and Serving | SEO-Playbook",
+    "description": "Understand how search engines prepare result representations, assemble query-specific responses, and deliver them to users."
+  },
+  "topic:02.10": {
+    "title": "Search Engine Infrastructure: Distributed Systems at Scale | SEO-Playbook",
+    "description": "Explore the computing, storage, networking, scalability, and reliability mechanisms that support large-scale search engine workloads."
+  },
+  "topic:02.11": {
+    "title": "Types of Search Engines and Search Architecture Models | SEO-Playbook",
+    "description": "Compare search engines by scope, corpus, acquisition method, and architecture, including indexed, federated, and combined search models."
+  },
+  "topic:02.12": {
+    "title": "Search Engine Limitations and Trade-Offs | SEO-Playbook",
+    "description": "Understand the constraints on web coverage, crawling, rendering, indexing, freshness, retrieval, and the observability of search engine internals."
+  },
+  "domain:03": {
+    "title": "Search Engine Algorithms | SEO-Playbook",
+    "description": "Explore how search engines evaluate and rank candidate results through relevance, signals, quality, spam detection, machine learning, and system evolution."
+  },
+  "topic:03.1": {
+    "title": "Search Ranking Systems: Concepts and Principles | SEO-Playbook",
+    "description": "Understand what search ranking systems do, how they evaluate candidates, and why result ordering depends on the query and available evidence."
+  },
+  "topic:03.2": {
+    "title": "Ranking Architecture and Multi-Stage Ranking | SEO-Playbook",
+    "description": "Explore how multi-stage ranking organizes candidate evaluation and balances relevance, computational cost, latency, and ranking effectiveness."
+  },
+  "topic:03.3": {
+    "title": "Ranking Signals and Signal Interaction | SEO-Playbook",
+    "description": "Understand ranking signals, page-level and site-wide evidence, signal interactions, and the limits of public knowledge about ranking weights."
+  },
+  "topic:03.4": {
+    "title": "Relevance and Query-Document Matching | SEO-Playbook",
+    "description": "Explore how ranking systems assess query-document relevance through meaning, context, and matching evidence beyond exact keyword overlap."
+  },
+  "topic:03.5": {
+    "title": "Link Analysis and PageRank | SEO-Playbook",
+    "description": "Understand how search engines use hyperlink graphs, PageRank, and other link evidence, and why backlink counts alone do not explain ranking."
+  },
+  "topic:03.6": {
+    "title": "Content Quality, Helpfulness and Originality Systems | SEO-Playbook",
+    "description": "Explore search-engine quality systems, helpfulness, originality, reliability, E-E-A-T, and the distinction between evaluation and direct ranking."
+  },
+  "topic:03.7": {
+    "title": "Spam Detection and Demotion Systems | SEO-Playbook",
+    "description": "Understand how search engines detect and treat spam, distinguish automated systems from manual actions, and reassess affected content."
+  },
+  "topic:03.8": {
+    "title": "Freshness and Temporal Ranking | SEO-Playbook",
+    "description": "Explore query-dependent freshness, temporal relevance, content age, and why newer information is not automatically a better search result."
+  },
+  "topic:03.9": {
+    "title": "Contextual Ranking and Personalization | SEO-Playbook",
+    "description": "Understand how location, language, device, time, and individual context can influence search results without assuming universal personalization."
+  },
+  "topic:03.10": {
+    "title": "Specialized and Result-Specific Ranking Systems | SEO-Playbook",
+    "description": "Explore ranking and selection systems for local results, reviews, news, site diversity, and deduplication, including their distinct responsibilities."
+  },
+  "topic:03.11": {
+    "title": "Machine Learning and Neural Ranking Systems | SEO-Playbook",
+    "description": "Understand how machine learning and neural models support search ranking, language understanding, semantic matching, and relevance estimation."
+  },
+  "topic:03.12": {
+    "title": "Ranking Evaluation and Testing | SEO-Playbook",
+    "description": "Explore offline evaluation, live experiments, human quality assessment, behavioral feedback, and trade-offs in search-engine ranking tests."
+  },
+  "topic:03.13": {
+    "title": "Ranking Updates and System Evolution | SEO-Playbook",
+    "description": "Understand how ranking systems change, how updates are tested and rolled out, and how to interpret volatility without assuming causation."
+  },
+  "domain:04": {
+    "title": "Information Retrieval | SEO-Playbook",
+    "description": "Study information retrieval theory, document representation, classical and neural retrieval models, and formal relevance evaluation."
+  },
+  "topic:04.1": {
+    "title": "Introduction to Information Retrieval | SEO-Playbook",
+    "description": "Understand information needs, queries, documents, relevance, and the distinction between retrieval and ranking."
+  },
+  "topic:04.2": {
+    "title": "Information Representation & Document Modeling | SEO-Playbook",
+    "description": "Explore document and passage representations, fields, metadata, and retrievable information units."
+  },
+  "topic:04.3": {
+    "title": "Text Processing & Term Representation | SEO-Playbook",
+    "description": "Learn how tokenization, normalization, and term selection prepare text for retrieval."
+  },
+  "topic:04.4": {
+    "title": "Information Retrieval Indexing & Data Structures | SEO-Playbook",
+    "description": "Understand inverted indexes, dictionaries, postings, positional data, construction, and compression."
+  },
+  "topic:04.5": {
+    "title": "Boolean Retrieval Model | SEO-Playbook",
+    "description": "Explore Boolean query evaluation, postings operations, exact matching, and set-based retrieval limitations."
+  },
+  "topic:04.6": {
+    "title": "Vector Space Model & Term Weighting | SEO-Playbook",
+    "description": "Learn vector-space representations, TF-IDF weighting, similarity functions, and ranked retrieval."
+  },
+  "topic:04.7": {
+    "title": "Probabilistic Information Retrieval Models | SEO-Playbook",
+    "description": "Understand probabilistic relevance estimation, the Binary Independence Model, and BM25."
+  },
+  "topic:04.8": {
+    "title": "Relevance Feedback & Query Expansion | SEO-Playbook",
+    "description": "Explore relevance feedback, Rocchio, pseudo-relevance feedback, and query expansion methods."
+  },
+  "topic:04.9": {
+    "title": "Semantic & Neural Information Retrieval | SEO-Playbook",
+    "description": "Learn semantic matching, embeddings, dense and sparse neural retrieval, and encoder architecture trade-offs."
+  },
+  "topic:04.10": {
+    "title": "Hybrid & Advanced Retrieval Methods | SEO-Playbook",
+    "description": "Explore hybrid retrieval, candidate merging, reciprocal rank fusion, and multi-stage effectiveness and efficiency trade-offs."
+  },
+  "topic:04.11": {
+    "title": "Relevance Assessment & Evaluation Frameworks | SEO-Playbook",
+    "description": "Understand relevance judgments, assessors, test collections, pooling, and evaluation design limitations."
+  },
+  "topic:04.12": {
+    "title": "Information Retrieval Evaluation Metrics | SEO-Playbook",
+    "description": "Learn how precision, recall, MAP, MRR, nDCG, and other IR metrics are defined and interpreted."
+  },
+  "domain:05": {
+    "title": "Keyword & Search Intent | SEO-Playbook",
+    "description": "Explore evidence-led keyword research, audience language, search intent, query grouping, opportunity assessment, and keyword-to-page mapping."
+  },
+  "topic:05.1": {
+    "title": "Introduction to Keyword Research | SEO-Playbook",
+    "description": "Understand keyword research objectives, workflows, outputs, and the distinction between queries, topics, and information needs."
+  },
+  "topic:05.2": {
+    "title": "Seed Keyword & Audience-Language Discovery | SEO-Playbook",
+    "description": "Discover seed keywords using audience needs, customer language, and first-party evidence while preserving source context."
+  },
+  "topic:05.3": {
+    "title": "Keyword Expansion & Query Variations | SEO-Playbook",
+    "description": "Expand seed keywords into meaningful query variants, questions, attributes, and locale-specific formulations."
+  },
+  "topic:05.4": {
+    "title": "Keyword Data Sources & Metrics | SEO-Playbook",
+    "description": "Compare keyword data sources and interpret search volume, impressions, CTR, CPC, difficulty, and their limitations."
+  },
+  "topic:05.5": {
+    "title": "Search Intent Concepts & Taxonomies | SEO-Playbook",
+    "description": "Understand search intent taxonomies, mixed and ambiguous intent, and confidence-based classification."
+  },
+  "topic:05.6": {
+    "title": "SERP-Based Intent Analysis & Validation | SEO-Playbook",
+    "description": "Learn to validate search intent hypotheses through SERP observation, result types, page formats, and context."
+  },
+  "topic:05.7": {
+    "title": "Keyword Clustering & Query Grouping | SEO-Playbook",
+    "description": "Explore query grouping using intent, SERP overlap, lexical similarity, and meaningful cluster boundaries."
+  },
+  "topic:05.8": {
+    "title": "Keyword Opportunity & Prioritization | SEO-Playbook",
+    "description": "Assess keyword opportunities using strategic relevance, demand evidence, feasibility, effort, and uncertainty."
+  },
+  "topic:05.9": {
+    "title": "Keyword-to-Page Mapping & Research Deliverables | SEO-Playbook",
+    "description": "Map query clusters to suitable pages, resolve mapping conflicts, and prepare evidence-backed research deliverables."
+  },
+  "domain:06": {
+    "title": "SERP & Search Features | SEO-Playbook",
+    "description": "Understand search result presentation, organic result elements, rich results, specialized features, interactive refinements, and AI search experiences."
+  },
+  "topic:06.1": {
+    "title": "Introduction to SERPs & SERP Anatomy | SEO-Playbook",
+    "description": "Understand SERP anatomy, major result regions, layout variation, and standard versus specialized search results."
+  },
+  "topic:06.2": {
+    "title": "Organic Search Result Elements & Presentation | SEO-Playbook",
+    "description": "Explore organic title links, snippets, source attribution, visible URLs, favicons, dates, and sitelinks."
+  },
+  "topic:06.3": {
+    "title": "Rich Results & Structured Data Search Appearance | SEO-Playbook",
+    "description": "Understand structured data eligibility, rich result presentation, validation limits, and feature availability."
+  },
+  "topic:06.4": {
+    "title": "Featured Snippets & Direct Answers | SEO-Playbook",
+    "description": "Explore featured snippets, direct answers, source attribution, selection limitations, and snippet controls."
+  },
+  "topic:06.5": {
+    "title": "Knowledge Panels & Entity-Based Search Features | SEO-Playbook",
+    "description": "Understand knowledge panels, entity-oriented presentation, source diversity, verification, and correction limits."
+  },
+  "topic:06.6": {
+    "title": "Local & Map-Based SERP Features | SEO-Playbook",
+    "description": "Explore local packs, map results, visible business information, and geographic context in search presentation."
+  },
+  "topic:06.7": {
+    "title": "News & Top Stories Search Features | SEO-Playbook",
+    "description": "Understand Top Stories, news cards, temporal labels, story grouping, and documented news eligibility."
+  },
+  "topic:06.8": {
+    "title": "Image & Video Search Features | SEO-Playbook",
+    "description": "Explore image and video search results, visual previews, Lens, thumbnails, and key moments."
+  },
+  "topic:06.9": {
+    "title": "Shopping & Product Search Features | SEO-Playbook",
+    "description": "Understand product snippets, merchant listings, free product listings, shopping ads, and visible offer attributes."
+  },
+  "topic:06.10": {
+    "title": "Interactive SERP & Query Refinement Features | SEO-Playbook",
+    "description": "Explore People Also Ask, related searches, autocomplete, filters, and other query refinement interfaces."
+  },
+  "topic:06.11": {
+    "title": "AI-Powered SERP Features & Search Experiences | SEO-Playbook",
+    "description": "Understand AI Overviews, AI Mode, generated answer presentation, source links, and interactive search experiences."
+  },
+  "domain:07": {
+    "title": "On-Page SEO | SEO-Playbook",
+    "description": "Explore page-level relevance, titles, descriptions, headings, URLs, image elements, semantic HTML, and on-page optimization workflows."
+  },
+  "topic:07.1": {
+    "title": "Introduction to On-Page SEO | SEO-Playbook",
+    "description": "Understand on-page SEO, its purpose, scope, components, and boundaries with adjacent SEO disciplines."
+  },
+  "topic:07.2": {
+    "title": "Page-Level Relevance & Optimization Principles | SEO-Playbook",
+    "description": "Learn to align page purpose, query fit, and page elements using defensible relevance principles."
+  },
+  "topic:07.3": {
+    "title": "Title Tags & Page Title Optimization | SEO-Playbook",
+    "description": "Explore descriptive HTML titles, H1 distinctions, branding, duplication, and title optimization mistakes."
+  },
+  "topic:07.4": {
+    "title": "Meta Descriptions & Snippet Optimization | SEO-Playbook",
+    "description": "Write useful page-specific meta descriptions and understand their relationship to search-generated snippets."
+  },
+  "topic:07.5": {
+    "title": "Heading Structure & Hierarchy Optimization | SEO-Playbook",
+    "description": "Understand logical heading hierarchy, descriptive headings, HTML semantics, and accessibility considerations."
+  },
+  "topic:07.6": {
+    "title": "URL Structure & Page-Level URL Optimization | SEO-Playbook",
+    "description": "Explore readable URL wording, slugs, path organization, consistency, and page-level design trade-offs."
+  },
+  "topic:07.7": {
+    "title": "Image SEO & Image Element Optimization | SEO-Playbook",
+    "description": "Understand image relevance, alternative text, filenames, captions, and informative versus decorative images."
+  },
+  "topic:07.8": {
+    "title": "HTML Semantics & Page Element Optimization | SEO-Playbook",
+    "description": "Explore semantic HTML elements, meaningful document structure, and accessibility without ranking guarantees."
+  },
+  "topic:07.9": {
+    "title": "On-Page Optimization Workflow & Implementation | SEO-Playbook",
+    "description": "Learn a repeatable on-page optimization workflow from evidence review and prioritization to implementation and quality control."
+  },
+  "topic:07.10": {
+    "title": "On-Page SEO Auditing & Quality Assessment | SEO-Playbook",
+    "description": "Audit titles, descriptions, headings, URLs, image elements, and HTML semantics using scoped evidence and remediation checks."
+  },
+  "domain:08": {
+    "title": "Content SEO | SEO-Playbook",
+    "description": "Explore content strategy, planning, briefs, editorial production, quality assurance, revision, maintenance, and content inventory auditing for SEO."
+  },
+  "topic:08.1": {
+    "title": "Introduction to Content SEO | SEO-Playbook",
+    "description": "Understand content SEO objectives, scope, editorial responsibilities, and relationships with other search disciplines."
+  },
+  "topic:08.2": {
+    "title": "Content Strategy & Governance | SEO-Playbook",
+    "description": "Develop content strategy and governance around audience needs, editorial objectives, ownership, and quality standards."
+  },
+  "topic:08.3": {
+    "title": "Content Planning & Portfolio Management | SEO-Playbook",
+    "description": "Plan content portfolios using audience needs, topic coverage, priorities, dependencies, and publication decisions."
+  },
+  "topic:08.4": {
+    "title": "Content Briefs & Editorial Specifications | SEO-Playbook",
+    "description": "Translate research and editorial objectives into actionable content briefs with scope, requirements, and evidence expectations."
+  },
+  "topic:08.5": {
+    "title": "Content Outlining & Information Development | SEO-Playbook",
+    "description": "Design content outlines that organize information around reader tasks, logical progression, and meaningful coverage."
+  },
+  "topic:08.6": {
+    "title": "Content Creation & Production Workflow | SEO-Playbook",
+    "description": "Understand content production workflows, research, drafting, editorial collaboration, and publication preparation."
+  },
+  "topic:08.7": {
+    "title": "Editorial Review, Accuracy & Quality Assurance | SEO-Playbook",
+    "description": "Evaluate content quality through factual accuracy, usefulness, clarity, evidence, and editorial acceptance criteria."
+  },
+  "topic:08.8": {
+    "title": "Content Optimization & Revision | SEO-Playbook",
+    "description": "Revise existing content using diagnosed gaps, reader needs, evidence, and clearly scoped improvement decisions."
+  },
+  "topic:08.9": {
+    "title": "Content Maintenance, Updating & Lifecycle Management | SEO-Playbook",
+    "description": "Maintain published content through lifecycle reviews, freshness checks, ownership, and appropriate update or retirement decisions."
+  },
+  "topic:08.10": {
+    "title": "Content Inventory & Editorial Auditing | SEO-Playbook",
+    "description": "Audit content inventories to identify coverage gaps, duplication, outdated material, and prioritized editorial actions."
+  },
+  "domain:09": {
+    "title": "Semantic SEO | SEO-Playbook",
+    "description": "Explore semantic SEO through entity identification, relationships, knowledge graphs, topical modeling, semantic information architecture, and validation."
+  },
+  "topic:09.1": {
+    "title": "Introduction to Semantic SEO | SEO-Playbook",
+    "description": "Understand semantic SEO foundations, meaning, context, entities, and the boundaries of semantic optimization."
+  },
+  "topic:09.2": {
+    "title": "Entity Fundamentals & Entity Identification | SEO-Playbook",
+    "description": "Learn to identify entities, distinguish them from keywords and topics, and establish their contextual identity."
+  },
+  "topic:09.3": {
+    "title": "Entity Attributes, Identity & Disambiguation | SEO-Playbook",
+    "description": "Explore entity attributes, identifiers, contextual evidence, and methods for resolving ambiguity."
+  },
+  "topic:09.4": {
+    "title": "Semantic Relationships & Relationship Modeling | SEO-Playbook",
+    "description": "Understand semantic relationships between entities, relationship types, and explicit contextual connections."
+  },
+  "topic:09.5": {
+    "title": "Ontologies, Taxonomies & Controlled Vocabularies | SEO-Playbook",
+    "description": "Explore ontologies, taxonomies, controlled vocabularies, and their roles in organizing domain knowledge."
+  },
+  "topic:09.6": {
+    "title": "Knowledge Graphs & Knowledge Representation | SEO-Playbook",
+    "description": "Understand knowledge graph concepts, nodes, edges, statements, and the representation of connected knowledge."
+  },
+  "topic:09.7": {
+    "title": "Topical Modeling & Knowledge Domains | SEO-Playbook",
+    "description": "Develop topical models that organize subjects, concepts, relationships, and meaningful topic boundaries."
+  },
+  "topic:09.8": {
+    "title": "Topical Coverage & Semantic Completeness | SEO-Playbook",
+    "description": "Evaluate semantic coverage, topical gaps, and coherence without relying on arbitrary entity or keyword quotas."
+  },
+  "topic:09.9": {
+    "title": "Semantic Information Architecture for Websites | SEO-Playbook",
+    "description": "Design semantic information architecture around knowledge relationships, hierarchy, page responsibilities, and reader navigation."
+  },
+  "topic:09.10": {
+    "title": "Semantic Model Validation, Maintenance & Governance | SEO-Playbook",
+    "description": "Validate semantic models, entity consistency, relationships, coverage, and governance through evidence-led review."
+  },
+  "domain:10": {
+    "title": "Technical SEO | SEO-Playbook",
+    "description": "Explore technical SEO through URL architecture, crawlability, indexing controls, rendering, mobile delivery, performance, structured data, logs, and technical audits."
+  },
+  "topic:10.1": {
+    "title": "Introduction to Technical SEO | SEO-Playbook",
+    "description": "Understand technical SEO objectives, responsibilities, infrastructure dependencies, and boundaries with other SEO disciplines."
+  },
+  "topic:10.2": {
+    "title": "Website Architecture & URL Structure | SEO-Playbook",
+    "description": "Design stable website and URL architecture around resource identity, routing, hierarchy, and maintainability."
+  },
+  "topic:10.3": {
+    "title": "Crawlability & Crawl Management | SEO-Playbook",
+    "description": "Evaluate crawlability, resource discovery, crawl paths, and technical barriers to search-engine access."
+  },
+  "topic:10.4": {
+    "title": "Robots.txt & Crawler Access Control | SEO-Playbook",
+    "description": "Understand robots.txt and robots directives, their scope, limitations, and implementation considerations."
+  },
+  "topic:10.5": {
+    "title": "XML Sitemaps & URL Discovery Support | SEO-Playbook",
+    "description": "Design and validate XML sitemaps around eligible canonical URLs, discovery, and accurate modification information."
+  },
+  "topic:10.6": {
+    "title": "Indexability, Canonicalization & Duplicate URL Management | SEO-Playbook",
+    "description": "Evaluate indexability, canonical signals, duplicate resources, and conflicting indexing directives."
+  },
+  "topic:10.7": {
+    "title": "HTTP Status Codes, Redirects & URL Migration | SEO-Playbook",
+    "description": "Understand HTTP status codes, redirects, URL migrations, and technical verification of resource transitions."
+  },
+  "topic:10.8": {
+    "title": "JavaScript SEO & Rendering Optimization | SEO-Playbook",
+    "description": "Explore JavaScript rendering, initial HTML, resource dependencies, and search-engine access to rendered content."
+  },
+  "topic:10.9": {
+    "title": "Mobile SEO & Responsive Technical Implementation | SEO-Playbook",
+    "description": "Evaluate mobile delivery, responsive implementation, mobile-first indexing considerations, and content parity."
+  },
+  "topic:10.10": {
+    "title": "Website Performance & Core Web Vitals | SEO-Playbook",
+    "description": "Understand web performance, Core Web Vitals, measurement methods, and technical optimization trade-offs."
+  },
+  "topic:10.11": {
+    "title": "Structured Data Implementation & Validation | SEO-Playbook",
+    "description": "Implement and validate structured data that accurately represents visible content and applicable search feature requirements."
+  },
+  "topic:10.12": {
+    "title": "Server Logs, Crawl Diagnostics & Technical Monitoring | SEO-Playbook",
+    "description": "Analyze server logs to investigate crawler activity, response patterns, and technical search-access issues."
+  },
+  "topic:10.13": {
+    "title": "Technical SEO Auditing & Quality Assurance | SEO-Playbook",
+    "description": "Conduct technical SEO audits using evidence, reproducible checks, prioritized remediation, and verification."
+  },
+  "domain:11": {
+    "title": "Internal Linking | SEO-Playbook",
+    "description": "Explore internal linking architecture, navigation, contextual links, prioritization, orphan pages, link audits, and ongoing maintenance."
+  },
+  "topic:11.1": {
+    "title": "Internal Linking Fundamentals and Principles | SEO-Playbook",
+    "description": "Understand internal linking fundamentals, reader navigation, resource discovery, and the role of links within website architecture."
+  },
+  "topic:11.2": {
+    "title": "Internal-Link Architecture and Structural Design | SEO-Playbook",
+    "description": "Design internal link architecture around hierarchical navigation, contextual relationships, and coherent resource connections."
+  },
+  "topic:11.3": {
+    "title": "Navigation Links, Menus, and Breadcrumbs | SEO-Playbook",
+    "description": "Understand navigation links, breadcrumbs, and structural pathways that help readers locate and explore website content."
+  },
+  "topic:11.4": {
+    "title": "Contextual Internal Linking and Anchor Text | SEO-Playbook",
+    "description": "Develop contextual internal links and descriptive anchor text based on relevant reader needs and destination content."
+  },
+  "topic:11.5": {
+    "title": "Internal-Link Strategy and Page Prioritization | SEO-Playbook",
+    "description": "Prioritize internal linking opportunities using page responsibilities, reader journeys, existing coverage, and evidence."
+  },
+  "topic:11.6": {
+    "title": "Orphan Pages, Link Depth, and Link Coverage | SEO-Playbook",
+    "description": "Identify orphan pages, excessive link depth, and gaps in internal link coverage using website link inventories."
+  },
+  "topic:11.7": {
+    "title": "Internal-Link Auditing and Analysis | SEO-Playbook",
+    "description": "Audit internal links for broken destinations, structural gaps, anchor quality, and prioritized remediation."
+  },
+  "topic:11.8": {
+    "title": "Internal-Link Maintenance and Governance | SEO-Playbook",
+    "description": "Maintain internal linking through content changes, resource migrations, ownership, and recurring quality checks."
+  },
+  "domain:12": {
+    "title": "Off-Page SEO | SEO-Playbook",
+    "description": "Explore off-page SEO, ethical link earning, outreach, digital PR, backlink analysis, link risk management, and online reputation."
+  },
+  "topic:12.1": {
+    "title": "Off-Page SEO Fundamentals and External Signals | SEO-Playbook",
+    "description": "Understand off-page SEO foundations, external references, reputation, and the boundaries of off-site optimization."
+  },
+  "topic:12.2": {
+    "title": "Link Earning and Ethical Link Acquisition | SEO-Playbook",
+    "description": "Explore ethical link earning through useful resources, editorial references, and legitimate relationship building."
+  },
+  "topic:12.3": {
+    "title": "Link Prospecting, Outreach, and Relationship Development | SEO-Playbook",
+    "description": "Identify relevant outreach prospects and develop evidence-led, respectful outreach processes."
+  },
+  "topic:12.4": {
+    "title": "Digital PR and Earned Media | SEO-Playbook",
+    "description": "Understand digital PR campaigns, newsworthy assets, media relationships, and earned coverage."
+  },
+  "topic:12.5": {
+    "title": "Backlink Profile Analysis and Link Evaluation | SEO-Playbook",
+    "description": "Analyze backlink profiles using source relevance, link attributes, data limitations, and contextual evidence."
+  },
+  "topic:12.6": {
+    "title": "Link Spam Policies, Risk, and Remediation | SEO-Playbook",
+    "description": "Identify link spam risks and evaluate appropriate remediation options without assuming every unwanted link requires action."
+  },
+  "topic:12.7": {
+    "title": "Brand Mentions and Off-Site Reputation | SEO-Playbook",
+    "description": "Explore brand mentions, online reputation, and external references without assuming unlinked mentions are ranking signals."
+  },
+  "domain:13": {
+    "title": "International & Local SEO | SEO-Playbook",
+    "description": "Explore international and local SEO through market research, multilingual targeting, geographic strategy, business profiles, citations, reviews, and multi-location management."
+  },
+  "topic:13.1": {
+    "title": "International SEO Fundamentals and Geographic Market Targeting | SEO-Playbook",
+    "description": "Understand international SEO foundations, market and language targeting, and the distinction between international and local search strategies."
+  },
+  "topic:13.2": {
+    "title": "International Market and Audience Research | SEO-Playbook",
+    "description": "Research international markets using audience language, regional demand, search behavior, competition, and local context."
+  },
+  "topic:13.3": {
+    "title": "Language, Country, and Regional Targeting | SEO-Playbook",
+    "description": "Understand language, country, and regional targeting decisions and their implications for international website organization."
+  },
+  "topic:13.4": {
+    "title": "Multilingual and Multiregional SEO Strategy | SEO-Playbook",
+    "description": "Develop multilingual and multi-regional SEO strategies around localization, content ownership, market needs, and implementation coordination."
+  },
+  "topic:13.5": {
+    "title": "Local SEO Fundamentals and Geographic Business Visibility | SEO-Playbook",
+    "description": "Understand local SEO foundations, geographic relevance, local discovery, and business information consistency."
+  },
+  "topic:13.6": {
+    "title": "Local Search Strategy and Geographic Targeting | SEO-Playbook",
+    "description": "Develop local search strategies around geographic markets, service areas, customer needs, and relevant landing pages."
+  },
+  "topic:13.7": {
+    "title": "Google Business Profile and Local Business Presence | SEO-Playbook",
+    "description": "Manage Google Business Profile information, eligibility, categories, updates, and local visibility considerations."
+  },
+  "topic:13.8": {
+    "title": "Local Business Listings, Citations, and Information Consistency | SEO-Playbook",
+    "description": "Evaluate local citations, business listings, and consistency of business information across relevant sources."
+  },
+  "topic:13.9": {
+    "title": "Local Reviews and Reputation Management | SEO-Playbook",
+    "description": "Manage local reviews and reputation through legitimate feedback practices, responses, and platform policy awareness."
+  },
+  "topic:13.10": {
+    "title": "Multi-Location SEO and Location-Page Strategy | SEO-Playbook",
+    "description": "Coordinate multi-location SEO through location-specific information, governance, local pages, and consistent business data."
+  },
+  "domain:14": {
+    "title": "SEO Analytics | SEO-Playbook",
+    "description": "Explore SEO measurement, metrics, data quality, Search Console, traffic analysis, segmentation, diagnostics, attribution, reporting, and experiments."
+  },
+  "topic:14.1": {
+    "title": "SEO Analytics Fundamentals and Measurement Principles | SEO-Playbook",
+    "description": "Understand SEO analytics foundations, measurement objectives, evidence limitations, and the distinction between observations and conclusions."
+  },
+  "topic:14.2": {
+    "title": "SEO Metrics, KPIs, and Measurement Frameworks | SEO-Playbook",
+    "description": "Define SEO metrics and KPIs around measurement objectives, meaningful denominators, and business relevance."
+  },
+  "topic:14.3": {
+    "title": "SEO Analytics Data Sources, Instrumentation, and Data Quality | SEO-Playbook",
+    "description": "Evaluate SEO data sources, instrumentation, measurement consistency, and data quality limitations."
+  },
+  "topic:14.4": {
+    "title": "Google Search Console and Search Performance Analysis | SEO-Playbook",
+    "description": "Interpret Google Search Console performance data, dimensions, metrics, and reporting limitations."
+  },
+  "topic:14.5": {
+    "title": "Organic Traffic Analytics and User Behavior Analysis | SEO-Playbook",
+    "description": "Analyze organic search traffic and user behavior using acquisition and engagement data with appropriate measurement context."
+  },
+  "topic:14.6": {
+    "title": "SEO Performance Segmentation, Trend Analysis, and Benchmarking | SEO-Playbook",
+    "description": "Compare SEO performance through segmentation, trend analysis, baselines, and meaningful benchmarks."
+  },
+  "topic:14.7": {
+    "title": "SEO Performance Diagnosis and Anomaly Analysis | SEO-Playbook",
+    "description": "Investigate SEO performance changes and anomalies using evidence, competing explanations, and diagnostic workflows."
+  },
+  "topic:14.8": {
+    "title": "SEO Attribution, Conversion Measurement, and Business Impact | SEO-Playbook",
+    "description": "Evaluate organic search conversions, attribution models, and business impact while recognizing measurement limitations."
+  },
+  "topic:14.9": {
+    "title": "SEO Reporting, Dashboards, and Data Visualization | SEO-Playbook",
+    "description": "Develop SEO reports and dashboards that communicate meaningful metrics, context, uncertainty, and actionable findings."
+  },
+  "topic:14.10": {
+    "title": "SEO Measurement, Experimentation, and Causal Evaluation | SEO-Playbook",
+    "description": "Design SEO experiments and evaluate causal hypotheses using comparison groups, confounding factors, and appropriate evidence."
+  },
+  "domain:15": {
+    "title": "Advanced SEO | SEO-Playbook",
+    "description": "Explore advanced SEO strategy, architecture integration, enterprise operating models, portfolio investment, programmatic SEO, automation, systemic risk, and change governance."
+  },
+  "topic:15.1": {
+    "title": "Advanced SEO Strategy and Cross-Disciplinary Planning | SEO-Playbook",
+    "description": "Understand advanced SEO strategy through systemic dependencies, strategic trade-offs, and coordination across SEO disciplines."
+  },
+  "topic:15.2": {
+    "title": "Cross-Disciplinary SEO Architecture and Systems Integration | SEO-Playbook",
+    "description": "Integrate SEO requirements across website architecture, content systems, technical delivery, and organizational dependencies."
+  },
+  "topic:15.3": {
+    "title": "Enterprise SEO Operating Models and Organizational Governance | SEO-Playbook",
+    "description": "Develop enterprise SEO operating models around ownership, cross-functional coordination, governance, and scalable execution."
+  },
+  "topic:15.4": {
+    "title": "Enterprise SEO Portfolio Management and Investment Prioritization | SEO-Playbook",
+    "description": "Prioritize SEO portfolio investments using opportunity, costs, dependencies, risk, and evidence of expected value."
+  },
+  "topic:15.5": {
+    "title": "Programmatic SEO Systems Architecture and Scalable Implementation | SEO-Playbook",
+    "description": "Evaluate programmatic SEO through scalable page generation, distinct information needs, quality controls, and publication eligibility."
+  },
+  "topic:15.6": {
+    "title": "SEO Systems Integration, Workflow Automation, and Operational Scalability | SEO-Playbook",
+    "description": "Design SEO workflow automation around repeatable tasks, validation, human oversight, and operational reliability."
+  },
+  "topic:15.7": {
+    "title": "Enterprise SEO Risk Management and Operational Resilience | SEO-Playbook",
+    "description": "Identify systemic SEO risks, dependencies, failure modes, and appropriate prevention and mitigation strategies."
+  },
+  "topic:15.8": {
+    "title": "Enterprise SEO Change Management and Implementation Governance | SEO-Playbook",
+    "description": "Manage SEO changes through governance, impact assessment, controlled releases, verification, and rollback planning."
+  },
+  "domain:16": {
+    "title": "AI & Search Evolution | SEO-Playbook",
+    "description": "Explore AI-driven search evolution, generative answers, conversational and agentic interfaces, source attribution, publisher impacts, governance, and research methods."
+  },
+  "topic:16.1": {
+    "title": "AI and Search Evolution: Foundations, Concepts, and Paradigm Shifts | SEO-Playbook",
+    "description": "Understand AI-driven search evolution, its foundations, emerging capabilities, and distinctions between established mechanisms and uncertain developments."
+  },
+  "topic:16.2": {
+    "title": "Generative Search Paradigms and AI Answer Engines | SEO-Playbook",
+    "description": "Explore generative search and answer engines, their information retrieval and synthesis processes, and limitations of generated answers."
+  },
+  "topic:16.3": {
+    "title": "Conversational, Multimodal, and Agentic Search Evolution | SEO-Playbook",
+    "description": "Examine conversational, multimodal, and agentic search interfaces and their implications for information discovery and user interaction."
+  },
+  "topic:16.4": {
+    "title": "AI-Mediated Information Discovery and Search Ecosystem Transformation | SEO-Playbook",
+    "description": "Explore how AI-driven search changes the relationships among search platforms, users, publishers, and the wider information ecosystem."
+  },
+  "topic:16.5": {
+    "title": "Source Selection, Attribution, and Publisher Representation in AI Search | SEO-Playbook",
+    "description": "Examine source selection, citations, and attribution in AI-generated search answers, distinguishing documented behavior from hypotheses."
+  },
+  "topic:16.6": {
+    "title": "Publisher Visibility, Traffic Distribution, and Business Implications of AI Search | SEO-Playbook",
+    "description": "Evaluate potential effects of AI search on publisher visibility, referral traffic, and business outcomes using appropriate evidence."
+  },
+  "topic:16.7": {
+    "title": "Trust, Provenance, Governance, and Risk in AI-Driven Search | SEO-Playbook",
+    "description": "Explore trust, information quality, governance, and risks associated with AI-driven search systems and generated answers."
+  },
+  "topic:16.8": {
+    "title": "Research Methods, Evaluation, and Future Scenarios for Search Evolution | SEO-Playbook",
+    "description": "Investigate AI search evolution through reproducible research methods, evidence evaluation, uncertainty, and future scenarios."
+  }
+}

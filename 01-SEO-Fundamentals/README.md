@@ -62,11 +62,11 @@ Topics:
 
 | ID | Topic |
 |---|---|
-| [01.1](01.1-SEO-Core-Concepts.md) | SEO Core Concepts |
-| [01.2](01.2-Search-Visibility.md) | Search Visibility |
-| [01.3](01.3-SEO-Ecosystem.md) | SEO Ecosystem |
-| [01.4](01.4-SEO-Objectives-and-Value.md) | SEO Objectives & Value |
-| [01.5](01.5-SEO-Disciplines.md) | SEO Disciplines |
+| 01.1 | [SEO Core Concepts](01.1-SEO-Core-Concepts.md) |
+| 01.2 | [Search Visibility](01.2-Search-Visibility.md) |
+| 01.3 | [SEO Ecosystem](01.3-SEO-Ecosystem.md) |
+| 01.4 | [SEO Objectives & Value](01.4-SEO-Objectives-and-Value.md) |
+| 01.5 | [SEO Disciplines](01.5-SEO-Disciplines.md) |
 
 ### Relationships Between Topics
 

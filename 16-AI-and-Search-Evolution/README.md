@@ -47,36 +47,36 @@ The approved architecture contains eight topics in four groups. Only existing to
 
 | Topic | Title | Primary responsibility | Status |
 |---|---|---|---|
-| [16.1](16.1-AI-and-Search-Evolution-Foundations-Concepts-and-Paradigm-Shifts.md) | AI and Search Evolution: Foundations, Concepts, and Paradigm Shifts | Historical framing, terminology, conceptual taxonomy, and paradigm comparison | Integrated — initial researched draft |
-| [16.2](16.2-Generative-Search-Paradigms-and-AI-Answer-Engines.md) | Generative Search Paradigms and AI Answer Engines | Generative/answer-engine concepts, response synthesis, grounding, and user-facing discovery models | Integrated — initial researched draft |
+| 16.1 | [AI and Search Evolution: Foundations, Concepts, and Paradigm Shifts](16.1-AI-and-Search-Evolution-Foundations-Concepts-and-Paradigm-Shifts.md) | Historical framing, terminology, conceptual taxonomy, and paradigm comparison | Integrated — initial researched draft |
+| 16.2 | [Generative Search Paradigms and AI Answer Engines](16.2-Generative-Search-Paradigms-and-AI-Answer-Engines.md) | Generative/answer-engine concepts, response synthesis, grounding, and user-facing discovery models | Integrated — initial researched draft |
 
 ### Group B — Emerging Search Paradigms
 
 | Topic | Title | Primary responsibility | Status |
 |---|---|---|---|
-| [16.3](16.3-Conversational-Multimodal-and-Agentic-Search-Evolution.md) | Conversational, Multimodal, and Agentic Search Evolution | Interaction paradigms and evolving discovery behaviors | Integrated — initial researched draft |
-| [16.4](16.4-AI-Mediated-Information-Discovery-and-Search-Ecosystem-Transformation.md) | AI-Mediated Information Discovery and Search Ecosystem Transformation | Ecosystem structure, mediation, platform relationships, and information distribution | Integrated — initial researched draft |
+| 16.3 | [Conversational, Multimodal, and Agentic Search Evolution](16.3-Conversational-Multimodal-and-Agentic-Search-Evolution.md) | Interaction paradigms and evolving discovery behaviors | Integrated — initial researched draft |
+| 16.4 | [AI-Mediated Information Discovery and Search Ecosystem Transformation](16.4-AI-Mediated-Information-Discovery-and-Search-Ecosystem-Transformation.md) | Ecosystem structure, mediation, platform relationships, and information distribution | Integrated — initial researched draft |
 
 ### Group C — AI Search Visibility and Publisher Implications
 
 | Topic | Title | Primary responsibility | Status |
 |---|---|---|---|
-| [16.5](16.5-Source-Selection-Attribution-and-Publisher-Representation-in-AI-Search.md) | Source Selection, Attribution, and Publisher Representation in AI Search | Source selection, publisher representation, and attribution dynamics | Integrated — initial researched draft |
-| [16.6](16.6-Publisher-Visibility-Traffic-Distribution-and-Business-Implications-of-AI-Search.md) | Publisher Visibility, Traffic Distribution, and Business Implications of AI Search | Publisher visibility, referral pathways, audience access, and business implications | Integrated — initial researched draft |
+| 16.5 | [Source Selection, Attribution, and Publisher Representation in AI Search](16.5-Source-Selection-Attribution-and-Publisher-Representation-in-AI-Search.md) | Source selection, publisher representation, and attribution dynamics | Integrated — initial researched draft |
+| 16.6 | [Publisher Visibility, Traffic Distribution, and Business Implications of AI Search](16.6-Publisher-Visibility-Traffic-Distribution-and-Business-Implications-of-AI-Search.md) | Publisher visibility, referral pathways, audience access, and business implications | Integrated — initial researched draft |
 
 ### Group D — Trust, Governance, and Future Evolution
 
 | Topic | Title | Primary responsibility | Status |
 |---|---|---|---|
-| [16.7](16.7-Trust-Provenance-Governance-and-Risk-in-AI-Driven-Search.md) | Trust, Provenance, Governance, and Risk in AI-Driven Search | Trust, provenance, transparency, accountability, copyright, privacy, and governance | Integrated — initial researched draft |
-| [16.8](16.8-Research-Methods-Evaluation-and-Future-Scenarios-for-Search-Evolution.md) | Research Methods, Evaluation, and Future Scenarios for Search Evolution | Evidence methods, observation, comparative/longitudinal research, uncertainty, and scenario analysis | Integrated — initial researched draft |
+| 16.7 | [Trust, Provenance, Governance, and Risk in AI-Driven Search](16.7-Trust-Provenance-Governance-and-Risk-in-AI-Driven-Search.md) | Trust, provenance, transparency, accountability, copyright, privacy, and governance | Integrated — initial researched draft |
+| 16.8 | [Research Methods, Evaluation, and Future Scenarios for Search Evolution](16.8-Research-Methods-Evaluation-and-Future-Scenarios-for-Search-Evolution.md) | Evidence methods, observation, comparative/longitudinal research, uncertainty, and scenario analysis | Integrated — initial researched draft |
 
 ## Topic Dependencies and Learning Relationships
 
 These are conceptual dependencies, not a mandatory linear reading sequence.
 
-- **16.1** establishes shared vocabulary and the historical/conceptual framing. It draws on foundational search-system context from [02.1](../02-Search-Engine-Fundamentals/02.1-Introduction-to-Search-Engines.md), [02.11](../02-Search-Engine-Fundamentals/02.11-Search-Engine-Types-and-Models.md), ranking-related AI context from [03.11](../03-Search-Engine-Algorithms/03.11-Machine-Learning-and-Neural-Ranking-Systems.md) and [03.13](../03-Search-Engine-Algorithms/03.13-Ranking-Updates-and-System-Evolution.md), and formal IR foundations from [04.1](../04-Information-Retrieval/04.1-Introduction-to-Information-Retrieval.md).
-- **16.2** builds on 16.1 and hands off response assembly/serving to Domain 02, retrieval methods to Domain 04, and visible AI result presentation to [06.11](../06-SERP-and-Search-Features/06.11-AI-Powered-SERP-Features-and-Search-Experiences.md).
+- **16.1** establishes shared vocabulary and the historical/conceptual framing. It draws on foundational search-system context from [02.1 — Introduction to Search Engines](../02-Search-Engine-Fundamentals/02.1-Introduction-to-Search-Engines.md), [02.11 — Search Engine Types and Models](../02-Search-Engine-Fundamentals/02.11-Search-Engine-Types-and-Models.md), ranking-related AI context from [03.11 — Machine Learning and Neural Ranking Systems](../03-Search-Engine-Algorithms/03.11-Machine-Learning-and-Neural-Ranking-Systems.md) and [03.13 — Ranking Updates and System Evolution](../03-Search-Engine-Algorithms/03.13-Ranking-Updates-and-System-Evolution.md), and formal IR foundations from [04.1 — Introduction to Information Retrieval](../04-Information-Retrieval/04.1-Introduction-to-Information-Retrieval.md).
+- **16.2** builds on 16.1 and hands off response assembly/serving to Domain 02, retrieval methods to Domain 04, and visible AI result presentation to [06.11 — AI-Powered SERP Features and Search Experiences](../06-SERP-and-Search-Features/06.11-AI-Powered-SERP-Features-and-Search-Experiences.md).
 - **16.3** builds on 16.1/16.2 and hands off visible interactions to Domain 06 and retrieval methods to Domain 04.
 - **16.4** uses ecosystem foundations from Domain 01 and provides context for 16.5 and 16.6.
 - **16.5** builds on 16.2/16.4 and hands off visible citation/link presentation to Domain 06 and system mechanics to Domains 02–04.

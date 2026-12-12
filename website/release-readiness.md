@@ -14,4 +14,4 @@ Retain the existing descriptive lowercase hyphenated domain/topic paths, omit so
 - Delivery: verify actual HTTPS, HTTP status, canonical and sitemap after authorized deployment.
 - Observability: collect actual search evidence after launch.
 
-The current metadata fallback is preview-only. No editorial approval is inferred from generation. Full automated browser coverage is not manual accessibility conformance. Candidate dependency overrides require compatibility and audit evidence before acceptance. Do not deploy until applicable gates and owner decisions are complete.
+Every knowledge resource requires a nonblank description; the temporary exemption mechanism is retired. No editorial approval is inferred from generation. Full automated browser coverage is not manual accessibility conformance. Candidate dependency overrides require compatibility and audit evidence before acceptance. Do not deploy until applicable gates and owner decisions are complete.

@@ -75,31 +75,31 @@ The approved initial architecture contains ten topics in four learning groups. T
 
 | Topic | Title | Primary explanatory responsibility |
 |---|---|---|
-| [14.1](14.1-SEO-Analytics-Fundamentals-and-Measurement-Principles.md) | SEO Analytics Fundamentals and Measurement Principles | Defines SEO analytics, measurement objectives, measurement principles, analytical scope, and the distinction between measurement, analysis, diagnosis, and evaluation. The current draft has undergone an editorial, source-claim, and boundary review to the scope recorded in the development change. |
-| [14.2](14.2-SEO-Metrics-KPIs-and-Measurement-Frameworks.md) | SEO Metrics, KPIs, and Measurement Frameworks | Defines metric and indicator vocabulary; explains operational metric specifications, metric families, derived rates, KPI selection, indicator roles, and objective-to-measurement frameworks. Integrated as an initial researched draft. |
-| [14.3](14.3-SEO-Analytics-Data-Sources-Instrumentation-and-Data-Quality.md) | SEO Analytics Data Sources, Instrumentation, and Data Quality | Explains analytics data-source roles, instrumentation concepts, collection and configuration considerations, validation, data quality, discrepancies, sampling, governance, and reliability. Integrated as an initial researched draft. |
+| 14.1 | [SEO Analytics Fundamentals and Measurement Principles](14.1-SEO-Analytics-Fundamentals-and-Measurement-Principles.md) | Defines SEO analytics, measurement objectives, measurement principles, analytical scope, and the distinction between measurement, analysis, diagnosis, and evaluation. The current draft has undergone an editorial, source-claim, and boundary review to the scope recorded in the development change. |
+| 14.2 | [SEO Metrics, KPIs, and Measurement Frameworks](14.2-SEO-Metrics-KPIs-and-Measurement-Frameworks.md) | Defines metric and indicator vocabulary; explains operational metric specifications, metric families, derived rates, KPI selection, indicator roles, and objective-to-measurement frameworks. Integrated as an initial researched draft. |
+| 14.3 | [SEO Analytics Data Sources, Instrumentation, and Data Quality](14.3-SEO-Analytics-Data-Sources-Instrumentation-and-Data-Quality.md) | Explains analytics data-source roles, instrumentation concepts, collection and configuration considerations, validation, data quality, discrepancies, sampling, governance, and reliability. Integrated as an initial researched draft. |
 
 ### Group B — Organic Search Performance Analysis
 
 | Topic | Title | Primary explanatory responsibility |
 |---|---|---|
-| [14.4](14.4-Google-Search-Console-and-Search-Performance-Analysis.md) | Google Search Console and Search Performance Analysis | Explains Search Console performance data, query/page/device/country dimensions, impressions, clicks, CTR, position, aggregation, report interpretation, extraction methods, and product-specific data limitations. Integrated as an initial researched draft. |
-| [14.5](14.5-Organic-Traffic-Analytics-and-User-Behavior-Analysis.md) | Organic Traffic Analytics and User Behavior Analysis | Explains organic acquisition and post-click behavior using web analytics data, including landing pages, sessions/users, engagement, event observations, and interpretation limits. Integrated as an initial researched draft. |
-| [14.6](14.6-SEO-Performance-Segmentation-Trend-Analysis-and-Benchmarking.md) | SEO Performance Segmentation, Trend Analysis, and Benchmarking | Explains analytical segmentation, time-series and period comparisons, cohort/group analysis where appropriate, seasonality, and responsible benchmarking. Integrated as an initial researched draft. |
+| 14.4 | [Google Search Console and Search Performance Analysis](14.4-Google-Search-Console-and-Search-Performance-Analysis.md) | Explains Search Console performance data, query/page/device/country dimensions, impressions, clicks, CTR, position, aggregation, report interpretation, extraction methods, and product-specific data limitations. Integrated as an initial researched draft. |
+| 14.5 | [Organic Traffic Analytics and User Behavior Analysis](14.5-Organic-Traffic-Analytics-and-User-Behavior-Analysis.md) | Explains organic acquisition and post-click behavior using web analytics data, including landing pages, sessions/users, engagement, event observations, and interpretation limits. Integrated as an initial researched draft. |
+| 14.6 | [SEO Performance Segmentation, Trend Analysis, and Benchmarking](14.6-SEO-Performance-Segmentation-Trend-Analysis-and-Benchmarking.md) | Explains analytical segmentation, time-series and period comparisons, cohort/group analysis where appropriate, seasonality, and responsible benchmarking. Integrated as an initial researched draft. |
 
 ### Group C — SEO Diagnosis and Business Impact
 
 | Topic | Title | Primary explanatory responsibility |
 |---|---|---|
-| [14.7](14.7-SEO-Performance-Diagnosis-and-Anomaly-Analysis.md) | SEO Performance Diagnosis and Anomaly Analysis | Explains systematic investigation of performance changes and anomalies, hypothesis generation, evidence triangulation, contributing factors, and cross-domain diagnostic handoffs. Integrated as an initial researched draft. |
-| [14.8](14.8-SEO-Attribution-Conversion-Measurement-and-Business-Impact.md) | SEO Attribution, Conversion Measurement, and Business Impact | Explains conversion measurement, attribution models and assumptions, organic contribution, revenue/value analysis, business outcomes, and the limits of causal interpretation. Integrated as an initial researched draft. |
+| 14.7 | [SEO Performance Diagnosis and Anomaly Analysis](14.7-SEO-Performance-Diagnosis-and-Anomaly-Analysis.md) | Explains systematic investigation of performance changes and anomalies, hypothesis generation, evidence triangulation, contributing factors, and cross-domain diagnostic handoffs. Integrated as an initial researched draft. |
+| 14.8 | [SEO Attribution, Conversion Measurement, and Business Impact](14.8-SEO-Attribution-Conversion-Measurement-and-Business-Impact.md) | Explains conversion measurement, attribution models and assumptions, organic contribution, revenue/value analysis, business outcomes, and the limits of causal interpretation. Integrated as an initial researched draft. |
 
 ### Group D — SEO Reporting and Performance Evaluation
 
 | Topic | Title | Primary explanatory responsibility |
 |---|---|---|
-| [14.9](14.9-SEO-Reporting-Dashboards-and-Data-Visualization.md) | SEO Reporting, Dashboards, and Data Visualization | Explains reporting objectives, audience-oriented reporting, dashboard design, visualization choices, metric context, narrative, accessibility, and communication of uncertainty. Integrated as an initial researched draft. |
-| [14.10](14.10-SEO-Measurement-Experimentation-and-Causal-Evaluation.md) | SEO Measurement, Experimentation, and Causal Evaluation | Explains causal questions, counterfactual reasoning, randomized and quasi-experimental designs, SEO-specific testing constraints, experiment integrity, and uncertainty in evaluating website-owner interventions. Integrated as an initial researched draft. |
+| 14.9 | [SEO Reporting, Dashboards, and Data Visualization](14.9-SEO-Reporting-Dashboards-and-Data-Visualization.md) | Explains reporting objectives, audience-oriented reporting, dashboard design, visualization choices, metric context, narrative, accessibility, and communication of uncertainty. Integrated as an initial researched draft. |
+| 14.10 | [SEO Measurement, Experimentation, and Causal Evaluation](14.10-SEO-Measurement-Experimentation-and-Causal-Evaluation.md) | Explains causal questions, counterfactual reasoning, randomized and quasi-experimental designs, SEO-specific testing constraints, experiment integrity, and uncertainty in evaluating website-owner interventions. Integrated as an initial researched draft. |
 
 ## Topic Dependencies and Learning Relationships
 
