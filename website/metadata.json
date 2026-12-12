@@ -618,5 +618,41 @@
   "topic:14.10": {
     "title": "SEO Measurement, Experimentation, and Causal Evaluation | SEO-Playbook",
     "description": "Design SEO experiments and evaluate causal hypotheses using comparison groups, confounding factors, and appropriate evidence."
+  },
+  "domain:15": {
+    "title": "Advanced SEO | SEO-Playbook",
+    "description": "Explore advanced SEO strategy, architecture integration, enterprise operating models, portfolio investment, programmatic SEO, automation, systemic risk, and change governance."
+  },
+  "topic:15.1": {
+    "title": "Advanced SEO Strategy and Cross-Disciplinary Planning | SEO-Playbook",
+    "description": "Understand advanced SEO strategy through systemic dependencies, strategic trade-offs, and coordination across SEO disciplines."
+  },
+  "topic:15.2": {
+    "title": "Cross-Disciplinary SEO Architecture and Systems Integration | SEO-Playbook",
+    "description": "Integrate SEO requirements across website architecture, content systems, technical delivery, and organizational dependencies."
+  },
+  "topic:15.3": {
+    "title": "Enterprise SEO Operating Models and Organizational Governance | SEO-Playbook",
+    "description": "Develop enterprise SEO operating models around ownership, cross-functional coordination, governance, and scalable execution."
+  },
+  "topic:15.4": {
+    "title": "Enterprise SEO Portfolio Management and Investment Prioritization | SEO-Playbook",
+    "description": "Prioritize SEO portfolio investments using opportunity, costs, dependencies, risk, and evidence of expected value."
+  },
+  "topic:15.5": {
+    "title": "Programmatic SEO Systems Architecture and Scalable Implementation | SEO-Playbook",
+    "description": "Evaluate programmatic SEO through scalable page generation, distinct information needs, quality controls, and publication eligibility."
+  },
+  "topic:15.6": {
+    "title": "SEO Systems Integration, Workflow Automation, and Operational Scalability | SEO-Playbook",
+    "description": "Design SEO workflow automation around repeatable tasks, validation, human oversight, and operational reliability."
+  },
+  "topic:15.7": {
+    "title": "Enterprise SEO Risk Management and Operational Resilience | SEO-Playbook",
+    "description": "Identify systemic SEO risks, dependencies, failure modes, and appropriate prevention and mitigation strategies."
+  },
+  "topic:15.8": {
+    "title": "Enterprise SEO Change Management and Implementation Governance | SEO-Playbook",
+    "description": "Manage SEO changes through governance, impact assessment, controlled releases, verification, and rollback planning."
   }
 }
