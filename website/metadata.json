@@ -134,5 +134,57 @@
   "topic:03.13": {
     "title": "Ranking Updates and System Evolution | SEO-Playbook",
     "description": "Understand how ranking systems change, how updates are tested and rolled out, and how to interpret volatility without assuming causation."
+  },
+  "domain:04": {
+    "title": "Information Retrieval | SEO-Playbook",
+    "description": "Study information retrieval theory, document representation, classical and neural retrieval models, and formal relevance evaluation."
+  },
+  "topic:04.1": {
+    "title": "Introduction to Information Retrieval | SEO-Playbook",
+    "description": "Understand information needs, queries, documents, relevance, and the distinction between retrieval and ranking."
+  },
+  "topic:04.2": {
+    "title": "Information Representation & Document Modeling | SEO-Playbook",
+    "description": "Explore document and passage representations, fields, metadata, and retrievable information units."
+  },
+  "topic:04.3": {
+    "title": "Text Processing & Term Representation | SEO-Playbook",
+    "description": "Learn how tokenization, normalization, and term selection prepare text for retrieval."
+  },
+  "topic:04.4": {
+    "title": "Information Retrieval Indexing & Data Structures | SEO-Playbook",
+    "description": "Understand inverted indexes, dictionaries, postings, positional data, construction, and compression."
+  },
+  "topic:04.5": {
+    "title": "Boolean Retrieval Model | SEO-Playbook",
+    "description": "Explore Boolean query evaluation, postings operations, exact matching, and set-based retrieval limitations."
+  },
+  "topic:04.6": {
+    "title": "Vector Space Model & Term Weighting | SEO-Playbook",
+    "description": "Learn vector-space representations, TF-IDF weighting, similarity functions, and ranked retrieval."
+  },
+  "topic:04.7": {
+    "title": "Probabilistic Information Retrieval Models | SEO-Playbook",
+    "description": "Understand probabilistic relevance estimation, the Binary Independence Model, and BM25."
+  },
+  "topic:04.8": {
+    "title": "Relevance Feedback & Query Expansion | SEO-Playbook",
+    "description": "Explore relevance feedback, Rocchio, pseudo-relevance feedback, and query expansion methods."
+  },
+  "topic:04.9": {
+    "title": "Semantic & Neural Information Retrieval | SEO-Playbook",
+    "description": "Learn semantic matching, embeddings, dense and sparse neural retrieval, and encoder architecture trade-offs."
+  },
+  "topic:04.10": {
+    "title": "Hybrid & Advanced Retrieval Methods | SEO-Playbook",
+    "description": "Explore hybrid retrieval, candidate merging, reciprocal rank fusion, and multi-stage effectiveness and efficiency trade-offs."
+  },
+  "topic:04.11": {
+    "title": "Relevance Assessment & Evaluation Frameworks | SEO-Playbook",
+    "description": "Understand relevance judgments, assessors, test collections, pooling, and evaluation design limitations."
+  },
+  "topic:04.12": {
+    "title": "Information Retrieval Evaluation Metrics | SEO-Playbook",
+    "description": "Learn how precision, recall, MAP, MRR, nDCG, and other IR metrics are defined and interpreted."
   }
 }
