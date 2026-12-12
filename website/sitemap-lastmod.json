@@ -592,5 +592,65 @@
     "date": "2026-11-22",
     "fingerprint": "2df8f1a6742aa23bd4affbbdea6846df23de91c9778c86799448176bc95af26b",
     "reason": "Canonical publication navigation migration"
+  },
+  "topic:09.3": {
+    "commit": "ff808f7d669a1badbb363e0d551a14d9ac0bfce8",
+    "date": "2026-11-21",
+    "fingerprint": "144f7ae97dbc49f5f2d448bba235dd4d657ae5e6bd27603143b7bc7f6c9c6363",
+    "reason": "Published relationship modeling handoff"
+  },
+  "topic:09.8": {
+    "commit": "4c25dd17ce2cd6be4fa7134abbf45f6e4bc38e68",
+    "date": "2026-11-21",
+    "fingerprint": "40be86a6cf5e015923fea3c04c16a2aa362330dbf1125036ca3bb0a1edd4c4a2",
+    "reason": "Semantic governance integration"
+  },
+  "topic:10.1": {
+    "commit": "c33afc9bbc50290e3f95700e147ca17b03e6fbe0",
+    "date": "2026-11-24",
+    "fingerprint": "d2f0675ed7fbef02dfb187d56622b1a32691c5fd660abcb9374d4189f218ea72",
+    "reason": "Crawl budget scope clarification"
+  },
+  "topic:10.2": {
+    "commit": "65900f1a31a83b735495773e6edeafc29e5037d3",
+    "date": "2026-11-25",
+    "fingerprint": "0f1afdda627d8b320fadcfc24f15b068c8739dfb5629b9a96328f7af7a400a91",
+    "reason": "Technical path handling revision"
+  },
+  "topic:10.3": {
+    "commit": "65900f1a31a83b735495773e6edeafc29e5037d3",
+    "date": "2026-11-25",
+    "fingerprint": "0245f4d0ccfff3ec585633db894ac794153546b99ffaf972e8b6ee71f5ac819c",
+    "reason": "Crawl management scope revision"
+  },
+  "topic:10.5": {
+    "commit": "b70c3b1dfe67c611a89803c95d988460f8819232",
+    "date": "2026-11-23",
+    "fingerprint": "5a2b8737c653071a1dd3cdf2c8dbb14c683229ca4e93360be80661ba26ed5228",
+    "reason": "Sitemap protocol and directory scope correction"
+  },
+  "topic:10.6": {
+    "commit": "21e3d92424fad276ce4f7e88fef561afca30300b",
+    "date": "2026-11-23",
+    "fingerprint": "4d65d431c9ace8c936b0b56634105df7c28b3959f2de34479733aedee9ad3023",
+    "reason": "Extensive indexability and canonicalization revision"
+  },
+  "topic:10.7": {
+    "commit": "65900f1a31a83b735495773e6edeafc29e5037d3",
+    "date": "2026-11-25",
+    "fingerprint": "60a43887a5d02bf052a37f0a2d9391adca332e14666cd1d3fe3a34b6c6497f7d",
+    "reason": "URL migration maintenance handoff"
+  },
+  "topic:10.11": {
+    "commit": "65900f1a31a83b735495773e6edeafc29e5037d3",
+    "date": "2026-11-25",
+    "fingerprint": "26bfe6313e21aafd05f0f3657ca25d07c2b5fcade8ff477083778eb4132572ea",
+    "reason": "Structured data ownership clarification"
+  },
+  "topic:10.12": {
+    "commit": "1f4edb33394a42684f8ba6e18ecf45c89c84ac8b",
+    "date": "2026-12-01",
+    "fingerprint": "c4ccdacff7b500e2894fb20573a52021a980a3b4aae2234cbf1685dbf0971ee5",
+    "reason": "Operational telemetry integration"
   }
 }
