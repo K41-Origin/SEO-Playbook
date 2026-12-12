@@ -130,5 +130,203 @@
     "date": "2026-11-15",
     "fingerprint": "cee498b5f744232b5833b7a221daf8f9ec357557ab963c75b28230b52908c70d",
     "reason": "Substantive correction: IR textbook attribution and evaluation scope; later access-date edits excluded."
+  },
+  "topic:02.2": {
+    "commit": "b30666989011a0287515cc2e4d82973c5477cc41",
+    "date": "2026-11-21",
+    "fingerprint": "5dc3378f3de77042545e72ac14b5f3f81aad9d004ebefc3ee4f080721c984815",
+    "reason": "Contextual navigation"
+  },
+  "topic:02.5": {
+    "commit": "29213fd511ec1472fbc93a22ddc3cc25c4ef7e46",
+    "date": "2026-11-17",
+    "fingerprint": "deb80df1043bf1384092b96627d99fdaba9be336dac1fccdc828fe0522919d9d",
+    "reason": "Contextual navigation"
+  },
+  "topic:02.6": {
+    "commit": "0ee6ca68dcd9953b7c80c60da25ef3f9ff72e419",
+    "date": "2026-11-17",
+    "fingerprint": "da08e795f8fc488803598e9cbfedc2bf8209be70bbb95e00bf260f1cd64ec9bc",
+    "reason": "Contextual navigation"
+  },
+  "topic:02.7": {
+    "commit": "30e275159f84b56b4b87461b2cad3dea6b67a965",
+    "date": "2026-11-23",
+    "fingerprint": "4da7f82519862c68b8ac5562b00a08287b8f17e425df26d64367c282fb35f5bc",
+    "reason": "Correct Bing semantic matching interpretation"
+  },
+  "topic:02.8": {
+    "commit": "bc6d25fcacff7eeb68df72ea317a7e7bc35410b6",
+    "date": "2026-11-19",
+    "fingerprint": "6e56f14fb4eb41049474c72f72241898936f91dc726cc9bc4c660c223976a16c",
+    "reason": "Distinguish neural ranking and retrieval"
+  },
+  "domain:02": {
+    "commit": "22d4f204e7908d14c2455496045792a14bd13596",
+    "date": "2026-11-14",
+    "fingerprint": "1333561b3d8d95f7ff0243267490bf207c12a4656a181a80e16f3db430251136",
+    "reason": "Explicit ranking stage in pipeline"
+  },
+  "topic:03.1": {
+    "commit": "57e63b0ab29a00ec33a5f9830984c0176a4b317e",
+    "date": "2026-11-15",
+    "fingerprint": "7c5efaccb0ba43dc9dbd844c4accdd288405b027ca77f2186fdb1a447f2a3acf",
+    "reason": "Ranking lifecycle navigation"
+  },
+  "topic:03.2": {
+    "commit": "c5d3d4ddf6b38aa90f536183d1c617c920333700",
+    "date": "2026-11-17",
+    "fingerprint": "1382d816b977dcf8996c2b2469a1dc1f5980de13ab19d29585ff9c7df20b520b",
+    "reason": "Retrieval fusion versus ranking stages"
+  },
+  "topic:03.3": {
+    "commit": "1139b2294be13e4f810d624a5a16cdcfe1c6d9f5",
+    "date": "2026-11-15",
+    "fingerprint": "4bd6c11b3f76a6765ba4a81032377ef85b6dd5cbb49e86be1f422b73458cf746",
+    "reason": "Ranking inputs versus evaluation metrics"
+  },
+  "topic:03.4": {
+    "commit": "4840547b5f999abdb2a7aebb0c6e2c0f46cb6c5d",
+    "date": "2026-11-19",
+    "fingerprint": "f79b1b58bdd5fe709f90c17872c2eb6bd76becee5c40387cb6fd660cf34a7903",
+    "reason": "Page relevance implementation boundary"
+  },
+  "topic:03.5": {
+    "commit": "b42c0104c6da2e6c904005bc05c5c0bd4b9cc9f2",
+    "date": "2026-11-24",
+    "fingerprint": "2b80685164061b04aa231af4aa9e16cac1f0659f62aa31b13eb8a1e5de52bce2",
+    "reason": "Backlink evaluation ownership"
+  },
+  "topic:03.6": {
+    "commit": "e9976f105b9460ec1b5a1bbc2874fa3d4e908c77",
+    "date": "2026-11-19",
+    "fingerprint": "87ff16e09da7449b47507e12a54765432ff0d630a07215ec529ec7966671c8d8",
+    "reason": "Editorial review and revision boundaries"
+  },
+  "topic:03.7": {
+    "commit": "b42c0104c6da2e6c904005bc05c5c0bd4b9cc9f2",
+    "date": "2026-11-24",
+    "fingerprint": "f6e29d4817f03a4e78bf460eba2c263518c083f02924f05a4cf14d2f9d5898f6",
+    "reason": "Policy compliance and remediation scope"
+  },
+  "topic:03.8": {
+    "commit": "430dbe2b815af740a54c60a7b092e914a967650b",
+    "date": "2026-11-14",
+    "fingerprint": "9070c74b38f274ddcac36e6f17256bf32b313f2bf586b31b9ec40f8531021e5a",
+    "reason": "Initial content publication"
+  },
+  "topic:03.9": {
+    "commit": "0523dabdf6c11f4b69f1a3ab584a6a86d21df1e8",
+    "date": "2026-11-15",
+    "fingerprint": "8be316a28a8f4fac259cc00e58786ae77246b24459c720fe775e0a762fee0f86",
+    "reason": "Google personalization controls revision"
+  },
+  "topic:03.10": {
+    "commit": "32cf4311cf79e8424d776a305d6551b69aa149d1",
+    "date": "2026-11-15",
+    "fingerprint": "f82ade72c8f6f0851ed21465d46c7d8a600339c93f23cb4e2d5514e6e1d01970",
+    "reason": "Local ranking terminology correction"
+  },
+  "topic:03.11": {
+    "commit": "bd1605fd3de0a0c91740ca701d7261f14352244c",
+    "date": "2026-12-01",
+    "fingerprint": "d219ef6782e0e8c0113ddbdac0cc3c1e440c8d0c265419cc4cdc13764bb6f108",
+    "reason": "AI search evolution relationship"
+  },
+  "topic:03.12": {
+    "commit": "5957339544b2622e65631d0a375c280d18498dd6",
+    "date": "2026-11-19",
+    "fingerprint": "3971e3dfbedd565790df005b6c5b120ce29029828e132f3a01955112729cb5da",
+    "reason": "Evaluation methodology boundary"
+  },
+  "topic:03.13": {
+    "commit": "b1bfca9b2e3441b5fe42cc49ac215c091b9dac2e",
+    "date": "2026-12-01",
+    "fingerprint": "f56c95d85bf631c3da2b367d1cd70be0cdb7b6c09c12bf05441eec4493001ec2",
+    "reason": "Search paradigm evolution boundary"
+  },
+  "domain:03": {
+    "commit": "5814fd57c494a2d7371518470dabab48a1413bf0",
+    "date": "2026-11-19",
+    "fingerprint": "dceefca5adc66d069d78d0dc814089dd86c09d4cf8795e2a398886fa7977551b",
+    "reason": "Neural ranking ownership"
+  },
+  "topic:04.1": {
+    "commit": "17350dbd14694116e7547ab4e3f257dce0d3eec1",
+    "date": "2026-12-01",
+    "fingerprint": "96c49df02cdf011ce8feaaf1ceab4c2ea892ef4b15fb5b24d877a515d0f8905e",
+    "reason": "AI discovery context"
+  },
+  "topic:04.2": {
+    "commit": "f755fd50a0fc742e57e38a60b5bf5ff00a36ff6f",
+    "date": "2026-11-17",
+    "fingerprint": "03ee777531052f2410e83c20b77beed83ef91f664b080a87c67697ae8182fef6",
+    "reason": "Multimodal representation revision"
+  },
+  "topic:04.3": {
+    "commit": "d60461dd1a5eb30dd205fb8d4bcab3b3025a98d6",
+    "date": "2026-11-17",
+    "fingerprint": "cae9c3e651dfb4820f5a553efdb7a8bcb076e90c00e5de1c5d21836e7303a54c",
+    "reason": "Published indexing topic integration"
+  },
+  "topic:04.4": {
+    "commit": "c6b4c7f83a3ae9dc541f217e9df38011189ba8c3",
+    "date": "2026-11-17",
+    "fingerprint": "a06fd9a9adfbc395895745cc2cd3fb20e356befc156a6e0430cee442ad542a1e",
+    "reason": "Finite state dictionary clarification"
+  },
+  "topic:04.5": {
+    "commit": "3c2c583c97ec0785e88ad82dc875cfded7d6eebc",
+    "date": "2026-11-17",
+    "fingerprint": "20ae1a8633f492112d452b806e4f1bdc43deb65dec60c60e7ecd29a93fa489bd",
+    "reason": "Published ranked retrieval integration"
+  },
+  "topic:04.6": {
+    "commit": "a196d9268861981fcc2febad52cc9d1934a7d7bb",
+    "date": "2026-11-17",
+    "fingerprint": "400d622c6dc7b0f2881a1d66b11d5d60727699a94d5241ab9434a169fce495f6",
+    "reason": "Dense representation relationship"
+  },
+  "topic:04.7": {
+    "commit": "98f12ff90888325777c4e27ff2f93c776a6c1627",
+    "date": "2026-11-17",
+    "fingerprint": "173f86b0e49311e01103f37b6793e2e9c953e6f821131ac0dd4f41c6b6e7e5cb",
+    "reason": "PRP independence assumption"
+  },
+  "topic:04.8": {
+    "commit": "1d9ff65f3ecca528cf10098750424c135d39fc5e",
+    "date": "2026-11-19",
+    "fingerprint": "11f7b5a063c98bd2b71ebd723d62bedc7b349777659e6d4fd404b3bbb05c876b",
+    "reason": "Keyword expansion ownership boundary"
+  },
+  "topic:04.9": {
+    "commit": "c884afe2437917a8432a99ac7bbfeb5b0fc995ec",
+    "date": "2026-12-01",
+    "fingerprint": "e14b8000e37e7c77f656611d8a22730e165ffdfb0688b682efccb9094e671cb6",
+    "reason": "Retrieval and synthesis relationship"
+  },
+  "topic:04.10": {
+    "commit": "c884afe2437917a8432a99ac7bbfeb5b0fc995ec",
+    "date": "2026-12-01",
+    "fingerprint": "4baf979e9e30af35b9ca787d4562dc0fcfb399cb57d4e7069af7b2673e122f30",
+    "reason": "Retrieval and synthesis relationship"
+  },
+  "topic:04.11": {
+    "commit": "4fc184b2b7acc0d23948125f244cf27eca109f43",
+    "date": "2026-11-19",
+    "fingerprint": "be344785d876c524c73e1414ea6abf9d6fce00e368275446c7fcbd9bf0eecbe5",
+    "reason": "TREC judgment scale correction"
+  },
+  "topic:04.12": {
+    "commit": "7484d400c81bd3004fa38394fa17d1d079ee8153",
+    "date": "2026-11-17",
+    "fingerprint": "0a4cb57299e66522de4429105670123b0d0e4a7e812cdbb857f0ba721352f01d",
+    "reason": "nDCG worked example correction"
+  },
+  "domain:04": {
+    "commit": "6c770d9361a2c6b8233047e464f6ebef592040ba",
+    "date": "2026-11-17",
+    "fingerprint": "c538cd4f2e52cd33b1c0416da5d185115fe5adbcc9bc1f8314f36c1c2936a14c",
+    "reason": "Completed topic inventory and evaluation scope"
   }
 }
