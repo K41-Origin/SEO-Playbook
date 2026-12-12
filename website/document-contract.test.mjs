@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {load} from 'cheerio';
+import {documentContract,utilityContract,normalize,graphEvidence} from './lib/document-contract.mjs';
+const origin='https://example.invalid',base='',r={id:'root',route:'',type:'root',title:'SEO-Playbook'},home=origin+'/';
+const graph={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':home+'#website',url:home,name:r.title,inLanguage:'en'},{'@type':'CollectionPage','@id':home+'#page',url:home,name:r.title,inLanguage:'en',isPartOf:{'@id':home+'#website'}}]};
+const html=(extra='',g=graph)=>load('<html><head><link rel="canonical" href="'+home+'">'+extra+'<script type="application/ld+json">'+JSON.stringify(g)+'</script></head><body><main><h1>SEO-Playbook</h1></main></body></html>');
+const check=$=>documentContract($,r,[r],origin,base).issues;
+test('valid graph and canonical',()=>assert.deepEqual(check(html()),[]));
+test('duplicate canonical and restrictive directives',()=>{assert.ok(check(html('<link rel="alternate CANONICAL" href="'+home+'">')).includes('canonical-contract'));for(const content of ['NOINDEX','none','index, nofollow'])assert.ok(check(html('<meta name="Googlebot" content="'+content+'">')).includes('knowledge-directive-contract'));});
+test('reject graph reference drift and unsupported claims',()=>{let g=structuredClone(graph);g['@graph'][1].isPartOf['@id']='wrong';assert.ok(check(html('',g)).includes('schema-contract'));g=structuredClone(graph);g['@graph'][1].author='unknown';assert.ok(check(html('',g)).includes('schema-contract'));});
+test('normalization and utility exclusions',()=>{assert.deepEqual(normalize({b:1,a:2}),{a:2,b:1});assert.ok(utilityContract(load('<head><meta name="robots" content="noindex"></head>')));assert.ok(!utilityContract(load('<head><meta name="robots" content="noindex"><link rel="canonical" href="/"></head>')));});
+test('graph evidence excludes self edges and retains unreachable nodes',()=>{const t={id:'topic:01.1',route:'a/'},urls=new Map([['/',r],['/a/',t]]);const g=graphEvidence([r,t],urls,new Map([['/',new Set(['/'])]]),new Map([['/',0]]),1);assert.equal(g.uniqueNonSelfEdges,0);assert.equal(g.nodes[1].depth,null);});
