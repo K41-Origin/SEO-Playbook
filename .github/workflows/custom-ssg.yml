@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
-      - run: node --test metadata.test.mjs identity.test.mjs sitemap.test.mjs document-contract.test.mjs live-observation.test.mjs rendering-assurance.test.mjs
+      - run: node --test metadata.test.mjs identity.test.mjs sitemap.test.mjs document-contract.test.mjs live-observation.test.mjs rendering-assurance.test.mjs schema-assurance.test.mjs
       - name: Prevent identity and route regression
         if: github.event_name == 'pull_request'
         env:
@@ -46,6 +46,7 @@ jobs:
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: |
           mkdir -p evidence
+          schema_status=0
           for variant in pages portable repeat; do
             export BASE=/SEO-Playbook ORIGIN=https://k41-origin.github.io
             if [ "$variant" = portable ]; then export BASE="" ORIGIN=https://example.invalid; fi
@@ -54,10 +55,10 @@ jobs:
             npm run build
             node validate.mjs custom "$variant"
             if [ "$variant" = pages ]; then
-              schema_status=0
               node assure-schema.mjs || schema_status=$?
-              cp schema-assurance.json schema-vocabulary.jsonld evidence/
-              test "$schema_status" -eq 0
+              for file in schema-assurance.json schema-vocabulary.jsonld; do
+                if [ -f "$file" ]; then cp "$file" evidence/; fi
+              done
             fi
             if [ "$variant" = pages ]; then
               status=0
@@ -70,6 +71,7 @@ jobs:
             cp sitemap-evidence.json "evidence/$variant-sitemap.json"
             cp sitemap-provenance-evidence.json "evidence/$variant-provenance.json"
           done
+          test "$schema_status" -eq 0
           node --input-type=module -e 'import fs from "node:fs";const r=["pages","portable","repeat"].map(v=>JSON.parse(fs.readFileSync("evidence/"+v+".json")));if(r.some(x=>Object.keys(x.counts).length)||r[0].checks.semanticDigest!==r[2].checks.semanticDigest||JSON.stringify(r[0].checks.graph)!==JSON.stringify(r[2].checks.graph)||JSON.stringify(r[0].checks.sitemapDocument)!==JSON.stringify(r[2].checks.sitemapDocument))process.exit(1)'
       - uses: actions/upload-artifact@v4
         if: always()
