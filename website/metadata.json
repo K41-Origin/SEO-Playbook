@@ -186,5 +186,45 @@
   "topic:04.12": {
     "title": "Information Retrieval Evaluation Metrics | SEO-Playbook",
     "description": "Learn how precision, recall, MAP, MRR, nDCG, and other IR metrics are defined and interpreted."
+  },
+  "domain:05": {
+    "title": "Keyword & Search Intent | SEO-Playbook",
+    "description": "Explore evidence-led keyword research, audience language, search intent, query grouping, opportunity assessment, and keyword-to-page mapping."
+  },
+  "topic:05.1": {
+    "title": "Introduction to Keyword Research | SEO-Playbook",
+    "description": "Understand keyword research objectives, workflows, outputs, and the distinction between queries, topics, and information needs."
+  },
+  "topic:05.2": {
+    "title": "Seed Keyword & Audience-Language Discovery | SEO-Playbook",
+    "description": "Discover seed keywords using audience needs, customer language, and first-party evidence while preserving source context."
+  },
+  "topic:05.3": {
+    "title": "Keyword Expansion & Query Variations | SEO-Playbook",
+    "description": "Expand seed keywords into meaningful query variants, questions, attributes, and locale-specific formulations."
+  },
+  "topic:05.4": {
+    "title": "Keyword Data Sources & Metrics | SEO-Playbook",
+    "description": "Compare keyword data sources and interpret search volume, impressions, CTR, CPC, difficulty, and their limitations."
+  },
+  "topic:05.5": {
+    "title": "Search Intent Concepts & Taxonomies | SEO-Playbook",
+    "description": "Understand search intent taxonomies, mixed and ambiguous intent, and confidence-based classification."
+  },
+  "topic:05.6": {
+    "title": "SERP-Based Intent Analysis & Validation | SEO-Playbook",
+    "description": "Learn to validate search intent hypotheses through SERP observation, result types, page formats, and context."
+  },
+  "topic:05.7": {
+    "title": "Keyword Clustering & Query Grouping | SEO-Playbook",
+    "description": "Explore query grouping using intent, SERP overlap, lexical similarity, and meaningful cluster boundaries."
+  },
+  "topic:05.8": {
+    "title": "Keyword Opportunity & Prioritization | SEO-Playbook",
+    "description": "Assess keyword opportunities using strategic relevance, demand evidence, feasibility, effort, and uncertainty."
+  },
+  "topic:05.9": {
+    "title": "Keyword-to-Page Mapping & Research Deliverables | SEO-Playbook",
+    "description": "Map query clusters to suitable pages, resolve mapping conflicts, and prepare evidence-backed research deliverables."
   }
 }
