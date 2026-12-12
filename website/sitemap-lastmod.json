@@ -652,5 +652,95 @@
     "date": "2026-12-01",
     "fingerprint": "c4ccdacff7b500e2894fb20573a52021a980a3b4aae2234cbf1685dbf0971ee5",
     "reason": "Operational telemetry integration"
+  },
+  "topic:09.1": {
+    "commit": "c3da743d9d35bebb7d796a47f43b15c0de8e0737",
+    "date": "2026-11-19",
+    "fingerprint": "a98aa17725d63e339b7ec49979d0acd069a527f33433a3e52bd5327c179e2f66",
+    "reason": "Initial publication"
+  },
+  "topic:09.2": {
+    "commit": "237f419dfa8d8064ac696bc23ca9156669a6eb96",
+    "date": "2026-11-19",
+    "fingerprint": "2aed2ce6dd25011f1ec1f835c84368bed1217cea1e78547577bf677f0f878b72",
+    "reason": "Initial publication"
+  },
+  "topic:09.4": {
+    "commit": "a4d5957cd3a324a89e0587529e7b1428f6dfe2f4",
+    "date": "2026-11-25",
+    "fingerprint": "50a9ba4cd9381af55892a7a8cc89fa2eb6ff632554b989e2315ce2813157aa6a",
+    "reason": "Published internal linking ownership handoff"
+  },
+  "topic:09.5": {
+    "commit": "8efdffc50f7d5786400ac37cbfac956f7629316d",
+    "date": "2026-11-21",
+    "fingerprint": "224a0f05c52d8410d937d4123227051173346a22d14774e937dae21033b9b554",
+    "reason": "Initial publication"
+  },
+  "topic:09.6": {
+    "commit": "c44b666e0e2d67a22cce19a9b147550b882fd186",
+    "date": "2026-11-21",
+    "fingerprint": "e9c204e3dab7e30d20d89d52c10538dfa6333be0192f09561526a8024b8d42d9",
+    "reason": "Initial publication"
+  },
+  "topic:09.7": {
+    "commit": "82517222f67d9a7193c28c63b7bcb6146ceb28b5",
+    "date": "2026-11-21",
+    "fingerprint": "2a0e5cd9eecfa2d6cca0714f28a843b79a72465d1d3480c2d77a7b3543cbf6ff",
+    "reason": "Initial publication"
+  },
+  "topic:09.9": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "c96080114402afa649cdbda7cede3958c5f4ec49697281e24d992ed89059a7b6",
+    "reason": "Canonical English migration candidate"
+  },
+  "topic:09.10": {
+    "commit": "ca62e72b74791c44907eab9938176a050490a095",
+    "date": "2026-11-22",
+    "fingerprint": "91d4c7d85d75e985912a8db72134b7efb8f08c78a7404671dc09936171217c58",
+    "reason": "Canonical English migration candidate"
+  },
+  "domain:09": {
+    "commit": "f711f2e1bae262e1910c8b3cc3bc7e0466a6c8ba",
+    "date": "2026-11-23",
+    "fingerprint": "101495d7d800776ff7d66a14b030c90b623e016e464fd36efff80c369925e0b3",
+    "reason": "Technical SEO publication integration"
+  },
+  "topic:10.4": {
+    "commit": "425fb8273b1b8ad85e13dd08415ad6bbd3e667a6",
+    "date": "2026-11-24",
+    "fingerprint": "d581937bf13281966ded58369c347c39c848452b2836f94d9552de77de007335",
+    "reason": "Crawl and indexing directive boundary revision"
+  },
+  "topic:10.8": {
+    "commit": "1d2cdb5b726d700d58ebdf44377ab26878b1a9ba",
+    "date": "2026-11-24",
+    "fingerprint": "8edd16a6dae88f757a5d38ecf1d8594a391c907a7de24d5cde558f61afe3d500",
+    "reason": "Rendering canonical ownership revision"
+  },
+  "topic:10.9": {
+    "commit": "6dcfe5a2846ca26886e1c8729d3a36a5fae4bbeb",
+    "date": "2026-11-24",
+    "fingerprint": "2bddddbb6cded7acc24a0d27a289d33dec0565be72575eef65b40340f00d9eea",
+    "reason": "Mobile lazy loading validation revision"
+  },
+  "topic:10.10": {
+    "commit": "23f70c08230295ba0e446d415e3ba7e7868c69ce",
+    "date": "2026-11-23",
+    "fingerprint": "d23e0931039368451387f0c6c46426d770f2c870f8777d5b33ef0ab2d6c9542e",
+    "reason": "Expanded performance and Core Web Vitals guidance"
+  },
+  "topic:10.13": {
+    "commit": "65900f1a31a83b735495773e6edeafc29e5037d3",
+    "date": "2026-11-25",
+    "fingerprint": "c8f929c74a6af3f4c36c4cdba84a097a982d92279e303e00171916967945db49",
+    "reason": "Technical audit ownership revision"
+  },
+  "domain:10": {
+    "commit": "aa6bbfaf39fad78fb6d2036fc864ea75a1bedd78",
+    "date": "2026-11-23",
+    "fingerprint": "509238c4598671c7fd284b75b917784c281c016b37e49cb08856d68a0e6eb4ad",
+    "reason": "Canonical topic navigation integration"
   }
 }
