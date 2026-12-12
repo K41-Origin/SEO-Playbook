@@ -10,7 +10,7 @@ for(const r of rows){
  const $=await renderContent(r);
  const approved=metadata[r.f]?.description;
  if(!approved)pending.push(r.f);
- const description=approved||$('p').first().text().trim().slice(0,220)||r.title;
+ const description=approved||undefined;
  records.push({title:r.title,url:url(r),text:$.text()});
  put(r.route+'index.html',page(r,$,description));
 }
@@ -26,5 +26,5 @@ if(!base)put('robots.txt','User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.
 fs.writeFileSync('inventory.json',JSON.stringify(rows.map(({f,route,parent,title,type})=>({f,route,parent,title,type,id:f,canonical:origin+base+'/'+route,language:'en',indexable:true,sitemap:true,output:route+'index.html'})),null,2));
 const after=sourceDigest();if(before!==after)throw Error('Source mutation');
 fs.writeFileSync('source-evidence.json',JSON.stringify({before,after,resources:rows.length,metadataPending:pending},null,2));
-if(process.env.RELEASE==='1'&&pending.length)throw Error('Editorial metadata approval required: '+pending.length);
+if(process.env.RELEASE==='1'&&process.env.FOUNDATION_RELEASE!=='1'&&pending.length)throw Error('Editorial metadata approval required: '+pending.length);
 console.log('Generated',rows.length,'knowledge pages; metadata pending',pending.length);

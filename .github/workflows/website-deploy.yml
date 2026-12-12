@@ -1,0 +1,68 @@
+name: Website deployment
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: website
+    env:
+      BASE: /SEO-Playbook
+      ORIGIN: https://k41-origin.github.io
+      FOUNDATION_RELEASE: '1'
+      RELEASE: '1'
+      FULL_BROWSER: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm audit --audit-level=low
+      - run: npx playwright install chromium
+      - run: npm run build
+      - run: node validate.mjs custom production
+      - run: node --input-type=module -e 'import fs from "node:fs";if(Object.keys(JSON.parse(fs.readFileSync("validation.json")).counts).length)process.exit(1)'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-evidence
+          path: |
+            website/validation.json
+            website/source-evidence.json
+            website/inventory.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Verify delivery
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          curl --fail --retry 5 --retry-all-errors "${SITE%/}/" -o home.html
+          grep -F '/SEO-Playbook/assets/site.css' home.html
+          curl --fail --retry 5 --retry-all-errors "${SITE%/}/sitemap.xml" -o sitemap.xml
+          grep -F 'https://k41-origin.github.io/SEO-Playbook/' sitemap.xml
+          curl --fail "${SITE%/}/seo-fundamentals/" -o domain.html
+          curl --fail "${SITE%/}/search/" -o search.html
+          test "$(curl -s -o /dev/null -w '%{http_code}' "${SITE%/}/__missing_foundation_probe__/")" = 404

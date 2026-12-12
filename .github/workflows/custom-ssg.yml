@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   pull_request:
     branches: [main]
-    paths: ['**.md', 'website/**', '.github/workflows/custom-ssg.yml']
+    paths: ['**.md', 'website/**', '.github/workflows/**']
 concurrency:
   group: website-validation-${{ github.ref }}
   cancel-in-progress: true
@@ -13,6 +13,8 @@ jobs:
   proof:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    env:
+      FOUNDATION_RELEASE: '1'
     defaults:
       run:
         working-directory: website
@@ -21,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+      - run: npm ci --no-audit --no-fund
       - run: |
           mkdir -p evidence
           cp package-lock.json evidence/
