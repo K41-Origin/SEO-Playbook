@@ -9,12 +9,13 @@ const issues=[],types={},properties={},exceptions=[];
 const check=(graph,route)=>{const nodes=new Map(graph.filter(n=>n['@id']).map(n=>[n['@id'],n]));
 function visit(n){const t='schema:'+n['@type'];types[t]=(types[t]||0)+1;if(!list(map.get(t)?.['@type']).includes('rdfs:Class'))issues.push({route,type:t,error:'unknown type'});
 for(const [k,v] of Object.entries(n)){if(k.startsWith('@'))continue;const p=map.get('schema:'+k);properties[k]=(properties[k]||0)+1;if(!list(p?.['@type']).includes('rdf:Property')){issues.push({route,k,error:'unknown property'});continue}
-if(!list(p['schema:domainIncludes']).some(d=>isa(t,term(d))))issues.push({route,t,k,error:'domain mismatch'});
-for(const value of list(v)){const actual=typeof value==='string'?( /^https?:\/\//.test(value)?['schema:URL','schema:Text']:['schema:Text']):Number.isInteger(value)?['schema:Integer']:value?.['@type']?['schema:'+value['@type']]:value?.['@id']&&nodes.has(value['@id'])?['schema:'+nodes.get(value['@id'])['@type']]:[];
+const domainOK=list(p['schema:domainIncludes']).some(d=>isa(t,term(d)));
+if(!domainOK)issues.push({route,t,k,error:'domain mismatch'});
+for(const value of list(v)){const actual=typeof value==='string'?( httpURL(value)?['schema:URL','schema:Text']:['schema:Text']):Number.isInteger(value)?['schema:Integer']:value?.['@type']?['schema:'+value['@type']]:value?.['@id']&&nodes.has(value['@id'])?['schema:'+nodes.get(value['@id'])['@type']]:[];
 const ranges=list(p['schema:rangeIncludes']).map(term);
 const compatible=ranges.some(d=>actual.some(a=>isa(a,d)));
 if(!compatible){
- if(t==='schema:ListItem'&&k==='item'&&ranges.includes('schema:Thing')&&httpURL(value))exceptions.push({route,property:k,value,reason:'Google documented breadcrumb URL representation'});
+ if(domainOK&&t==='schema:ListItem'&&k==='item'&&ranges.includes('schema:Thing')&&httpURL(value))exceptions.push({route,property:k,value,reason:'Google documented breadcrumb URL representation'});
  else issues.push({route,t,k,error:'range mismatch',actual});
 }
 if(value?.['@type'])visit(value);
