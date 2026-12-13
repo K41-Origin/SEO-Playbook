@@ -1,6 +1,6 @@
 # Static publishing engine
 
-Node.js 22; run npm ci. Run npm run build from website/. Default origin and base target GitHub Pages project hosting. Set ORIGIN and BASE for portable builds. Generated dist is not source; inventory and evidence stay outside dist.
+Node.js 22; run npm ci, then npx playwright install chromium (with OS dependencies where required). Run npm run build from website/. Default origin and base target GitHub Pages project hosting. Set ORIGIN and BASE for portable builds. Generated dist is not source; inventory and evidence stay outside dist.
 
 The existing public Markdown is canonical. The generator discovers the current published domains 01–16; domain 17 requires explicit publication review. Candidate routes are not a final migration contract. Metadata entries are keyed by stable public resource IDs. Every knowledge resource requires a nonblank reviewed description; no preview exemption remains. Deployment uses the existing manually dispatched workflow after release acceptance.
 
@@ -16,3 +16,6 @@ The stable sitemap.xml index references a core partition (root and domain hubs) 
 History assessment enumerates source-path commit candidates for every resource (including renames where Git detects them). These are not certified substantive dates. Review actual changes before certifying a registry record; the build checks commit/date membership, identity and fingerprint. Source fingerprints exclude deployment origin and rendered template changes; Markdown edits may conservatively invalidate a date. Full Git history is required for release and CI. Origin robots observations are recorded without changing shared-origin policy.
 
 Certification requires a nonempty public-safe evidence reference, current sourceHead and metadataHead (null only if no metadata history), substantive materiality, and explicit laterChangesReviewed and effectiveMetadataReviewed attestations. The gate validates attestations and history bindings, not human semantic judgment. Candidates and stale records omit lastmod; invalid certification fails the build. No content or metadata rewrite is required. Index lastmod remains omitted.
+
+### Social previews
+Knowledge pages reuse the existing public title, description, canonical identity and stable resource ID for Open Graph and X/Twitter-compatible metadata. A neutral, text-only 1200×630 PNG per resource is generated locally using the existing Chromium toolchain, without fetching remote assets or modifying the knowledge body. The same card path works in portable builds; absolute metadata URLs follow ORIGIN and BASE. Utility pages omit social metadata. No account handles, author, publisher organization, logo, favicon, or dates are inferred. Card rendering and file validation are build-time only; images are not loaded by the normal page body. Actual platform preview behavior requires separate post-release verification. The existing release workflow remains manual.

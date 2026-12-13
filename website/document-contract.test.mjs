@@ -45,3 +45,61 @@ test('link context retains table question and anchor vicinity in long paragraphs
  assert.ok(paragraph.context.includes('the mechanism'));
  assert.ok(paragraph.context.length<=320);
 });
+
+import {observePageElements,summarizePageElements} from './lib/page-element-evidence.mjs';
+const fixtureMetadata={title:'Example | SEO-Playbook',description:'A precise description'};
+const fixtureResource={id:'topic:01.1',f:'01/example.md',type:'topic',title:'Example'};
+const fixtureElements=(head,main)=>load('<html lang="en"><head>'+head+'</head><body><main>'+main+'</main></body></html>');
+const validHead='<title>Example | SEO-Playbook</title><meta name="description" content="A precise description">';
+test('page element evidence checks expected metadata and preserves content outline',()=>{
+ const e=observePageElements(fixtureElements(validHead,'<h1>Example</h1><h2 id="a">Section</h2><h3 id="b">Detail</h3><svg><title>Accessible icon</title></svg>'),fixtureResource,fixtureMetadata);
+ assert.deepEqual(e.failures,[]);assert.deepEqual(e.observations,[]);assert.equal(e.observed.headings.length,3);
+});
+test('page element contract detects duplicate title, wrong description and duplicate description',()=>{
+ for(const head of [validHead+'<title>Another</title>',validHead.replace('A precise description','Wrong'),validHead+'<meta name="DESCRIPTION" content="A precise description">']){
+  assert.ok(observePageElements(fixtureElements(head,'<h1>Example</h1>'),fixtureResource,fixtureMetadata).failures.length);
+ }
+});
+test('heading and image diagnostics do not impose editorial meaning or automatic hierarchy correction',()=>{
+ const e=observePageElements(fixtureElements(validHead,'<h1>Example</h1><h3 id="skip">Jump</h3><h2></h2><img src="a.png" alt=""><a href="/"><img src="b.png" alt=""></a>'),fixtureResource,fixtureMetadata);
+ assert.deepEqual(e.failures,[]);
+ assert.deepEqual(e.observations.map(x=>x.type),['heading-level-skip','empty-heading','heading-id-missing','linked-image-empty-alt-review']);
+});
+test('TOC matches real sections and excludes navigation heading',()=>{
+ const body='<h1>Example</h1><nav class="toc"><a href="#a">A</a><a href="#b">B</a><a href="#c">C</a><a href="#d">D</a></nav><h2 id="a">A</h2><h3 id="b">B</h3><h2 id="c">C</h2><h2 id="d">D</h2><nav><h2>Explore</h2></nav>';
+ assert.deepEqual(observePageElements(fixtureElements(validHead,body),fixtureResource,fixtureMetadata).failures,[]);
+ assert.ok(observePageElements(fixtureElements(validHead,body.replace('href="#b"','href="#wrong"')),fixtureResource,fixtureMetadata).failures.includes('toc-outline-contract'));
+});
+test('normalized duplicates retain distinct source IDs',()=>{
+ const a=observePageElements(fixtureElements(validHead,'<h1>Example</h1>'),fixtureResource,fixtureMetadata);
+ const b=structuredClone(a);b.id='topic:01.2';b.observed.title=' EXAMPLE  | SEO-Playbook ';b.observed.description='a precise DESCRIPTION';
+ const s=summarizePageElements([a,b]).summary;assert.deepEqual(s.duplicateTitles[0].ids,[a.id,b.id]);assert.deepEqual(s.duplicateDescriptions[0].ids,[a.id,b.id]);
+});
+
+import {socialModel,renderSocialHead,inspectHead,inspectCard,cardPath} from './lib/social-head.mjs';
+const socialFixture={id:'topic:01.1',type:'topic',route:'example/',title:'Example & Details'};
+const socialMetadata={title:'Example & Details | SEO-Playbook',description:'An accurate page description'};
+const socialHeader='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">';
+const socialHtml=(fragment)=>load('<html prefix="og: https://ogp.me/ns#"><head>'+socialHeader+fragment+'</head><body></body></html>');
+test('social head reuses exact public metadata, canonical and shared card URL across protocols',()=>{
+ const model=socialModel(socialFixture,socialMetadata,'https://example.invalid','/project');
+ assert.equal(model.og['og:url'],'https://example.invalid/project/example/');
+ assert.equal(model.og['og:image'],'https://example.invalid/project/assets/social/topic-01.1.png');
+ assert.equal(model.twitter['twitter:image'],model.og['og:image']);
+ assert.equal(model.og['og:title'],socialMetadata.title);
+ assert.deepEqual(inspectHead(socialHtml(renderSocialHead(model)),model).failures,[]);
+ assert.equal(socialModel(socialFixture,socialMetadata,'https://example.invalid','').cardPath,model.cardPath);
+ assert.equal(model.og['og:type'],'website');
+ assert.ok(!Object.hasOwn(model.twitter,'twitter:site'));
+});
+test('social head rejects wrong URL, duplicate tag, unknown account and utility leakage',()=>{
+ const model=socialModel(socialFixture,socialMetadata,origin,base),markup=renderSocialHead(model);
+ for(const bad of [markup.replace('https://example.invalid/example/','https://other.invalid/'),markup+'<meta property="og:title" content="Example">',markup+'<meta name="twitter:site" content="@unverified">',markup.replace('property="og:title"','name="og:title"')])assert.ok(inspectHead(socialHtml(bad),model).failures.length);
+ assert.ok(inspectHead(socialHtml(markup)).failures.length);
+ assert.deepEqual(inspectHead(socialHtml('')).failures,[]);
+});
+test('card paths reject private or unsafe IDs and PNG dimensions are checked',()=>{
+ assert.throws(()=>cardPath({id:'../private'}));assert.throws(()=>inspectCard(Buffer.from('not png')));
+ const header=Buffer.alloc(33);Buffer.from([137,80,78,71,13,10,26,10]).copy(header);header.writeUInt32BE(13,8);header.write('IHDR',12);header.writeUInt32BE(1200,16);header.writeUInt32BE(630,20);
+ assert.equal(inspectCard(header).width,1200);header.writeUInt32BE(1,20);assert.throws(()=>inspectCard(header));
+});
