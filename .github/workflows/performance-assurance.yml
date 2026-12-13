@@ -29,9 +29,10 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run browser:install -- --with-deps
       - run: npm run build
+      - run: npm run toolchain:evidence
       - run: |
           node lib/release-contract.mjs create
-          tar -cf performance-candidate.tar dist inventory.json release-manifest.json
+          tar -cf performance-candidate.tar dist inventory.json release-manifest.json toolchain-evidence.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: performance-candidate
@@ -67,6 +68,7 @@ jobs:
       - run: |
           tar -xf performance-candidate.tar
           node lib/release-contract.mjs verify
+      - run: mv toolchain-evidence.json build-toolchain-evidence.json
       - run: npm run toolchain:evidence
       - if: matrix.suite == 'lab'
         run: npm run assure:performance
@@ -83,6 +85,7 @@ jobs:
         with:
           name: performance-${{ matrix.suite }}
           path: |
+            website/build-toolchain-evidence.json
             website/toolchain-evidence.json
             website/performance-assurance.json
             website/lighthouse-evidence/
