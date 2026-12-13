@@ -48,7 +48,7 @@ jobs:
           mkdir -p evidence
           schema_status=0
           for variant in pages portable repeat; do
-            export BASE=/SEO-Playbook ORIGIN=https://k41-origin.github.io
+            export BASE=/SEO-Playbook ORIGIN=https://k41x0.github.io
             if [ "$variant" = portable ]; then export BASE="" ORIGIN=https://example.invalid; fi
             export FULL_BROWSER=0
             if [ "$variant" = pages ]; then export FULL_BROWSER=1; fi
