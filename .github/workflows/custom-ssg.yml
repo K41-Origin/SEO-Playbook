@@ -17,14 +17,17 @@ jobs:
       run:
         working-directory: website
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: '22'
+          node-version-file: website/.node-version
+          cache: npm
+          cache-dependency-path: website/package-lock.json
       - run: npm ci --no-audit --no-fund
-      - run: node --test measurement-contract.test.mjs hostname-migration.test.mjs metadata.test.mjs identity.test.mjs sitemap.test.mjs document-contract.test.mjs live-observation.test.mjs rendering-assurance.test.mjs schema-assurance.test.mjs
+      - run: npm test
       - name: Prevent identity and route regression
         if: github.event_name == 'pull_request'
         env:
@@ -38,12 +41,16 @@ jobs:
       - run: |
           mkdir -p evidence
           cp package-lock.json evidence/
+          npm ci --prefix tools/lighthouse --no-audit --no-fund
+          npm audit --prefix tools/lighthouse --audit-level=low --json > evidence/lighthouse-audit.json
           npm audit --audit-level=low --json > evidence/audit.json
         
       - name: Audit current production baseline
         run: |
-          node audit-live.mjs
-      - run: npx playwright install --with-deps chromium firefox webkit
+          npm run audit:live
+      - run: npm run browser:install:all
+      - run: npm run toolchain:evidence
+      - run: cp toolchain-evidence.json evidence/
       - run: |
           mkdir -p evidence
           schema_status=0
@@ -53,16 +60,16 @@ jobs:
             export FULL_BROWSER=0
             if [ "$variant" = pages ]; then export FULL_BROWSER=1; fi
             npm run build
-            node validate.mjs custom "$variant"
+            npm run validate -- custom "$variant"
             if [ "$variant" = pages ]; then
-              node assure-schema.mjs || schema_status=$?
+              npm run assure:schema || schema_status=$?
               for file in schema-assurance.json schema-vocabulary.jsonld; do
                 if [ -f "$file" ]; then cp "$file" evidence/; fi
               done
             fi
             if [ "$variant" = pages ]; then
               status=0
-              node assure-rendering.mjs || status=$?
+              npm run assure:rendering || status=$?
               cp rendering-assurance.json evidence/pages-rendering-assurance.json
               test "$status" -eq 0
             fi
@@ -80,7 +87,7 @@ jobs:
           ORIGIN: https://k41x0.github.io
         run: |
           npm run build
-          node assure-measurement.mjs
+          npm run assure:measurement
           cp measurement-assurance.json evidence/
       - name: O4 paired local lab comparison (inactive transport)
         env:
@@ -89,13 +96,13 @@ jobs:
           ORIGIN: https://k41x0.github.io
         run: |
           O4_CANDIDATE=0 npm run build
-          node assure-performance.mjs
+          npm run assure:performance
           cp performance-assurance.json evidence/o4-before.json
           O4_CANDIDATE=1 npm run build
-          node assure-performance.mjs
+          npm run assure:performance
           cp performance-assurance.json evidence/o4-after.json
           node compare-measurement-performance.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: custom-ssg-evidence

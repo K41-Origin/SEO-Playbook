@@ -1,10 +1,10 @@
 # Release readiness
 
-This branch is an engineering candidate, not an approved release.
+Release checklist for the maintained Custom SSG. A source merge is not deployment approval.
 
 ## Candidate resource contract
 
-Retain the existing descriptive lowercase hyphenated domain/topic paths, omit source numbering in routes, use trailing slashes, preserve the GitHub Pages project base, and keep source paths distinct from route identity. Approve the exact route inventory before launch. No migration or redirect claims.
+Retain the existing descriptive lowercase hyphenated domain/topic paths, omit source numbering in routes, use trailing slashes, preserve the GitHub Pages project base, and keep source paths distinct from route identity. Existing stable identities and route regression gates govern changes; no migration or redirect claims.
 
 ## Acceptance
 
