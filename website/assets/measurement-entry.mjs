@@ -8,12 +8,13 @@ if(location.origin===productionOrigin&&location.pathname.startsWith(productionBa
  button.type='button';button.textContent='Enable local measurement preview';button.disabled=true;
  panel.append(notice,button);document.body.append(panel);
  let allowed=false,loaded=false;
- const provider=document.querySelector('script[data-measurement-provider]')?.dataset.measurementProvider==='test';
+ const testId=document.querySelector('script[data-measurement-provider]')?.dataset.measurementProvider;
+ const provider=/^G-[A-Z0-9]+$/.test(testId||'')&&testId!==measurementId;
  function google(payload){
   if(!allowed)return;
   window.dataLayer=window.dataLayer||[];
   const tag=(...args)=>window.dataLayer.push(args);
-  if(!loaded){loaded=true;tag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});tag('consent','update',{analytics_storage:'granted'});tag('js',new Date());tag('config',measurementId,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:''});const script=document.createElement('script');script.async=true;script.referrerPolicy='no-referrer';script.src='https://www.googletagmanager.com/gtag/js?id='+measurementId;document.head.append(script);}
+  if(!loaded){loaded=true;tag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});tag('consent','update',{analytics_storage:'granted'});tag('js',new Date());tag('config',testId,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:''});const script=document.createElement('script');script.async=true;script.referrerPolicy='no-referrer';script.src='https://www.googletagmanager.com/gtag/js?id='+testId;document.head.append(script);}
   const {event,...params}=payload;tag('event',event,{...params,page_location:location.origin+location.pathname,page_referrer:''});
  }
  try{
@@ -21,8 +22,9 @@ if(location.origin===productionOrigin&&location.pathname.startsWith(productionBa
   if(!response.ok)throw Error('configuration unavailable');
   const config=await response.json();
   attachMeasurement({document,location,...config,consent:()=>allowed,send:payload=>{document.dispatchEvent(new CustomEvent('measurement-preview',{detail:payload}));if(provider)google(payload)}});
+  if(provider)button.textContent='Enable Google Analytics test';
   if(provider)notice.textContent='Google Analytics test: enabling sends measurement data to Google. Use only in an authorized test environment.';
   button.disabled=false;
-  button.addEventListener('click',()=>{allowed=!allowed;if(provider&&loaded)window.dataLayer.push(['consent','update',{analytics_storage:allowed?'granted':'denied'}]);button.textContent=allowed?'Disable local measurement preview':'Enable local measurement preview';document.dispatchEvent(new Event('measurement-consent-change'))});
+  button.addEventListener('click',()=>{allowed=!allowed;if(provider&&loaded)window.dataLayer.push(['consent','update',{analytics_storage:allowed?'granted':'denied'}]);button.textContent=allowed?(provider?'Disable Google Analytics test':'Disable local measurement preview'):(provider?'Enable Google Analytics test':'Enable local measurement preview');document.dispatchEvent(new Event('measurement-consent-change'))});
  }catch{notice.textContent='Measurement preview unavailable.'}
 }
