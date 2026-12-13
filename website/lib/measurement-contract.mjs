@@ -3,7 +3,8 @@ export const measurementId='G-WQZDC3Y7QN';
 export const containerId='GTM-WGLH96J6';
 export const productionOrigin='https://k41x0.github.io';
 export const productionBase='/SEO-Playbook/';
-export function createMeasurementContract(inventory){
+export function createMeasurementContract(inventory, referenceDomains=[]){
+ const references=new Set(referenceDomains);
  const routes=new Map(inventory.map(r=>[productionBase+r.route,{page_type:r.type,domain_id:r.route.split('/')[0]||undefined}]));
  routes.set(productionBase+'search/',{page_type:'utility'});
  function path(value){
@@ -29,8 +30,7 @@ export function createMeasurementContract(inventory){
    if(context.page_type!=='utility'||!Number.isSafeInteger(input.result_count)||input.result_count<0||input.result_count>inventory.length)return null;
    out.result_count=input.result_count;return out;
   }
-  // Reference domains must be derived from a reviewed public-link allowlist.
-  // No arbitrary URL or hostname is accepted by this candidate.
+  if(name==='reference_click'&&references.has(input.reference_domain)){out.reference_domain=input.reference_domain;return out;}
   return null;
  };
 }
