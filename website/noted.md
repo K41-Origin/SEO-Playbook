@@ -1,3 +1,3 @@
- # Hosting migration notes
+# Hosting and migration notes
 
-Prototype only. Initial target: GitHub Pages project path /SEO-Playbook/ on https://k41-origin.github.io. No custom domain or production deployment is approved by this prototype. When a domain or server is available, review origin/base, DNS and HTTPS, URL mapping and redirect support, canonical URLs, sitemap, origin-root robots policy, assets, webmaster properties, delivery tests and rollback. Custom domains can also remain on GitHub Pages. Preserve canonical Markdown and validate the new static artifact before switching.
+Current owner-confirmed publication target: https://k41x0.github.io/SEO-Playbook/. Previous origin: https://k41-origin.github.io. Preserve resource paths and stable identities. Independent delivery, old-host behavior and provider property verification remain release obligations. No custom domain approved.

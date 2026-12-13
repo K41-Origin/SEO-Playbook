@@ -19,7 +19,7 @@ for(const [url,r] of urls){
  if(!fs.existsSync(f)){add('missing-page',url);continue}
  const html=fs.readFileSync(f,'utf8'),$=load(html);
  const verification=$('meta[name=google-site-verification]');
- const expected=!r.route&&origin==='https://k41-origin.github.io'&&base==='/SEO-Playbook';
+ const expected=!r.route&&origin==='https://k41x0.github.io'&&base==='/SEO-Playbook';
  if(expected?(verification.length!==1||$('head meta[name=google-site-verification]').attr('content')!=='Er9ANId3K6sXEe1Z2nbrJC1qiZBqE7Qknp1RS0HwSyk'):verification.length!==0)add('google-verification',url);
  const contract=documentContract($,r,rows,origin,base);for(const issue of contract.issues)add(issue,url);
  const links=$('a[href]').map((i,e)=>$(e).attr('href')).get();
@@ -33,7 +33,7 @@ for(const [url,r] of urls){
  if(!$('title').text().trim()||$('title').text()!==r.documentTitle)add('title',url);
  if(r.descriptionRequired&&!$('meta[name=description]').attr('content')?.trim())add('description-missing',url);
  if($('link[rel=canonical]').length!==1||$('link[rel=canonical]').attr('href')!==origin+url)add('canonical',url,$('link[rel=canonical]').attr('href'));
- if(/K41-Origin\/k41-core|concept-registry\.md/i.test(html))add('private-reference',url);
+ if(/(?:K41-Origin|k41x0)\/k41-core|concept-registry\.md/i.test(html))add('private-reference',url);
  if($('img:not([alt])').length)add('image-alt',url);
  if($('.katex-error').length)add('math-error',url);
  const math=!!$('.katex').length,mathCss=$('link[rel=stylesheet]').toArray().some(e=>$(e).attr('href')===base+'/assets/katex/katex.min.css');
