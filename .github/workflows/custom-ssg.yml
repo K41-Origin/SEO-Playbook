@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
-      - run: node --test metadata.test.mjs identity.test.mjs sitemap.test.mjs document-contract.test.mjs live-observation.test.mjs rendering-assurance.test.mjs schema-assurance.test.mjs
+      - run: node --test hostname-migration.test.mjs metadata.test.mjs identity.test.mjs sitemap.test.mjs document-contract.test.mjs live-observation.test.mjs rendering-assurance.test.mjs schema-assurance.test.mjs
       - name: Prevent identity and route regression
         if: github.event_name == 'pull_request'
         env:
