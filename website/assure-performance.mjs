@@ -18,7 +18,8 @@ const server=http.createServer((req,res)=>{
  res.setHeader('Cache-Control','public, max-age=3600');res.end(fs.readFileSync(f));
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
-const origin='http://127.0.0.1:'+server.address().port+base+'/';
+const local='http://127.0.0.1:'+server.address().port;
+const origin=process.env.O4_COMPARE==='1'?'https://k41x0.github.io'+base+'/':local+base+'/';
 let browser;
 try{
  browser=await chromium.launch();report.browser=browser.version();
@@ -28,6 +29,7 @@ try{
  for(const route of routes)for(let repeat=1;repeat<=3;repeat++){
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
   try{
+   if(process.env.O4_COMPARE==='1')await context.route('**/*',async route=>{const u=new URL(route.request().url());if(u.origin!=='https://k41x0.github.io')return route.abort();const response=await route.fetch({url:local+u.pathname+u.search});await route.fulfill({response})});
    const page=await context.newPage(),cdp=await context.newCDPSession(page);
    await cdp.send('Network.enable');await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:200000,uploadThroughput:93750});
    await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
