@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 export const sha256=b=>createHash('sha256').update(b).digest('hex');
 const redirects=new Set([301,302,303,307,308]);
-export async function observe(address,{fetcher=fetch,timeout=20000,maxHops=5,maxBytes=52428800}={}){
+export async function observe(address,{fetcher=fetch,timeout=20000,maxHops=5,maxBytes=52428800,allowedRedirectOrigins=[]}={}){
  const start=performance.now(),hops=[],seen=new Set(),initial=new URL(address),signal=AbortSignal.timeout(timeout);
  let current=initial,stage='request';
  try{
@@ -14,7 +14,7 @@ export async function observe(address,{fetcher=fetch,timeout=20000,maxHops=5,max
  if(redirects.has(response.status)){
  const location=response.headers.get('location');await response.body?.cancel();
  stage='redirect';if(!location)throw Error('missing-location');
- const next=new URL(location,current);if(next.origin!==initial.origin||next.username||next.password||next.search||next.hash)throw Error('redirect-outside-policy');
+ const next=new URL(location,current);if((next.origin!==initial.origin&&!allowedRedirectOrigins.includes(next.origin))||next.username||next.password||next.search||next.hash)throw Error('redirect-outside-policy');
  hop.location=next.href;if(hops.length>maxHops)throw Error('redirect-limit');current=next;stage='request';continue;
  }
  stage='body';const chunks=[];let size=0;

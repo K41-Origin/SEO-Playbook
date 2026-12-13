@@ -92,7 +92,7 @@ checks.assets=Object.fromEntries(['.js','.css','.woff2','.json'].map(ext=>[ext,f
 const shardCount=Number(process.env.BROWSER_SHARD_COUNT||1),shardIndex=Number(process.env.BROWSER_SHARD_INDEX||0);
 if(!Number.isInteger(shardCount)||shardCount<1||shardCount>16||!Number.isInteger(shardIndex)||shardIndex<0||shardIndex>=shardCount||shardCount>1&&process.env.FULL_BROWSER!=='1')throw Error('Invalid browser shard contract');
 checks.browserShard={index:shardIndex,count:shardCount};
-const browserUrls=[...urls.keys()].filter(u=>process.env.FULL_BROWSER==='1'||u===base+'/'||/semantic-information-architecture|evaluation-metrics|seo-metrics-kpis|\\/semantic-seo\\/$/.test(u)).filter((_,i)=>i%shardCount===shardIndex);
+const browserUrls=[...urls.keys()].filter(u=>process.env.FULL_BROWSER==='1'||u===base+'/'||/semantic-information-architecture|evaluation-metrics|seo-metrics-kpis|\/semantic-seo\/$/.test(u)).filter((_,i)=>i%shardCount===shardIndex);
 const server=http.createServer((req,res)=>{let u=new URL(req.url,'http://localhost');let rel=u.pathname.slice(base.length).replace(/^\/+/,'');let f=path.join('dist',rel);if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!fs.existsSync(f)){res.statusCode=404;res.end();return}res.setHeader('Content-Type',f.endsWith('.html')?'text/html':f.endsWith('.css')?'text/css':f.endsWith('.json')?'application/json':f.endsWith('.js')?'text/javascript':'application/octet-stream');res.end(fs.readFileSync(f))});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
 try{browser=await chromium.launch({headless:true});checks.browser=[];for(const url of browserUrls){
