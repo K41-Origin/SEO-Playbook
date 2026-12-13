@@ -1,6 +1,6 @@
 # Measurement integration review
 
-The SSG browser adapter is integrated in opt-in candidate builds. Default production builds remain free of Google loaders and measurement assets. The provider-test transport uses GTM only, with O4_CANDIDATE=1, O4_PROVIDER_TEST=1 and O4_TEST_CONTAINER_ID identifying a separately authorized test container. The production container GTM-WGLH96J6 is rejected by this mode. The production GA4 destination G-WQZDC3Y7QN must not be connected to the test container; verify the published test configuration before use. No production activation mode is implemented.
+The SSG browser adapter is integrated in opt-in candidate builds. Default production builds remain free of Google loaders and measurement assets. The provider-test transport uses GTM only, with O4_CANDIDATE=1, O4_PROVIDER_TEST=1 and O4_TEST_CONTAINER_ID identifying a separately authorized test container. The production container GTM-WGLH96J6 is rejected by this mode. The production GA4 destination G-WQZDC3Y7QN must not be connected to the test container; verify the published test configuration before use. Production deployment explicitly sets O4_PRODUCTION=1 following owner authorization. The production container is loaded only after visitor opt-in. Default local builds remain disabled. Provider configuration and actual payload acceptance remain outstanding; do not interpret installation as privacy acceptance.
 
 ## Configuration reconciliation
 
