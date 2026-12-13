@@ -4,12 +4,12 @@ export const containerId='GTM-WGLH96J6';
 export const productionOrigin='https://k41x0.github.io';
 export const productionBase='/SEO-Playbook/';
 export function createMeasurementContract(inventory, referenceDomains=[]){
- const references=new Set(referenceDomains);
+ const references=new Set(referenceDomains.filter(v=>typeof v==='string'&&/^[a-z0-9.-]+$/i.test(v)));
  const routes=new Map(inventory.map(r=>[productionBase+r.route,{page_type:r.type,domain_id:r.route.split('/')[0]||undefined}]));
  routes.set(productionBase+'search/',{page_type:'utility'});
  function path(value){
   if(typeof value!=='string')return null;
-  try{const u=new URL(value,productionOrigin);return u.origin===productionOrigin&&routes.has(u.pathname)?u.pathname:null}catch{return null}
+  try{const u=new URL(value,productionOrigin);return !u.username&&!u.password&&u.origin===productionOrigin&&routes.has(u.pathname)?u.pathname:null}catch{return null}
  }
  return function event(name,source,input={},allowed=false){
   if(allowed!==true)return null;
