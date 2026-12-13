@@ -5,6 +5,7 @@ import {loadMetadata} from './lib/metadata.mjs';
 import {rows,base,origin,esc,url,link,put,sourceDigest} from './lib/inventory.mjs';
 import {renderContent} from './lib/content.mjs';
 import {page} from './lib/template.mjs';
+import {groupTopics,topics,utilityBody} from './lib/presentation.mjs';
 import {search} from './lib/features.mjs';
 import {renderSocialCards} from './lib/social-card-renderer.mjs';
 const referenceDomains=new Set();
@@ -15,12 +16,14 @@ if(process.env.O4_PROVIDER_TEST==='1'&&(!/^GTM-[A-Z0-9]+$/.test(testId)||testId=
 const records=[], provenance=JSON.parse(fs.readFileSync('sitemap-lastmod.json','utf8')), fingerprints=new Map();
 const before=sourceDigest(), {metadata}=loadMetadata(rows);
 fs.rmSync('dist',{recursive:true,force:true});
+const groups=new Map();
+for(const r of rows.filter(r=>r.type==='domain'))groups.set(r.id,groupTopics(await renderContent(r),topics(r)));
 for(const r of rows){
  const $=await renderContent(r);
  for(const a of $('a[href]').toArray()){try{const u=new URL($(a).attr('href'),origin+url(r));if(['http:','https:'].includes(u.protocol)&&u.origin!==origin)referenceDomains.add(u.hostname)}catch{}}
  const description=metadata[r.id].description;
  records.push({title:r.title,url:url(r),text:$.text()});
- const html=page(r,$,description,metadata[r.id]?.title);
+ const html=page(r,$,description,metadata[r.id]?.title,groups);
  const fingerprint=semanticFingerprint(r.body,metadata[r.id]?.title||r.title,description);
  fingerprints.set(r.id,fingerprint);
  put(r.route+'index.html',html);
@@ -34,11 +37,12 @@ if((production||process.env.O4_CANDIDATE==='1')&&origin==='https://k41x0.github.
  for(const route of [...rows.map(r=>r.route),'search/']){const file='dist/'+route+'index.html';fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace('</body>','<script type="module" '+(production?'data-measurement-production="1" data-measurement-provider="GTM-WGLH96J6" ':process.env.O4_PROVIDER_TEST==='1'?'data-measurement-provider="'+testId+'" ':'')+'src="'+base+'/assets/measurement-entry.mjs"></script></body>'))}
 }
 put('assets/search.js',fs.readFileSync('assets/search.js'));
+put('assets/presentation.js',fs.readFileSync('assets/presentation.js'));
 put('assets/site.css',fs.readFileSync('assets/site.css'));
 fs.cpSync('node_modules/katex/dist/fonts','dist/assets/katex/fonts',{recursive:true,filter:p=>!p.endsWith('.ttf')&&!p.endsWith('.woff')});
 put('assets/katex/katex.min.css',fs.readFileSync('node_modules/katex/dist/katex.min.css'));
 
-put('404.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found</title></head><body><main><h1>Page not found</h1>'+link(rows[0])+'</main></body></html>');
+put('404.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found</title><link rel="stylesheet" href="'+base+'/assets/site.css"></head><body class="page-utility">'+utilityBody('<h1>Page not found</h1>'+link(rows[0]))+'</body></html>');
 put('.nojekyll','');
 if(!base)put('robots.txt','User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 const metadataChanges=metadataHistory(rows);
