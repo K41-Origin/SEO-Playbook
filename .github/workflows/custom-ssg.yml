@@ -82,6 +82,18 @@ jobs:
           npm run build
           node assure-measurement.mjs
           cp measurement-assurance.json evidence/
+      - name: O4 paired local lab comparison (inactive transport)
+        env:
+          BASE: /SEO-Playbook
+          ORIGIN: https://k41x0.github.io
+        run: |
+          O4_CANDIDATE=0 npm run build
+          node assure-performance.mjs
+          cp performance-assurance.json evidence/o4-before.json
+          O4_CANDIDATE=1 npm run build
+          node assure-performance.mjs
+          cp performance-assurance.json evidence/o4-after.json
+          node compare-measurement-performance.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
