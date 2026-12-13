@@ -1,0 +1,76 @@
+{
+  "status": "target-not-published",
+  "container": "GTM-WGLH96J6",
+  "destination": "G-WQZDC3Y7QN",
+  "configuration": {
+    "send_page_view": false,
+    "enhanced_measurement": false,
+    "user_provided_data": false,
+    "google_signals": false,
+    "advertising_personalization": false,
+    "email_redaction": true,
+    "page_location": "origin plus approved pathname only",
+    "page_referrer": "empty",
+    "consent_default": "denied"
+  },
+  "events": {
+    "page_view": [
+      "page_type",
+      "domain_id"
+    ],
+    "knowledge_navigation": [
+      "page_type",
+      "domain_id",
+      "navigation_type",
+      "destination_path"
+    ],
+    "knowledge_search": [
+      "page_type",
+      "result_count"
+    ],
+    "knowledge_search_select": [
+      "page_type",
+      "destination_path"
+    ],
+    "reference_click": [
+      "page_type",
+      "domain_id",
+      "reference_domain"
+    ]
+  },
+  "customDimensions": [
+    {
+      "parameter": "page_type",
+      "scope": "EVENT"
+    },
+    {
+      "parameter": "domain_id",
+      "scope": "EVENT"
+    },
+    {
+      "parameter": "navigation_type",
+      "scope": "EVENT"
+    },
+    {
+      "parameter": "destination_path",
+      "scope": "EVENT"
+    },
+    {
+      "parameter": "reference_domain",
+      "scope": "EVENT"
+    }
+  ],
+  "customMetrics": [
+    {
+      "parameter": "result_count",
+      "unit": "STANDARD",
+      "scope": "EVENT"
+    }
+  ],
+  "validation": {
+    "requirePublishedExport": true,
+    "requireIsolatedDestination": true,
+    "requireActualNetworkPayload": true,
+    "requireComparableActiveTransport": true
+  }
+}
