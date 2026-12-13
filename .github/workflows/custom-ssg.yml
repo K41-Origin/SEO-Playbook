@@ -12,7 +12,7 @@ permissions:
 jobs:
   proof:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 90
     defaults:
       run:
         working-directory: website
@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
-      - run: node --test hostname-migration.test.mjs metadata.test.mjs identity.test.mjs sitemap.test.mjs document-contract.test.mjs live-observation.test.mjs rendering-assurance.test.mjs schema-assurance.test.mjs
+      - run: node --test measurement-contract.test.mjs hostname-migration.test.mjs metadata.test.mjs identity.test.mjs sitemap.test.mjs document-contract.test.mjs live-observation.test.mjs rendering-assurance.test.mjs schema-assurance.test.mjs
       - name: Prevent identity and route regression
         if: github.event_name == 'pull_request'
         env:
@@ -73,6 +73,28 @@ jobs:
           done
           test "$schema_status" -eq 0
           node --input-type=module -e 'import fs from "node:fs";const r=["pages","portable","repeat"].map(v=>JSON.parse(fs.readFileSync("evidence/"+v+".json")));if(r.some(x=>Object.keys(x.counts).length)||r[0].checks.semanticDigest!==r[2].checks.semanticDigest||JSON.stringify(r[0].checks.graph)!==JSON.stringify(r[2].checks.graph)||JSON.stringify(r[0].checks.sitemapDocument)!==JSON.stringify(r[2].checks.sitemapDocument))process.exit(1)'
+      - name: O4 candidate browser assurance
+        env:
+          O4_CANDIDATE: '1'
+          BASE: /SEO-Playbook
+          ORIGIN: https://k41x0.github.io
+        run: |
+          npm run build
+          node assure-measurement.mjs
+          cp measurement-assurance.json evidence/
+      - name: O4 paired local lab comparison (inactive transport)
+        env:
+          O4_COMPARE: '1'
+          BASE: /SEO-Playbook
+          ORIGIN: https://k41x0.github.io
+        run: |
+          O4_CANDIDATE=0 npm run build
+          node assure-performance.mjs
+          cp performance-assurance.json evidence/o4-before.json
+          O4_CANDIDATE=1 npm run build
+          node assure-performance.mjs
+          cp performance-assurance.json evidence/o4-after.json
+          node compare-measurement-performance.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

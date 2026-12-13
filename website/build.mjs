@@ -6,11 +6,15 @@ import {rows,base,origin,esc,url,link,put,sourceDigest} from './lib/inventory.mj
 import {renderContent} from './lib/content.mjs';
 import {page} from './lib/template.mjs';
 import {search} from './lib/features.mjs';
+const referenceDomains=new Set();
+const testId=process.env.O4_TEST_MEASUREMENT_ID||'';
+if(process.env.O4_PROVIDER_TEST==='1'&&(!/^G-[A-Z0-9]+$/.test(testId)||testId==='G-WQZDC3Y7QN'||process.env.O4_CANDIDATE!=='1'))throw Error('Provider test requires an isolated authorized test stream');
 const records=[], provenance=JSON.parse(fs.readFileSync('sitemap-lastmod.json','utf8')), fingerprints=new Map();
 const before=sourceDigest(), {metadata}=loadMetadata(rows);
 fs.rmSync('dist',{recursive:true,force:true});
 for(const r of rows){
  const $=await renderContent(r);
+ for(const a of $('a[href]').toArray()){try{const u=new URL($(a).attr('href'),origin+url(r));if(['http:','https:'].includes(u.protocol)&&u.origin!==origin)referenceDomains.add(u.hostname)}catch{}}
  const description=metadata[r.id].description;
  records.push({title:r.title,url:url(r),text:$.text()});
  const html=page(r,$,description,metadata[r.id]?.title);
@@ -19,6 +23,12 @@ for(const r of rows){
  put(r.route+'index.html',html);
 }
 search(records);
+if(process.env.O4_CANDIDATE==='1'&&origin==='https://k41x0.github.io'&&base==='/SEO-Playbook'){
+ put('assets/measurement-config.json',JSON.stringify({inventory:rows.map(({route,type})=>({route,type})),referenceDomains:[...referenceDomains].sort()}));
+ for(const name of ['measurement-contract','measurement-browser'])put('assets/'+name+'.mjs',fs.readFileSync('lib/'+name+'.mjs'));
+ put('assets/measurement-entry.mjs',fs.readFileSync('assets/measurement-entry.mjs'));
+ for(const route of [...rows.map(r=>r.route),'search/']){const file='dist/'+route+'index.html';fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace('</body>','<script type="module" '+(process.env.O4_PROVIDER_TEST==='1'?'data-measurement-provider="'+testId+'" ':'')+'src="'+base+'/assets/measurement-entry.mjs"></script></body>'))}
+}
 put('assets/search.js',fs.readFileSync('assets/search.js'));
 put('assets/site.css',fs.readFileSync('assets/site.css'));
 fs.cpSync('node_modules/katex/dist/fonts','dist/assets/katex/fonts',{recursive:true,filter:p=>!p.endsWith('.ttf')&&!p.endsWith('.woff')});

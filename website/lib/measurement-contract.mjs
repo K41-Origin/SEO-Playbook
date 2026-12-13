@@ -1,0 +1,36 @@
+// Pure measurement contract. No browser globals, storage or network access.
+export const measurementId='G-WQZDC3Y7QN';
+export const containerId='GTM-WGLH96J6';
+export const productionOrigin='https://k41x0.github.io';
+export const productionBase='/SEO-Playbook/';
+export function createMeasurementContract(inventory, referenceDomains=[]){
+ const references=new Set(referenceDomains);
+ const routes=new Map(inventory.map(r=>[productionBase+r.route,{page_type:r.type,domain_id:r.route.split('/')[0]||undefined}]));
+ routes.set(productionBase+'search/',{page_type:'utility'});
+ function path(value){
+  if(typeof value!=='string')return null;
+  try{const u=new URL(value,productionOrigin);return u.origin===productionOrigin&&routes.has(u.pathname)?u.pathname:null}catch{return null}
+ }
+ return function event(name,source,input={},allowed=false){
+  if(allowed!==true)return null;
+  const current=path(source);if(!current)return null;
+  const context=routes.get(current),out={event:name,page_type:context.page_type};
+  if(context.domain_id)out.domain_id=context.domain_id;
+  if(name==='page_view')return out;
+  if(name==='knowledge_navigation'||name==='knowledge_search_select'){
+   const dest=path(input.destination_path);if(!dest||dest===current||routes.get(dest).page_type==='utility')return null;
+   if(name==='knowledge_search_select'&&context.page_type!=='utility')return null;
+   if(name==='knowledge_navigation'){
+    if(!['structural','contextual'].includes(input.navigation_type))return null;
+    out.navigation_type=input.navigation_type;
+   }
+   out.destination_path=dest;return out;
+  }
+  if(name==='knowledge_search'){
+   if(context.page_type!=='utility'||!Number.isSafeInteger(input.result_count)||input.result_count<0||input.result_count>inventory.length)return null;
+   out.result_count=input.result_count;return out;
+  }
+  if(name==='reference_click'&&references.has(input.reference_domain)){out.reference_domain=input.reference_domain;return out;}
+  return null;
+ };
+}

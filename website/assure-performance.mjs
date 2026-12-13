@@ -14,11 +14,12 @@ const server=http.createServer((req,res)=>{
  if(f!==root&&!f.startsWith(root+path.sep))return res.writeHead(404).end();
  if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');
  if(!fs.existsSync(f)||!fs.statSync(f).isFile())return res.writeHead(404).end();
- res.setHeader('Content-Type',({'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.woff2':'font/woff2'})[path.extname(f)]??'application/octet-stream');
+ res.setHeader('Content-Type',({'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.woff2':'font/woff2'})[path.extname(f)]??'application/octet-stream');
  res.setHeader('Cache-Control','public, max-age=3600');res.end(fs.readFileSync(f));
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
-const origin='http://127.0.0.1:'+server.address().port+base+'/';
+const local='http://127.0.0.1:'+server.address().port;
+const origin=process.env.O4_COMPARE==='1'?'https://k41x0.github.io'+base+'/':local+base+'/';
 let browser;
 try{
  browser=await chromium.launch();report.browser=browser.version();
@@ -28,6 +29,7 @@ try{
  for(const route of routes)for(let repeat=1;repeat<=3;repeat++){
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
   try{
+   if(process.env.O4_COMPARE==='1')await context.route('**/*',async route=>{const u=new URL(route.request().url());if(u.origin!=='https://k41x0.github.io')return route.abort();const response=await route.fetch({url:local+u.pathname+u.search});await route.fulfill({response})});
    const page=await context.newPage(),cdp=await context.newCDPSession(page);
    await cdp.send('Network.enable');await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:200000,uploadThroughput:93750});
    await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
@@ -68,7 +70,7 @@ for(const route of new Set(report.samples.map(s=>s.route)))for(const cache of ['
  report.summary.push({route,cache,ttfb:summarize(samples.map(s=>s.ttfb)),fcp:summarize(samples.map(s=>s.fcp)),lcp:summarize(samples.map(s=>s.lcp?.ms)),cls:summarize(samples.map(s=>s.cls)),blockingEstimate:summarize(samples.map(s=>s.longTaskBlockingEstimate))});
 }
 report.candidateBudgets={status:'observational only',unit:'bytes',js:50000,css:40000,fonts:100000};
-report.assetObservations=report.samples.map(s=>{const sum=re=>s.resources.filter(r=>re.test(r.name)).reduce((n,r)=>n+r.encoded,0);return {route:s.route,repeat:s.repeat,cache:s.cache,js:sum(/\.js$/),css:sum(/\.css$/),fonts:sum(/\.woff2?$/)}});
+report.assetObservations=report.samples.map(s=>{const sum=re=>s.resources.filter(r=>re.test(r.name)).reduce((n,r)=>n+r.encoded,0);return {route:s.route,repeat:s.repeat,cache:s.cache,js:sum(/\.m?js$/),css:sum(/\.css$/),fonts:sum(/\.woff2?$/)}});
 report.field={status:'not_collected',reason:'No authorized field acquisition in this lab workflow'};
 fs.writeFileSync('performance-assurance.json',JSON.stringify(report,null,2));
 console.log(JSON.stringify({resources:files.length,samples:report.samples.length,search:report.search.length,issues:report.issues},null,2));
