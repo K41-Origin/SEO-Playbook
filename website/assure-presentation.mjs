@@ -1,0 +1,73 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import {load} from 'cheerio';
+import {chromium} from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+import {rows,base,url} from './lib/inventory.mjs';
+import {renderContent} from './lib/content.mjs';
+import {groupTopics,topics} from './lib/presentation.mjs';
+const issues=[],records=[],screens=[],add=(id,type,detail)=>issues.push({id,type,detail});
+const groupMap=new Map();for(const r of rows.filter(r=>r.type==='domain'))groupMap.set(r.id,groupTopics(await renderContent(r),topics(r)));
+const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
+for(const r of rows){
+ const html=fs.readFileSync('dist/'+r.route+'index.html','utf8'),$=load(html),original=(await renderContent(r)).html(),main=$('.knowledge-content');
+ const generated=main.find('[data-generated-navigation="1"]');
+ const discovery=generated.find('a[href]').map((_,e)=>$(e).attr('href')).get(),expected=r.type==='root'?rows.filter(t=>t.type==='domain').map(url):r.type==='domain'?topics(r).map(url):[];
+ if(JSON.stringify([...discovery].sort())!==JSON.stringify([...expected].sort()))add(r.id,'discovery-coverage',discovery);
+ if(r.type==='topic'){
+  const domain=rows.find(t=>t.type==='domain'&&t.route===r.parent),nav=$('nav.domain-sidebar');
+  const siblingLinks=nav.find('li a').map((_,e)=>$(e).attr('href')).get();
+  if(JSON.stringify([...siblingLinks].sort())!==JSON.stringify(topics(domain).map(url).sort())||nav.find('[aria-current=page]').attr('href')!==url(r))add(r.id,'domain-navigation',siblingLinks);
+ }
+ generated.remove();
+ const actual=main.html();if(main.length!==1||actual!==original)add(r.id,'authored-content-fidelity',{expected:sha(original),actual:sha(actual||'')});
+ records.push({id:r.id,role:r.type,authoredContentDigest:sha(original),preserved:actual===original,discoveryLinks:discovery.length});
+}
+const root=path.resolve('dist'),server=http.createServer((req,res)=>{
+ const u=new URL(req.url,'http://localhost');let p=path.resolve(root,u.pathname.slice(base.length).replace(/^\//,''));
+ if(p!==root&&!p.startsWith(root+path.sep))return res.writeHead(404).end();
+ if(fs.existsSync(p)&&fs.statSync(p).isDirectory())p=path.join(p,'index.html');
+ if(!fs.existsSync(p))return res.writeHead(404).end();
+ res.setHeader('Content-Type',({'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.woff2':'font/woff2','.png':'image/png'})[path.extname(p)]||'application/octet-stream');res.end(fs.readFileSync(p));
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
+fs.mkdirSync('evidence/presentation',{recursive:true});
+const selected=[rows[0],rows.find(r=>r.id==='domain:07'),rows.find(r=>r.id==='topic:07.5'),rows.find(r=>r.route.includes('evaluation-metrics')),rows.find(r=>r.route.includes('seo-metrics-kpis'))].filter(Boolean);
+let browser;
+try{
+ browser=await chromium.launch();
+ for(const r of selected){
+  const context=await browser.newContext({viewport:{width:1440,height:1000}}),p=await context.newPage();
+  for(const [width,height] of [[1440,1000],[1280,800],[768,1024],[390,844],[320,720]]){
+   await p.setViewportSize({width,height});await p.goto(origin+url(r));await p.evaluate(()=>document.fonts.ready);
+   const geo=await p.evaluate(()=>{const m=document.querySelector('main'),content=document.querySelector('.knowledge-content'),h=document.querySelector('h1');return {overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:m.getBoundingClientRect().width,contentWidth:content.getBoundingClientRect().width,h1Visible:h.getBoundingClientRect().width>0,sidebar:document.querySelector('.domain-sidebar details')?.open??null,toc:document.querySelector('.toc details')?.open??null,columns:getComputedStyle(m).gridTemplateColumns}});
+   if(geo.overflow||!geo.h1Visible||geo.mainWidth<=0||geo.contentWidth<=0)add(r.id,'viewport-geometry',{width,...geo});
+   if(r.type!=='root'&&geo.sidebar!==(width>=960))add(r.id,'responsive-sidebar',{width,...geo});
+   if(geo.toc!==null&&geo.toc!==(width>=1200))add(r.id,'responsive-toc',{width,...geo});
+   const axe=await new AxeBuilder({page:p}).analyze(),blocking=axe.violations.filter(v=>['critical','serious'].includes(v.impact)).map(v=>v.id);
+   if(blocking.length)add(r.id,'accessibility',{width,blocking});
+   if([1440,390].includes(width)){
+    const file='evidence/presentation/'+r.id.replace(':','-')+'-'+width+'.png';await p.screenshot({path:file,animations:'disabled'});screens.push({id:r.id,width,height,file,geo,blocking});
+   }
+  }
+  await p.setViewportSize({width:390,height:844});await p.goto(origin+url(r));
+  await p.keyboard.press('Tab');if(!await p.locator('.skip').evaluate(e=>e===document.activeElement))add(r.id,'skip-focus',390);
+  await p.keyboard.press('Enter');if(!await p.locator('main').evaluate(e=>e===document.activeElement))add(r.id,'skip-activation',390);
+  if(r.type==='topic'){
+   const details=p.locator('.toc details');if(await details.count()){await details.locator('summary').click();if(!await details.evaluate(e=>e.open))add(r.id,'toc-toggle',390);const link=details.locator('a').first(),href=await link.getAttribute('href');await link.click();if(new URL(p.url()).hash!==href)add(r.id,'toc-fragment',href)}
+  }
+  await context.close();
+  const nojs=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false}),n=await nojs.newPage();await n.goto(origin+url(r));if(!(await n.locator('.knowledge-content').textContent())?.trim())add(r.id,'nojs-content',390);
+  if(r.type==='topic'){const d=n.locator('.domain-sidebar details');await d.locator('summary').click();if(!await d.evaluate(e=>e.open)||!await d.locator('a').first().isVisible())add(r.id,'nojs-navigation',390)}
+  await nojs.close();
+ }
+ for(const route of ['search/','404.html']){
+  const p=await browser.newPage({viewport:{width:390,height:844}});await p.goto(origin+base+'/'+route);if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))add(route,'utility-overflow',390);await p.screenshot({path:'evidence/presentation/'+route.replace('/','').replace('.html','')+'-390.png',animations:'disabled'});await p.close();
+ }
+}finally{await browser?.close();server.close()}
+const report={scope:'generated authored-document fidelity and representative presentation/browser checks; no manual design certification',resources:records.length,preserved:records.filter(r=>r.preserved).length,groupedDomains:[...groupMap].filter(([,g])=>g[0]?.label).map(([id])=>id),screens,records,issues};
+fs.writeFileSync('evidence/presentation/report.json',JSON.stringify(report,null,2));console.log('PRESENTATION_RESULT '+JSON.stringify({resources:report.resources,preserved:report.preserved,groupedDomains:report.groupedDomains,samples:screens.map(s=>({id:s.id,width:s.width,geo:s.geo,blocking:s.blocking})),issues}));
+assert.deepEqual(issues,[]);

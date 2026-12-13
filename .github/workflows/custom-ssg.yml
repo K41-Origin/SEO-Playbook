@@ -72,6 +72,7 @@ jobs:
               npm run assure:rendering || status=$?
               cp rendering-assurance.json evidence/pages-rendering-assurance.json
               test "$status" -eq 0
+              npm run assure:presentation
             fi
             cp validation.json "evidence/$variant.json"
             cp source-evidence.json "evidence/$variant-source.json"
