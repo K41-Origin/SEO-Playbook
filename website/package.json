@@ -29,8 +29,8 @@
     "unist-util-visit": "5.0.0",
     "katex": "0.19.1",
     "cheerio": "1.1.2",
-    "playwright": "1.55.1",
-    "@axe-core/playwright": "4.10.2"
+    "playwright": "1.65.2",
+    "@axe-core/playwright": "4.14.1"
   },
   "overrides": {
     "katex": "$katex",
