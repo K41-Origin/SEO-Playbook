@@ -75,3 +75,31 @@ test('normalized duplicates retain distinct source IDs',()=>{
  const b=structuredClone(a);b.id='topic:01.2';b.observed.title=' EXAMPLE  | SEO-Playbook ';b.observed.description='a precise DESCRIPTION';
  const s=summarizePageElements([a,b]).summary;assert.deepEqual(s.duplicateTitles[0].ids,[a.id,b.id]);assert.deepEqual(s.duplicateDescriptions[0].ids,[a.id,b.id]);
 });
+
+import {socialModel,renderSocialHead,inspectHead,inspectCard,cardPath} from './lib/social-head.mjs';
+const socialFixture={id:'topic:01.1',type:'topic',route:'example/',title:'Example & Details'};
+const socialMetadata={title:'Example & Details | SEO-Playbook',description:'An accurate page description'};
+const socialHeader='<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">';
+const socialHtml=(fragment)=>load('<html prefix="og: https://ogp.me/ns#"><head>'+socialHeader+fragment+'</head><body></body></html>');
+test('social head reuses exact public metadata, canonical and shared card URL across protocols',()=>{
+ const model=socialModel(socialFixture,socialMetadata,'https://example.invalid','/project');
+ assert.equal(model.og['og:url'],'https://example.invalid/project/example/');
+ assert.equal(model.og['og:image'],'https://example.invalid/project/assets/social/topic-01.1.png');
+ assert.equal(model.twitter['twitter:image'],model.og['og:image']);
+ assert.equal(model.og['og:title'],socialMetadata.title);
+ assert.deepEqual(inspectHead(socialHtml(renderSocialHead(model)),model).failures,[]);
+ assert.equal(socialModel(socialFixture,socialMetadata,'https://example.invalid','').cardPath,model.cardPath);
+ assert.equal(model.og['og:type'],'website');
+ assert.ok(!Object.hasOwn(model.twitter,'twitter:site'));
+});
+test('social head rejects wrong URL, duplicate tag, unknown account and utility leakage',()=>{
+ const model=socialModel(socialFixture,socialMetadata,origin,base),markup=renderSocialHead(model);
+ for(const bad of [markup.replace('https://example.invalid/example/','https://other.invalid/'),markup+'<meta property="og:title" content="Example">',markup+'<meta name="twitter:site" content="@unverified">',markup.replace('property="og:title"','name="og:title"')])assert.ok(inspectHead(socialHtml(bad),model).failures.length);
+ assert.ok(inspectHead(socialHtml(markup)).failures.length);
+ assert.deepEqual(inspectHead(socialHtml('')).failures,[]);
+});
+test('card paths reject private or unsafe IDs and PNG dimensions are checked',()=>{
+ assert.throws(()=>cardPath({id:'../private'}));assert.throws(()=>inspectCard(Buffer.from('not png')));
+ const header=Buffer.alloc(33);Buffer.from([137,80,78,71,13,10,26,10]).copy(header);header.writeUInt32BE(13,8);header.write('IHDR',12);header.writeUInt32BE(1200,16);header.writeUInt32BE(630,20);
+ assert.equal(inspectCard(header).width,1200);header.writeUInt32BE(1,20);assert.throws(()=>inspectCard(header));
+});

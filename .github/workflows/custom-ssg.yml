@@ -72,7 +72,7 @@ jobs:
             cp sitemap-provenance-evidence.json "evidence/$variant-provenance.json"
           done
           test "$schema_status" -eq 0
-          node --input-type=module -e 'import fs from "node:fs";const r=["pages","portable","repeat"].map(v=>JSON.parse(fs.readFileSync("evidence/"+v+".json")));if(r.some(x=>Object.keys(x.counts).length)||r[0].checks.semanticDigest!==r[2].checks.semanticDigest||JSON.stringify(r[0].checks.graph)!==JSON.stringify(r[2].checks.graph)||JSON.stringify(r[0].checks.sitemapDocument)!==JSON.stringify(r[2].checks.sitemapDocument))process.exit(1)'
+          node --input-type=module -e 'import fs from "node:fs";const r=["pages","portable","repeat"].map(v=>JSON.parse(fs.readFileSync("evidence/"+v+".json")));if(r.some(x=>Object.keys(x.counts).length)||r[0].checks.semanticDigest!==r[2].checks.semanticDigest||JSON.stringify(r[0].checks.graph)!==JSON.stringify(r[2].checks.graph)||JSON.stringify(r[0].checks.sitemapDocument)!==JSON.stringify(r[2].checks.sitemapDocument)||r[0].checks.socialHead.summary.assetDigest!==r[2].checks.socialHead.summary.assetDigest||r[0].checks.socialHead.summary.assetDigest!==r[1].checks.socialHead.summary.assetDigest)process.exit(1)'
       - name: O4 candidate browser assurance
         env:
           O4_CANDIDATE: '1'

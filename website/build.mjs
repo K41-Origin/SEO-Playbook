@@ -6,6 +6,7 @@ import {rows,base,origin,esc,url,link,put,sourceDigest} from './lib/inventory.mj
 import {renderContent} from './lib/content.mjs';
 import {page} from './lib/template.mjs';
 import {search} from './lib/features.mjs';
+import {renderSocialCards} from './lib/social-card-renderer.mjs';
 const referenceDomains=new Set();
 const production=process.env.O4_PRODUCTION==='1';
 if(production&&(process.env.O4_PROVIDER_TEST==='1'||origin!=='https://k41x0.github.io'||base!=='/SEO-Playbook'))throw Error('Invalid production measurement build');
@@ -24,6 +25,7 @@ for(const r of rows){
  fingerprints.set(r.id,fingerprint);
  put(r.route+'index.html',html);
 }
+await renderSocialCards(rows,metadata,origin,base,put);
 search(records);
 if((production||process.env.O4_CANDIDATE==='1')&&origin==='https://k41x0.github.io'&&base==='/SEO-Playbook'){
  put('assets/measurement-config.json',JSON.stringify({inventory:rows.map(({route,type})=>({route,type})),referenceDomains:[...referenceDomains].sort()}));
