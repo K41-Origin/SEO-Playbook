@@ -12,4 +12,6 @@ Before activation: verify published container and dedicated stream, actual netwo
 
 ## Automatic initialization candidate
 
-Owner requests automatic production tag loading without an opt-in button. Candidate initializes GTM with all storage and advertising consent denied, adds a visible disclosure, and does not dispatch custom analytics events in production until provider configuration and lawful processing conditions are reconciled. Limited cookieless signals may occur; no claim of full analytics or legal compliance. Test and local modes retain their explicit opt-in. Do not publish or run CI until the consolidated remediation is ready.
+Owner requests automatic production tag loading without an opt-in button. Candidate initializes GTM with all storage and advertising consent denied, adds a visible disclosure, and dispatches approved custom events to the data layer automatically while Google storage consent remains denied. Limited cookieless signals may occur; no claim of full analytics or legal compliance. Test and local modes retain their explicit opt-in. Do not publish or run CI until the consolidated remediation is ready.
+
+Owner directs scoped implementation integration and defers provider administration, actual delivery validation and active comparative performance to Maintenance & Operations. Data layer dispatch is not proof of GA4 collection. No full analytics acceptance or legal compliance claim. Published configuration remains unverified and may emit unapproved automatic events. CI remains deferred until owner directs consolidated validation.
