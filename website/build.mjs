@@ -7,6 +7,8 @@ import {renderContent} from './lib/content.mjs';
 import {page} from './lib/template.mjs';
 import {search} from './lib/features.mjs';
 const referenceDomains=new Set();
+const testId=process.env.O4_TEST_MEASUREMENT_ID||'';
+if(process.env.O4_PROVIDER_TEST==='1'&&(!/^G-[A-Z0-9]+$/.test(testId)||testId==='G-WQZDC3Y7QN'||process.env.O4_CANDIDATE!=='1'))throw Error('Provider test requires an isolated authorized test stream');
 const records=[], provenance=JSON.parse(fs.readFileSync('sitemap-lastmod.json','utf8')), fingerprints=new Map();
 const before=sourceDigest(), {metadata}=loadMetadata(rows);
 fs.rmSync('dist',{recursive:true,force:true});
@@ -25,7 +27,7 @@ if(process.env.O4_CANDIDATE==='1'&&origin==='https://k41x0.github.io'&&base==='/
  put('assets/measurement-config.json',JSON.stringify({inventory:rows.map(({route,type})=>({route,type})),referenceDomains:[...referenceDomains].sort()}));
  for(const name of ['measurement-contract','measurement-browser'])put('assets/'+name+'.mjs',fs.readFileSync('lib/'+name+'.mjs'));
  put('assets/measurement-entry.mjs',fs.readFileSync('assets/measurement-entry.mjs'));
- for(const route of [...rows.map(r=>r.route),'search/']){const file='dist/'+route+'index.html';fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace('</body>','<script type="module" '+(process.env.O4_PROVIDER_TEST==='1'?'data-measurement-provider="test" ':'')+'src="'+base+'/assets/measurement-entry.mjs"></script></body>'))}
+ for(const route of [...rows.map(r=>r.route),'search/']){const file='dist/'+route+'index.html';fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace('</body>','<script type="module" '+(process.env.O4_PROVIDER_TEST==='1'?'data-measurement-provider="'+testId+'" ':'')+'src="'+base+'/assets/measurement-entry.mjs"></script></body>'))}
 }
 put('assets/search.js',fs.readFileSync('assets/search.js'));
 put('assets/site.css',fs.readFileSync('assets/site.css'));
