@@ -1,0 +1,38 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+function walk(root,dir=''){
+ return fs.readdirSync(path.join(root,dir),{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name)).flatMap(e=>{
+  const p=dir?dir+'/'+e.name:e.name;if(e.isSymbolicLink())throw Error('Symlink in release: '+p);
+  if(e.isDirectory())return walk(root,p);if(!e.isFile())throw Error('Nonregular release file '+p);const bytes=fs.readFileSync(path.join(root,p));return [{path:p,bytes:bytes.length,sha256:hash(bytes)}];
+ });
+}
+export function manifest(root,revision,lock,inventory,environment={}){
+ if(!/^[a-f0-9]{40}$/.test(revision))throw Error('Release revision required');
+ const files=walk(root);return {version:1,revision,lockSha256:hash(lock),inventorySha256:hash(inventory),environment,files,artifactDigest:hash(JSON.stringify(files))};
+}
+export function verifyManifest(root,m,revision,lock,inventory){
+ const actual=manifest(root,revision,lock,inventory,m.environment);assert.deepEqual(actual,m);return actual;
+}
+export function validateShards(reports,inventory,base,count,digest){
+ assert.equal(reports.length,count);const seen=new Set(),indices=new Set(),expected=new Set(inventory.map(r=>base+'/'+r.route));let semantic;
+ for(const report of reports){
+  assert.deepEqual(report.counts,{});assert.equal(report.artifactDigest,digest);
+  const c=report.checks;assert.equal(c.browserShard.count,count);assert.ok(Number.isInteger(c.browserShard.index)&&c.browserShard.index>=0&&c.browserShard.index<count&&!indices.has(c.browserShard.index));indices.add(c.browserShard.index);
+  assert.equal(c.inventory,inventory.length);assert.equal(c.search,true);
+  if(semantic===undefined)semantic=c.semanticDigest;else assert.equal(c.semanticDigest,semantic);
+  for(const row of c.browser){assert.ok(expected.has(row.url)&&!seen.has(row.url));assert.ok(row.nojsMain&&!row.metrics.overflow&&!row.violations.some(v=>['critical','serious'].includes(v.impact)));seen.add(row.url);}
+ }
+ assert.deepEqual([...seen].sort(),[...expected].sort());return {shards:count,resources:seen.size,artifactDigest:digest,semanticDigest:semantic};
+}
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ const [cmd,...args]=process.argv.slice(2),revision=process.env.GITHUB_SHA,lock=fs.readFileSync('package-lock.json'),inventory=fs.readFileSync('inventory.json');
+ if(cmd==='create'){const m=manifest('dist',revision,lock,inventory,{node:process.version,platform:process.platform,arch:process.arch,browser:process.env.RELEASE_BROWSER||null,runnerImage:process.env.ImageVersion||null});fs.writeFileSync('release-manifest.json',JSON.stringify(m,null,2));console.log(m.artifactDigest)}
+ else if(cmd==='verify'){const m=JSON.parse(fs.readFileSync('release-manifest.json'));verifyManifest('dist',m,revision,lock,inventory);console.log(m.artifactDigest)}
+ else if(cmd==='bind-report'){const m=JSON.parse(fs.readFileSync('release-manifest.json'));verifyManifest('dist',m,revision,lock,inventory);const r=JSON.parse(fs.readFileSync('validation.json'));assert.deepEqual(r.counts,{});r.artifactDigest=m.artifactDigest;fs.writeFileSync('validation.json',JSON.stringify(r,null,2))}
+ else if(cmd==='aggregate'){const m=JSON.parse(fs.readFileSync('release-manifest.json'));verifyManifest('dist',m,revision,lock,inventory);const reports=args.map(p=>JSON.parse(fs.readFileSync(p)));const r=validateShards(reports,JSON.parse(inventory),process.env.BASE||'',4,m.artifactDigest);fs.writeFileSync('release-validation.json',JSON.stringify(r,null,2));console.log(JSON.stringify(r))}
+ else throw Error('Unknown release contract command');
+}

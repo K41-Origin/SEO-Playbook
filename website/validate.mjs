@@ -7,7 +7,7 @@ import {observePageElements,summarizePageElements} from './lib/page-element-evid
 import {observeLinks,summarizeLinkEvidence} from './lib/link-evidence.mjs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import {gzipSync} from 'node:zlib';
+import {gzipSync,gunzipSync} from 'node:zlib';
 import {load} from 'cheerio';
 import {chromium} from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
@@ -18,7 +18,7 @@ const {metadata}=loadMetadata(rows);
 const issues=[], checks={}, pages=new Map(), linkRecords=[], elementRecords=[], socialRecords=[], add=(type,source,target)=>issues.push({type,source,target});
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(path.join(d,x.name)):[path.join(d,x.name)]);
 const files=walk('dist');
-const allowed=new Set([...rows.map(r=>'dist/'+r.route+'index.html'),'dist/search/index.html','dist/assets/search.js','dist/assets/search-index.json',...rows.map(r=>'dist/'+cardPath(r))]);if((process.env.O4_PRODUCTION==='1'||process.env.O4_CANDIDATE==='1')&&origin==='https://k41x0.github.io'&&base==='/SEO-Playbook')for(const name of ['measurement-config.json','measurement-contract.mjs','measurement-browser.mjs','measurement-entry.mjs'])allowed.add('dist/assets/'+name);
+const allowed=new Set([...rows.map(r=>'dist/'+r.route+'index.html'),'dist/search/index.html','dist/assets/search.js','dist/assets/search-index.json','dist/assets/search-index.bin',...rows.map(r=>'dist/'+cardPath(r))]);if((process.env.O4_PRODUCTION==='1'||process.env.O4_CANDIDATE==='1')&&origin==='https://k41x0.github.io'&&base==='/SEO-Playbook')for(const name of ['measurement-config.json','measurement-contract.mjs','measurement-browser.mjs','measurement-entry.mjs'])allowed.add('dist/assets/'+name);
 for(const f of files)if(!allowed.has(f)&&!/^dist\/(?:assets\/(?:site\.css|katex\/(?:katex\.min\.css|fonts\/[\w.-]+\.woff2))|sitemap(?:-[a-z0-9-]+)?\.xml|404\.html|\.nojekyll|robots\.txt)$/.test(f))add('publication-allowlist',f);
 for(const [url,r] of urls){
  const f=path.join('dist',r.route,'index.html');
@@ -55,7 +55,10 @@ for(const [url,r] of urls){
 const searchHtml=load(fs.readFileSync('dist/search/index.html','utf8'));if(searchHtml('meta[name=robots]').attr('content')!=='noindex')add('search-indexability','search');
 if(!utilityContract(searchHtml))add('utility-contract','search');for(const issue of inspectHead(searchHtml).failures)add(issue,'search');
 if(fs.existsSync('dist/404.html')){const errorHtml=load(fs.readFileSync('dist/404.html','utf8'));if(!utilityContract(errorHtml))add('utility-contract','404');for(const issue of inspectHead(errorHtml).failures)add(issue,'404')}
-const records=JSON.parse(fs.readFileSync('dist/assets/search-index.json','utf8'));if(records.length!==rows.length||new Set(records.map(r=>r.url)).size!==rows.length||records.some(r=>!urls.has(r.url)||!r.text))add('search-inventory','search');
+const rawIndex=fs.readFileSync('dist/assets/search-index.json'),compressedIndex=fs.readFileSync('dist/assets/search-index.bin');
+try{if(!gunzipSync(compressedIndex).equals(rawIndex)||compressedIndex.length>=rawIndex.length)add('search-compressed-index','search')}catch(e){add('search-compressed-index','search',String(e))}
+checks.searchTransport={rawBytes:rawIndex.length,compressedBytes:compressedIndex.length};
+const records=JSON.parse(rawIndex.toString('utf8'));if(records.length!==rows.length||new Set(records.map(r=>r.url)).size!==rows.length||records.some(r=>!urls.has(r.url)||!r.text))add('search-inventory','search');
 const normalize=(href,src)=>{try{const u=new URL(href,origin+src);return u.origin===origin?u:null}catch{return null}};
 const edges=new Map();let knowledgeOccurrences=0;
 for(const [src,p] of pages){
@@ -86,12 +89,16 @@ if(urls.size!==rows.length||pages.size!==rows.length)add('inventory-count',mode,
 checks.inventory=pages.size;checks.reachable=depth.size;checks.maxDepth=Math.max(...depth.values());checks.sitemap=checks.sitemapDocument?.count??0;checks.has404=fs.existsSync('dist/404.html');
 checks.semanticDigest=crypto.createHash('sha256').update(JSON.stringify([...pages].map(([u,p])=>[u,p.title,p.main,p.canonical,[...p.ids].sort(),p.links,p.contract.graph,p.contract.directives,p.contract.description]))).digest('hex');
 checks.assets=Object.fromEntries(['.js','.css','.woff2','.json'].map(ext=>[ext,files.filter(f=>f.endsWith(ext)).reduce((n,f)=>n+gzipSync(fs.readFileSync(f)).length,0)]));
+const shardCount=Number(process.env.BROWSER_SHARD_COUNT||1),shardIndex=Number(process.env.BROWSER_SHARD_INDEX||0);
+if(!Number.isInteger(shardCount)||shardCount<1||shardCount>16||!Number.isInteger(shardIndex)||shardIndex<0||shardIndex>=shardCount||shardCount>1&&process.env.FULL_BROWSER!=='1')throw Error('Invalid browser shard contract');
+checks.browserShard={index:shardIndex,count:shardCount};
+const browserUrls=[...urls.keys()].filter(u=>process.env.FULL_BROWSER==='1'||u===base+'/'||/semantic-information-architecture|evaluation-metrics|seo-metrics-kpis|\\/semantic-seo\\/$/.test(u)).filter((_,i)=>i%shardCount===shardIndex);
 const server=http.createServer((req,res)=>{let u=new URL(req.url,'http://localhost');let rel=u.pathname.slice(base.length).replace(/^\/+/,'');let f=path.join('dist',rel);if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!fs.existsSync(f)){res.statusCode=404;res.end();return}res.setHeader('Content-Type',f.endsWith('.html')?'text/html':f.endsWith('.css')?'text/css':f.endsWith('.json')?'application/json':f.endsWith('.js')?'text/javascript':'application/octet-stream');res.end(fs.readFileSync(f))});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
-try{browser=await chromium.launch({headless:true});checks.browser=[];for(const url of [...urls.keys()].filter(u=>process.env.FULL_BROWSER==='1'||u===base+'/'||/semantic-information-architecture|evaluation-metrics|seo-metrics-kpis|\/semantic-seo\/$/.test(u))){
+try{browser=await chromium.launch({headless:true});checks.browser=[];for(const url of browserUrls){
  const context=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:true});const page=await context.newPage();await page.goto('http://127.0.0.1:'+server.address().port+url);const axe=await new AxeBuilder({page}).analyze();const metrics=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,resources:performance.getEntriesByType('resource').map(x=>({name:x.name,bytes:x.encodedBodySize})),main:!!document.querySelector('main')?.textContent.trim()}));const nojs=await browser.newContext({javaScriptEnabled:false});const np=await nojs.newPage();await np.goto('http://127.0.0.1:'+server.address().port+url);const nojsMain=await np.locator('main').textContent();checks.browser.push({url,violations:axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length})),metrics,nojsMain:!!nojsMain?.trim()});await nojs.close();await context.close();
  } const sp=await browser.newPage();await sp.goto('http://127.0.0.1:'+server.address().port+base+'/search/');await sp.locator('#query').fill('semantic');await sp.locator('button').click();await sp.locator('#results a').first().waitFor({timeout:10000});checks.search=true;await sp.close();}catch(e){add('browser-test-error',mode,String(e))}finally{await browser?.close();server.close()}
 for(const b of checks.browser||[]){if(!b.nojsMain)add('nojs-main',b.url);if(b.metrics.overflow)add('mobile-overflow',b.url);for(const v of b.violations)if(['critical','serious'].includes(v.impact))add('accessibility-'+v.id,b.url,v.nodes);}
-if(!checks.browser?.length)add('browser-coverage',mode);
+if(!checks.browser?.length||JSON.stringify(checks.browser.map(b=>b.url))!==JSON.stringify(browserUrls)||checks.search!==true)add('browser-coverage',mode);
 const counts={};for(const i of issues)counts[i.type]=(counts[i.type]||0)+1;
 fs.writeFileSync('validation.json',JSON.stringify({mode,variant,checks,counts,issues},null,2));console.log(JSON.stringify({mode,variant,checks:{...checks,linkEvidence:checks.linkEvidence.summary,pageElements:checks.pageElements.summary,socialHead:checks.socialHead.summary,browser:checks.browser?.map(b=>({url:b.url,violations:b.violations,nojsMain:b.nojsMain,overflow:b.metrics.overflow}))},counts,issues:issues.filter(i=>i.type!=='description-missing')},null,2));
