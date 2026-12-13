@@ -13,6 +13,12 @@ if(location.origin===productionOrigin&&location.pathname.startsWith(productionBa
   window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
   const script=document.createElement('script');script.async=true;script.referrerPolicy='no-referrer';script.src='https://www.googletagmanager.com/gtm.js?id=GTM-WGLH96J6';document.head.append(script);
   const disclosure=document.createElement('p');disclosure.textContent='This site loads Google Tag Manager for website measurement. Analytics and advertising storage are denied by default. Google may receive limited network and cookieless measurement signals. ';const link=document.createElement('a');link.href='https://policies.google.com/privacy';link.textContent='Google Privacy Policy';disclosure.append(link);document.body.append(disclosure);
+  try{
+   const response=await fetch(productionBase+'assets/measurement-config.json',{credentials:'omit',referrerPolicy:'no-referrer'});
+   if(!response.ok)throw Error('configuration unavailable');
+   const config=await response.json();
+   attachMeasurement({document,location,...config,consent:()=>true,send:payload=>window.dataLayer.push({page_type:null,domain_id:null,navigation_type:null,destination_path:null,result_count:null,reference_domain:null,...payload,page_location:location.origin+location.pathname,page_referrer:''})});
+  }catch{/* Measurement failure must not impair content. */}
  }else{
  const panel=document.createElement('section'),button=document.createElement('button'),notice=document.createElement('p');
  panel.setAttribute('aria-label','Optional measurement preview');
