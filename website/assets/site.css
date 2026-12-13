@@ -19,7 +19,9 @@ a:hover{text-decoration-thickness:2px}
 main,nav,header,footer,.knowledge-content,.scroll,.page-frame>*{min-width:0;max-width:100%}
 main{width:100%;margin:auto;max-width:var(--reading)}
 .page-root main,.page-domain main{max-width:76rem}
-.page-root .knowledge-content,.page-domain .knowledge-content{max-width:var(--reading)}
+.page-domain .knowledge-content{max-width:var(--reading)}
+.page-root .knowledge-content{max-width:none}.page-root .knowledge-content>:not(.knowledge-discovery){max-width:var(--reading)}
+.page-root .domain-discovery{max-width:100%}
 h1,h2,h3,h4,h5,h6{color:var(--ink);line-height:1.28;overflow-wrap:anywhere}
 h1{font-size:clamp(1.85rem,3.2vw,2.25rem);font-weight:700;letter-spacing:-.025em;margin:.4rem 0 1.35rem}
 .knowledge-content h2{font-size:1.625rem;font-weight:650;margin:2.25rem 0 .8rem;padding-bottom:.35rem;border-bottom:1px solid var(--border)}
@@ -74,7 +76,7 @@ input,button{font:inherit}input[type=search]{max-width:100%;padding:.5rem .65rem
 @media(min-width:1200px){
  .page-topic main{max-width:100%;display:grid;grid-template-columns:minmax(0,var(--reading)) minmax(0,var(--toc));column-gap:var(--gap);justify-content:center;align-items:start}
  .page-topic .breadcrumbs{grid-column:1/-1}
- .page-topic h1{grid-column:1;grid-row:2}
+ .page-topic main>h1{grid-column:1;grid-row:2}
  .page-topic .toc{grid-column:2;grid-row:2/4;position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;scrollbar-gutter:stable;margin:0}
  .page-topic .knowledge-content{grid-column:1;grid-row:3}
 }

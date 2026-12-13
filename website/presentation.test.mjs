@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {load} from 'cheerio';
+import {rows,url} from './lib/inventory.mjs';
+import {renderContent} from './lib/content.mjs';
+import {page} from './lib/template.mjs';
+import {loadMetadata} from './lib/metadata.mjs';
+import {groupTopics,topics,presentContent} from './lib/presentation.mjs';
+const domain=rows.find(r=>r.id==='domain:07'),children=topics(domain);
+test('public groups cover actual domain inventory exactly, ambiguous mappings fall back',async()=>{
+ const groups=groupTopics(await renderContent(domain),children);
+ assert.equal(groups.length,3);assert.deepEqual(groups.flatMap(g=>g.items.map(t=>t.id)).sort(),children.map(t=>t.id).sort());
+ const incomplete=load('<h3>Group A — Example</h3><p><a href="'+url(children[0])+'">Only one</a></p>',null,false);
+ assert.equal(groupTopics(incomplete,children)[0].label,null);assert.equal(groupTopics(incomplete,children)[0].items.length,children.length);
+});
+test('all three page roles preserve actual rendered authored nodes, anchors and metadata',async()=>{
+ const {metadata}=loadMetadata(rows),groups=new Map([[domain.id,groupTopics(await renderContent(domain),children)]]);
+ for(const r of [rows[0],domain,children.find(t=>t.id==='topic:07.5')]){
+  const content=await renderContent(r),original=content.html(),$=load(page(r,content,metadata[r.id].description,metadata[r.id].title,groups));
+  assert.equal($('main h1').text(),r.title);assert.equal($('main').length,1);
+  assert.equal($('head meta[name=description]').attr('content'),metadata[r.id].description);
+  assert.equal($('header nav[aria-label="Global navigation"]').length,1);
+  assert.equal($('nav.domain-sidebar').length,r.type==='root'?0:1);
+  if(r.type==='topic')assert.equal($('nav.domain-sidebar a[aria-current=page]').attr('href'),url(r));
+  $('.knowledge-content [data-generated-navigation="1"]').remove();
+  assert.equal($('.knowledge-content').html(),original);
+ }
+});
+test('generated discovery ID collision fails closed',()=>{
+ assert.throws(()=>presentContent(rows[0],load('<h2 id="knowledge-discovery">Existing</h2>',null,false),new Map()),/conflicts/);
+});
