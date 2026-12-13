@@ -5,7 +5,7 @@ import os from 'node:os';
 import {spawn} from 'node:child_process';
 import {chromium} from 'playwright';
 import {rows} from './lib/inventory.mjs';
-const version='12.6.0',root=path.resolve('dist'),base=process.env.BASE??'/SEO-Playbook';
+const version=JSON.parse(fs.readFileSync('tools/lighthouse/package.json','utf8')).devDependencies.lighthouse,root=path.resolve('dist'),base=process.env.BASE??'/SEO-Playbook';
 const output=path.resolve('lighthouse-evidence');fs.mkdirSync(output,{recursive:true});
 const html=r=>fs.readFileSync(path.join(root,r.route,'index.html'),'utf8');
 const longest=[...rows].sort((a,b)=>Buffer.byteLength(html(b))-Buffer.byteLength(html(a)))[0];
@@ -32,7 +32,7 @@ try{
  for(const [i,route] of routes.entries())for(let repeat=1;repeat<=3;repeat++){
   const file=path.join(output,i+'-'+repeat+'.json');
   try{
-   await run('npx',['--yes','--package=lighthouse@'+version,'lighthouse','http://127.0.0.1:'+server.address().port+base+'/'+route,'--only-categories=performance','--form-factor=mobile','--throttling-method=simulate','--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage','--output=json','--output-path='+file,'--quiet'],{...process.env,CHROME_PATH:chromium.executablePath()});
+   await run(process.execPath,['tools/lighthouse/node_modules/lighthouse/cli/index.js','http://127.0.0.1:'+server.address().port+base+'/'+route,'--only-categories=performance','--form-factor=mobile','--throttling-method=simulate','--chrome-flags=--headless --no-sandbox --disable-dev-shm-usage','--output=json','--output-path='+file,'--quiet'],{...process.env,CHROME_PATH:chromium.executablePath()});
    const l=JSON.parse(fs.readFileSync(file,'utf8')),a=l.audits;
    if(l.lighthouseVersion!==version||l.runtimeError)throw Error(JSON.stringify(l.runtimeError??'version mismatch'));
    const metrics=Object.fromEntries(['first-contentful-paint','largest-contentful-paint','total-blocking-time','cumulative-layout-shift','server-response-time','speed-index'].map(k=>[k,a[k]?.numericValue??null]));

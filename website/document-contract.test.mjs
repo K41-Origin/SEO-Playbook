@@ -104,4 +104,3 @@ test('card paths reject private or unsafe IDs and PNG dimensions are checked',()
  assert.equal(inspectCard(header).width,1200);header.writeUInt32BE(1,20);assert.throws(()=>inspectCard(header));
 });
 
-import './release-contract.test.mjs';

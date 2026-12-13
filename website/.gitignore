@@ -1,0 +1,12 @@
+node_modules/
+dist/
+evidence/
+lighthouse-evidence/
+inventory.json
+validation.json
+*-evidence.json
+*-assurance.json
+release-manifest.json
+release-validation.json
+*-candidate.tar
+reports/

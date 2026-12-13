@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   pull_request:
     branches: [main]
-    paths: ['.github/workflows/website-deploy.yml', 'website/lib/release-contract.mjs', 'website/release-contract.test.mjs', 'website/validate.mjs']
+    paths: ['website/**', '.github/workflows/website-deploy.yml', '.github/dependabot.yml']
 permissions:
   contents: read
 concurrency:
@@ -23,17 +23,21 @@ jobs:
       run:
         working-directory: website
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: '22'
+          node-version-file: website/.node-version
           cache: npm
           cache-dependency-path: website/package-lock.json
       - run: npm ci --no-audit --no-fund
-      - run: node --test *.test.mjs
+      - run: npm test
       - run: npm audit --audit-level=low
+      - run: |
+          npm ci --prefix tools/lighthouse --no-audit --no-fund
+          npm audit --prefix tools/lighthouse --audit-level=low
   build:
     if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
@@ -42,23 +46,25 @@ jobs:
       run:
         working-directory: website
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: '22'
+          node-version-file: website/.node-version
           cache: npm
           cache-dependency-path: website/package-lock.json
       - run: npm ci --no-audit --no-fund
-      - run: npx playwright install chromium
+      - run: npm run browser:install
       - run: npm run build
+      - run: npm run toolchain:evidence
       - name: Bind immutable build output
         run: |
           export RELEASE_BROWSER="$(node --input-type=module -e 'import {chromium} from "playwright";const b=await chromium.launch();console.log(b.version());await b.close()')"
           node lib/release-contract.mjs create
-          tar -cf release-candidate.tar dist inventory.json release-manifest.json source-evidence.json sitemap-evidence.json sitemap-provenance-evidence.json
-      - uses: actions/upload-artifact@v4
+          tar -cf release-candidate.tar dist inventory.json release-manifest.json source-evidence.json sitemap-evidence.json sitemap-provenance-evidence.json toolchain-evidence.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: release-candidate
           path: website/release-candidate.tar
@@ -75,17 +81,18 @@ jobs:
       run:
         working-directory: website
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: '22'
+          node-version-file: website/.node-version
           cache: npm
           cache-dependency-path: website/package-lock.json
       - run: npm ci --no-audit --no-fund
-      - run: npx playwright install chromium
-      - uses: actions/download-artifact@v4
+      - run: npm run browser:install
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: release-candidate
           path: website
@@ -97,9 +104,9 @@ jobs:
           BROWSER_SHARD_COUNT: '4'
           BROWSER_SHARD_INDEX: ${{ matrix.shard }}
         run: |
-          node validate.mjs custom production
+          npm run validate -- custom production
           node lib/release-contract.mjs bind-report
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: release-validation-${{ matrix.shard }}
@@ -114,28 +121,29 @@ jobs:
       run:
         working-directory: website
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: '22'
+          node-version-file: website/.node-version
           cache: npm
           cache-dependency-path: website/package-lock.json
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: release-candidate
           path: website
       - run: |
           tar -xf release-candidate.tar
           node lib/release-contract.mjs verify
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           pattern: release-validation-*
           path: website/reports
       - name: Enforce complete non-overlapping browser coverage
         run: node lib/release-contract.mjs aggregate reports/*/validation.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: release-evidence
           path: |
@@ -147,8 +155,9 @@ jobs:
             website/inventory.json
             website/sitemap-evidence.json
             website/sitemap-provenance-evidence.json
+            website/toolchain-evidence.json
           retention-days: 30
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         with:
           path: website/dist
@@ -163,13 +172,13 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: release-evidence
           path: release-evidence
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
       - name: Verify delivery
         env:
           SITE: ${{ steps.deployment.outputs.page_url }}

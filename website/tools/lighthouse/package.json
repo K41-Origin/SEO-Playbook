@@ -1,0 +1,7 @@
+{
+  "name": "seo-playbook-lighthouse",
+  "private": true,
+  "devDependencies": {
+    "lighthouse": "13.8.0"
+  }
+}

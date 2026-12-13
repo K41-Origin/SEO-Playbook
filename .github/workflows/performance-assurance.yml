@@ -17,21 +17,23 @@ jobs:
       run:
         working-directory: website
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: '22'
+          node-version-file: website/.node-version
           cache: npm
           cache-dependency-path: website/package-lock.json
       - run: npm ci --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium
+      - run: npm run browser:install -- --with-deps
       - run: npm run build
+      - run: npm run toolchain:evidence
       - run: |
           node lib/release-contract.mjs create
-          tar -cf performance-candidate.tar dist inventory.json release-manifest.json
-      - uses: actions/upload-artifact@v4
+          tar -cf performance-candidate.tar dist inventory.json release-manifest.json toolchain-evidence.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: performance-candidate
           path: website/performance-candidate.tar
@@ -48,34 +50,43 @@ jobs:
       run:
         working-directory: website
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: '22'
+          node-version-file: website/.node-version
           cache: npm
           cache-dependency-path: website/package-lock.json
       - run: npm ci --no-audit --no-fund
-      - run: npx playwright install --with-deps chromium
-      - uses: actions/download-artifact@v4
+      - run: npm run browser:install -- --with-deps
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: performance-candidate
           path: website
       - run: |
           tar -xf performance-candidate.tar
           node lib/release-contract.mjs verify
+      - run: mv toolchain-evidence.json build-toolchain-evidence.json
+      - run: npm run toolchain:evidence
       - if: matrix.suite == 'lab'
-        run: node assure-performance.mjs
+        run: npm run assure:performance
+      - if: matrix.suite == 'lighthouse'
+        run: |
+          npm ci --prefix tools/lighthouse --no-audit --no-fund
+          npm audit --prefix tools/lighthouse --audit-level=low
       - if: matrix.suite == 'lighthouse'
         env:
           GITHUB_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: node assure-lighthouse.mjs
-      - uses: actions/upload-artifact@v4
+        run: npm run assure:lighthouse
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: performance-${{ matrix.suite }}
           path: |
+            website/build-toolchain-evidence.json
+            website/toolchain-evidence.json
             website/performance-assurance.json
             website/lighthouse-evidence/
           if-no-files-found: error
@@ -85,15 +96,18 @@ jobs:
     if: always()
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: performance-lab
-          path: evidence
-      - uses: actions/download-artifact@v4
+          path: evidence/lab
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: performance-lighthouse
-          path: evidence
-      - uses: actions/upload-artifact@v4
+          path: evidence/lighthouse
+      - run: |
+          cp evidence/lab/performance-assurance.json evidence/
+          cp -r evidence/lighthouse/lighthouse-evidence evidence/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: performance-assurance
           path: evidence/

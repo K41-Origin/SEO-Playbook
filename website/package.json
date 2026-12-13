@@ -2,7 +2,19 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "test": "node --test *.test.mjs",
+    "validate": "node validate.mjs",
+    "assure:rendering": "node assure-rendering.mjs",
+    "assure:schema": "node assure-schema.mjs",
+    "assure:performance": "node assure-performance.mjs",
+    "assure:lighthouse": "node assure-lighthouse.mjs",
+    "assure:measurement": "node assure-measurement.mjs",
+    "audit:live": "node audit-live.mjs",
+    "audit:variants": "node audit-url-variants.mjs",
+    "toolchain:evidence": "node lib/toolchain-evidence.mjs",
+    "browser:install": "playwright install chromium",
+    "browser:install:all": "playwright install --with-deps chromium firefox webkit"
   },
   "dependencies": {
     "unified": "11.0.5",
@@ -22,5 +34,10 @@
   "overrides": {
     "katex": "$katex",
     "css-what": "8.1.0"
-  }
+  },
+  "engines": {
+    "node": ">=24.22.3 <25",
+    "npm": ">=11.19.1 <12"
+  },
+  "packageManager": "npm@11.19.1"
 }
