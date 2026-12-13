@@ -87,9 +87,12 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: performance-[!c]*
+          name: performance-lab
           path: evidence
-          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: performance-lighthouse
+          path: evidence
       - uses: actions/upload-artifact@v4
         with:
           name: performance-assurance
