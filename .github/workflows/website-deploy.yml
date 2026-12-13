@@ -1,24 +1,27 @@
 name: Website deployment
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/website-deploy.yml', 'website/lib/release-contract.mjs', 'website/release-contract.test.mjs', 'website/validate.mjs']
 permissions:
   contents: read
 concurrency:
-  group: github-pages
+  group: github-pages-${{ github.event_name == 'workflow_dispatch' && 'release' || github.ref }}
   cancel-in-progress: false
+env:
+  BASE: /SEO-Playbook
+  ORIGIN: https://k41x0.github.io
+  FULL_BROWSER: '1'
+  O4_PRODUCTION: '1'
 jobs:
-  build:
-    if: github.ref == 'refs/heads/main'
+  preflight:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
       run:
         working-directory: website
-    env:
-      BASE: /SEO-Playbook
-      ORIGIN: https://k41x0.github.io
-      FULL_BROWSER: '1'
-      O4_PRODUCTION: '1'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,28 +29,132 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: npm
+          cache-dependency-path: website/package-lock.json
       - run: npm ci --no-audit --no-fund
-      - run: node --test metadata.test.mjs identity.test.mjs sitemap.test.mjs
+      - run: node --test *.test.mjs
       - run: npm audit --audit-level=low
+  build:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci --no-audit --no-fund
       - run: npx playwright install chromium
       - run: npm run build
-      - run: node validate.mjs custom production
-      - run: node --input-type=module -e 'import fs from "node:fs";if(Object.keys(JSON.parse(fs.readFileSync("validation.json")).counts).length)process.exit(1)'
+      - name: Bind immutable build output
+        run: |
+          export RELEASE_BROWSER="$(node --input-type=module -e 'import {chromium} from "playwright";const b=await chromium.launch();console.log(b.version());await b.close()')"
+          node lib/release-contract.mjs create
+          tar -cf release-candidate.tar dist inventory.json release-manifest.json source-evidence.json sitemap-evidence.json sitemap-provenance-evidence.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-candidate
+          path: website/release-candidate.tar
+          retention-days: 7
+  quality:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-candidate
+          path: website
+      - run: |
+          tar -xf release-candidate.tar
+          node lib/release-contract.mjs verify
+      - name: Validate exact candidate, browser shard
+        env:
+          BROWSER_SHARD_COUNT: '4'
+          BROWSER_SHARD_INDEX: ${{ matrix.shard }}
+        run: |
+          node validate.mjs custom production
+          node lib/release-contract.mjs bind-report
       - uses: actions/upload-artifact@v4
         if: always()
         with:
+          name: release-validation-${{ matrix.shard }}
+          path: website/validation.json
+          if-no-files-found: error
+          retention-days: 30
+  package:
+    needs: [preflight, quality]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-candidate
+          path: website
+      - run: |
+          tar -xf release-candidate.tar
+          node lib/release-contract.mjs verify
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: release-validation-*
+          path: website/reports
+      - name: Enforce complete non-overlapping browser coverage
+        run: node lib/release-contract.mjs aggregate reports/*/validation.json
+      - uses: actions/upload-artifact@v4
+        with:
           name: release-evidence
           path: |
+            website/reports/
+            website/release-validation.json
             website/validation.json
+            website/release-manifest.json
             website/source-evidence.json
             website/inventory.json
             website/sitemap-evidence.json
             website/sitemap-provenance-evidence.json
+          retention-days: 30
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         with:
           path: website/dist
   deploy:
-    needs: build
+    needs: package
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     permissions:
       pages: write
@@ -113,3 +220,23 @@ jobs:
           curl --fail "${SITE%/}/seo-fundamentals/" -o domain.html
           curl --fail "${SITE%/}/search/" -o search.html
           test "$(curl -s -o /dev/null -w '%{http_code}' "${SITE%/}/__missing_foundation_probe__/")" = 404
+          python3 - <<'PY'
+          import json, hashlib, urllib.request, os
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          manifest=json.loads(Path("release-evidence/release-manifest.json").read_text())
+          assert manifest["revision"]==os.environ["GITHUB_SHA"]
+          site=os.environ["SITE"].rstrip("/")+"/"
+          assert site=="https://k41x0.github.io/SEO-Playbook/"
+          paths={"index.html","seo-fundamentals/index.html","search/index.html","assets/site.css","assets/search.js","assets/search-index.json","assets/search-index.bin","assets/social/root.png"}
+          files=[f for f in manifest["files"] if f["path"] in paths]
+          assert len(files)==len(paths)
+          def check(f):
+              address=site+f["path"].removesuffix("index.html") if f["path"].endswith("index.html") else site+f["path"]
+              with urllib.request.urlopen(urllib.request.Request(address,headers={"Accept-Encoding":"identity"}),timeout=30) as res:
+                  data=res.read()
+                  assert res.status==200 and res.url==address and hashlib.sha256(data).hexdigest()==f["sha256"], f["path"]
+              return f["path"]
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              print("Sampled deployed release hashes:",list(pool.map(check,files)))
+          PY

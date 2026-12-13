@@ -103,3 +103,5 @@ test('card paths reject private or unsafe IDs and PNG dimensions are checked',()
  const header=Buffer.alloc(33);Buffer.from([137,80,78,71,13,10,26,10]).copy(header);header.writeUInt32BE(13,8);header.write('IHDR',12);header.writeUInt32BE(1200,16);header.writeUInt32BE(630,20);
  assert.equal(inspectCard(header).width,1200);header.writeUInt32BE(1,20);assert.throws(()=>inspectCard(header));
 });
+
+import './release-contract.test.mjs';
