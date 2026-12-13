@@ -27,7 +27,7 @@ jobs:
         run: npm run build
         env:
           BASE: /SEO-Playbook
-          ORIGIN: https://k41-origin.github.io
+          ORIGIN: https://k41x0.github.io
       - run: node assure-performance.mjs
       - name: Pinned Lighthouse diagnostics
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
