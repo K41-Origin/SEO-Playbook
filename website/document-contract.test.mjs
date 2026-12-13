@@ -45,3 +45,33 @@ test('link context retains table question and anchor vicinity in long paragraphs
  assert.ok(paragraph.context.includes('the mechanism'));
  assert.ok(paragraph.context.length<=320);
 });
+
+import {observePageElements,summarizePageElements} from './lib/page-element-evidence.mjs';
+const fixtureMetadata={title:'Example | SEO-Playbook',description:'A precise description'};
+const fixtureResource={id:'topic:01.1',f:'01/example.md',type:'topic',title:'Example'};
+const fixtureElements=(head,main)=>load('<html lang="en"><head>'+head+'</head><body><main>'+main+'</main></body></html>');
+const validHead='<title>Example | SEO-Playbook</title><meta name="description" content="A precise description">';
+test('page element evidence checks expected metadata and preserves content outline',()=>{
+ const e=observePageElements(fixtureElements(validHead,'<h1>Example</h1><h2 id="a">Section</h2><h3 id="b">Detail</h3><svg><title>Accessible icon</title></svg>'),fixtureResource,fixtureMetadata);
+ assert.deepEqual(e.failures,[]);assert.deepEqual(e.observations,[]);assert.equal(e.observed.headings.length,3);
+});
+test('page element contract detects duplicate title, wrong description and duplicate description',()=>{
+ for(const head of [validHead+'<title>Another</title>',validHead.replace('A precise description','Wrong'),validHead+'<meta name="DESCRIPTION" content="A precise description">']){
+  assert.ok(observePageElements(fixtureElements(head,'<h1>Example</h1>'),fixtureResource,fixtureMetadata).failures.length);
+ }
+});
+test('heading and image diagnostics do not impose editorial meaning or automatic hierarchy correction',()=>{
+ const e=observePageElements(fixtureElements(validHead,'<h1>Example</h1><h3 id="skip">Jump</h3><h2></h2><img src="a.png" alt=""><a href="/"><img src="b.png" alt=""></a>'),fixtureResource,fixtureMetadata);
+ assert.deepEqual(e.failures,[]);
+ assert.deepEqual(e.observations.map(x=>x.type),['heading-level-skip','empty-heading','heading-id-missing','linked-image-empty-alt-review']);
+});
+test('TOC matches real sections and excludes navigation heading',()=>{
+ const body='<h1>Example</h1><nav class="toc"><a href="#a">A</a><a href="#b">B</a><a href="#c">C</a><a href="#d">D</a></nav><h2 id="a">A</h2><h3 id="b">B</h3><h2 id="c">C</h2><h2 id="d">D</h2><nav><h2>Explore</h2></nav>';
+ assert.deepEqual(observePageElements(fixtureElements(validHead,body),fixtureResource,fixtureMetadata).failures,[]);
+ assert.ok(observePageElements(fixtureElements(validHead,body.replace('href="#b"','href="#wrong"')),fixtureResource,fixtureMetadata).failures.includes('toc-outline-contract'));
+});
+test('normalized duplicates retain distinct source IDs',()=>{
+ const a=observePageElements(fixtureElements(validHead,'<h1>Example</h1>'),fixtureResource,fixtureMetadata);
+ const b=structuredClone(a);b.id='topic:01.2';b.observed.title=' EXAMPLE  | SEO-Playbook ';b.observed.description='a precise DESCRIPTION';
+ const s=summarizePageElements([a,b]).summary;assert.deepEqual(s.duplicateTitles[0].ids,[a.id,b.id]);assert.deepEqual(s.duplicateDescriptions[0].ids,[a.id,b.id]);
+});
