@@ -35,3 +35,13 @@ test('private link URL detection and unresolved destination evidence',()=>{
  assert.deepEqual(report.records.map(x=>x.outcome),['missing-fragment','missing-local-target']);
  assert.equal(report.summary.unresolved,2);
 });
+
+test('link context retains table question and anchor vicinity in long paragraphs',()=>{
+ const topic={id:'topic:01.1',route:'a/',type:'topic'},target={id:'topic:01.2',route:'b/',type:'topic'};
+ const urls=new Map([['/a/',topic],['/b/',target]]);
+ const $=load('<main><h2>Handoffs</h2><table><tbody><tr><td>How do I diagnose this?</td><td><a href="/b/">Diagnosis</a></td></tr></tbody></table><p>'+('Background '.repeat(70))+'Use <a href="/b/">the mechanism</a> here.</p></main>');
+ const [table,paragraph]=observeLinks($,topic,urls,origin,base).observations;
+ assert.equal(table.context,'How do I diagnose this? | Diagnosis');
+ assert.ok(paragraph.context.includes('the mechanism'));
+ assert.ok(paragraph.context.length<=320);
+});

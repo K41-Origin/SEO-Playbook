@@ -42,7 +42,14 @@ export function observeLinks($,source,urls,origin,base){
   if(!target)kind='utility-or-other-local';
   if(u.pathname===src&&u.hash)kind='fragment-navigation';
   const visible=clean(a.text()),alt=clean(a.find('img[alt]').map((i,e)=>$(e).attr('alt')).get().join(' '));
-  const context=insideMain&&['body-link','related','reference'].includes(kind)?clean(a.closest('p,li,td,th,blockquote').first().text()).slice(0,320):'';
+  let context='';
+  if(insideMain&&['body-link','related','reference'].includes(kind)){
+   const tr=a.closest('tr');
+   const raw=tr.length?tr.children('td,th').map((_,e)=>clean($(e).text())).get().join(' | '):clean(a.closest('p,li,blockquote').first().text());
+   const label=visible||alt||clean(a.attr('aria-label')),at=label?raw.indexOf(label):-1;
+   const start=at<0?0:Math.max(0,Math.min(at-120,raw.length-320));
+   context=raw.slice(start,start+320);
+  }
   observations.push({sourceId:source.id,targetId:target?.id??null,pathname:u.pathname,fragment:u.hash||null,query:u.search||null,anchor:visible||alt||clean(a.attr('aria-label')),anchorSource:visible?'text':alt?'image-alt':a.attr('aria-label')?'aria-label':'empty',kind,placement,section:insideMain?section||null:null,subsection:insideMain?subsection||null:null,context});
  });
  return {observations,privateReferences};
