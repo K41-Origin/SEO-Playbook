@@ -141,6 +141,7 @@ jobs:
           path: |
             website/reports/
             website/release-validation.json
+            website/validation.json
             website/release-manifest.json
             website/source-evidence.json
             website/inventory.json
@@ -219,3 +220,23 @@ jobs:
           curl --fail "${SITE%/}/seo-fundamentals/" -o domain.html
           curl --fail "${SITE%/}/search/" -o search.html
           test "$(curl -s -o /dev/null -w '%{http_code}' "${SITE%/}/__missing_foundation_probe__/")" = 404
+          python3 - <<'PY'
+          import json, hashlib, urllib.request, os
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          manifest=json.loads(Path("release-evidence/release-manifest.json").read_text())
+          assert manifest["revision"]==os.environ["GITHUB_SHA"]
+          site=os.environ["SITE"].rstrip("/")+"/"
+          assert site=="https://k41x0.github.io/SEO-Playbook/"
+          paths={"index.html","seo-fundamentals/index.html","search/index.html","assets/site.css","assets/search.js","assets/search-index.json","assets/search-index.bin","assets/social/root.png"}
+          files=[f for f in manifest["files"] if f["path"] in paths]
+          assert len(files)==len(paths)
+          def check(f):
+              address=site+f["path"].removesuffix("index.html") if f["path"].endswith("index.html") else site+f["path"]
+              with urllib.request.urlopen(urllib.request.Request(address,headers={"Accept-Encoding":"identity"}),timeout=30) as res:
+                  data=res.read()
+                  assert res.status==200 and res.url==address and hashlib.sha256(data).hexdigest()==f["sha256"], f["path"]
+              return f["path"]
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              print("Sampled deployed release hashes:",list(pool.map(check,files)))
+          PY

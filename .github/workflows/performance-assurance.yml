@@ -87,12 +87,11 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: performance-*
+          pattern: performance-[!c]*
           path: evidence
+          merge-multiple: true
       - uses: actions/upload-artifact@v4
         with:
           name: performance-assurance
-          path: |
-            evidence/performance-lab/
-            evidence/performance-lighthouse/
+          path: evidence/
           retention-days: 30
