@@ -12,7 +12,7 @@ permissions:
 jobs:
   proof:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 90
     defaults:
       run:
         working-directory: website
@@ -84,6 +84,7 @@ jobs:
           cp measurement-assurance.json evidence/
       - name: O4 paired local lab comparison (inactive transport)
         env:
+          O4_COMPARE: '1'
           BASE: /SEO-Playbook
           ORIGIN: https://k41x0.github.io
         run: |
