@@ -18,6 +18,7 @@ jobs:
       BASE: /SEO-Playbook
       ORIGIN: https://k41x0.github.io
       FULL_BROWSER: '1'
+      O4_PRODUCTION: '1'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -68,6 +69,7 @@ jobs:
         run: |
           curl --fail --retry 5 --retry-all-errors "${SITE%/}/" -o home.html
           grep -F '/SEO-Playbook/assets/site.css' home.html
+          grep -F 'data-measurement-production="1" data-measurement-provider="GTM-WGLH96J6"' home.html
           grep -F '<meta name="google-site-verification" content="Er9ANId3K6sXEe1Z2nbrJC1qiZBqE7Qknp1RS0HwSyk">' home.html
           curl --fail --retry 5 --retry-all-errors -D sitemap-headers.txt -o sitemap.xml -w '%{http_code} %{content_type}\n' "${SITE%/}/sitemap.xml" > sitemap-response.txt
           cat sitemap-response.txt
