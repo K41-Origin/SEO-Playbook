@@ -9,3 +9,7 @@ Owner-supplied version 1 export (2026-12-13) shows six enabled automatic event s
 The adapter queues default denied consent, grants analytics only after explicit opt-in, loads a single GTM script, and pushes validated event objects with sanitized page location and empty referrer. GTM must map only approved events and parameters to the isolated destination; disable automatic page views and duplicate dispatch. Data layer objects are not proof of actual provider payload. Withdrawal suppresses adapter events but does not establish cessation of all provider requests or cookie removal.
 
 Before activation: verify published container and dedicated stream, actual network payload including automatic provider events, denied and withdrawn behavior, privacy disclosure, consent persistence and shared-origin cookie scope. Compare active transport against baseline on the same runner and corpus. Verify production DebugView and reporting only after authorized activation. Local CI is not provider acceptance.
+
+## Automatic initialization candidate
+
+Owner requests automatic production tag loading without an opt-in button. Candidate initializes GTM with all storage and advertising consent denied, adds a visible disclosure, and does not dispatch custom analytics events in production until provider configuration and lawful processing conditions are reconciled. Limited cookieless signals may occur; no claim of full analytics or legal compliance. Test and local modes retain their explicit opt-in. Do not publish or run CI until the consolidated remediation is ready.
