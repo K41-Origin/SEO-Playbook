@@ -1,12 +1,13 @@
 import {load} from 'cheerio';
 import {rows,base,esc,url,link} from './inventory.mjs';
+import {loadMetadata} from './metadata.mjs';
 const sort=(a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true});
 const domains=()=>rows.filter(r=>r.type==='domain').sort(sort);
 export const topics=domain=>rows.filter(r=>r.type==='topic'&&r.parent===domain.route).sort(sort);
 export function siteHeader(){
  return '<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-brand" href="'+esc(url(rows[0]))+'">'+esc('SEO-Playbook')+'</a><nav aria-label="Global navigation" class="global-nav"><a href="'+esc(url(rows[0])+'#knowledge-discovery')+'">Arcs</a><a class="search-link" href="'+esc(base+'/search/')+'">Search knowledge</a></nav></div></header>';
 }
-export function siteFooter(){return '<footer class="site-footer"><div class="footer-inner"><a href="'+esc(url(rows[0]))+'">SEO-Playbook</a><nav aria-label="Footer navigation"><a href="'+esc(url(rows[0])+'#knowledge-discovery')+'">Knowledge arcs</a> <a href="'+esc(base+'/search/')+'">Search</a> <a href="'+esc(base+'/editorial-policy/')+'">Editorial Policy</a></nav></div></footer>'}
+export function siteFooter(){return '<footer class="site-footer"><div class="footer-inner"><nav aria-label="Footer navigation"><a href="'+esc(base+'/editorial-policy/')+'">Editorial Policy</a></nav></div></footer>'}
 export function groupTopics($,children){
  const found=[],byUrl=new Map(children.map(t=>[url(t),t]));let group=null;
  for(const e of $.root().children().toArray()){
@@ -28,6 +29,18 @@ export function sideNavigation(r,groups){
  const body=r.type==='topic'?'<p class="nav-back"><a href="'+esc(url(rows[0])+'#knowledge-discovery')+'">All arcs</a></p><p class="nav-parent">'+link(parent)+'</p>'+groupList(groups.get(parent.id)||[{label:null,items:topics(parent)}],r):groupList([{label:null,items:domains()}],r);
  return '<nav class="domain-sidebar" aria-label="Arc navigation"><details data-desktop-open="domain"><summary>'+label+'</summary><div class="sidebar-content">'+body+'</div></details></nav>';
 }
+// Remove only generated card decoration and navigation wrappers for authored-fidelity checks.
+export function restoreAuthoredContent($,scope){
+ scope.find('[data-generated-navigation="1"]').remove();
+ scope.find('[data-generated-arc-preview]').remove();
+ scope.find('a[data-arc-card-link]').each((_,el)=>{
+  const a=$(el),label=a.find('.arc-number').text()+' — '+a.find('.arc-title').text();
+  a.text(label).removeAttr('data-arc-card-link').removeAttr('class').removeAttr('aria-describedby');
+  a.parent().removeAttr('class');
+ });
+ const authored=scope.find('[data-authored-navigation="1"]');
+ if(authored.length)authored.replaceWith(authored.contents());
+}
 export function presentContent(r,$,groups){
  const source=$.html()||'';let body=load(source,null,false);
  if(r.type==='root'){
@@ -42,6 +55,18 @@ export function presentContent(r,$,groups){
   const end=listStart+listHtml.length;
   // Wrap the exact serialized range, including inter-element whitespace, so unwrapping preserves authored fidelity.
   body=load(source.slice(0,start)+'<nav id="knowledge-discovery" class="knowledge-discovery domain-discovery" aria-label="Knowledge navigation" data-authored-navigation="1">'+source.slice(start,end)+'</nav>'+source.slice(end),null,false);
+  const {metadata}=loadMetadata(rows),arcNav=body('#knowledge-discovery');
+  arcNav.find('ul > li').each((i,el)=>{
+   const li=body(el),a=li.children('a'),arc=domains()[i],number=arc.id.split(':')[1],label='Arc '+number;
+   const title=arc.title.replace(/^\d{2}\s*[—–:-]\s*/,'');
+   const summary=metadata[arc.id]?.description,previewId='arc-preview-'+number;
+   if(a.length!==1||li.text()!==a.text()||a.text()!==label+' — '+title||!summary?.trim()||body('#'+previewId).length)throw Error('Arc card source or metadata mismatch: '+arc.id);
+   li.attr('class','arc-card');
+   a.attr('class','arc-card-link').attr('data-arc-card-link','1').attr('aria-describedby',previewId)
+    .html('<span class="arc-number">'+esc(label)+'</span><span class="arc-title">'+esc(title)+'</span>');
+   li.append('<div class="arc-preview" id="'+previewId+'" data-generated-arc-preview="1">'+esc(summary)+'</div>');
+  });
+  arcNav.children('ul').before('<p class="arc-touch-hint" data-generated-arc-preview="1">Tap an Arc to preview it; tap again to open.</p>');
  }else if(r.type==='domain'){
   const children=r.type==='root'?domains():topics(r);
   const sets=r.type==='root'?[{label:null,items:children}]:(groups.get(r.id)||[{label:null,items:children}]);
@@ -53,8 +78,7 @@ export function presentContent(r,$,groups){
   if(next)body(next).before(discovery);else body.root().prepend(discovery);
  }
  const rendered=body.html()||'';
- body('[data-generated-navigation="1"]').remove();
- const authored=body('[data-authored-navigation="1"]');if(authored.length)authored.replaceWith(authored.contents());
+ restoreAuthoredContent(body,body.root());
  if(body.html()!==source)throw Error('Presentation altered authored document: '+r.id);
  return '<div class="knowledge-content">'+rendered+'</div>';
 }

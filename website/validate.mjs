@@ -33,7 +33,15 @@ for(const [url,r] of urls){
  let asset=null;try{asset=inspectCard(fs.readFileSync('dist/'+model.cardPath))}catch(e){add('social-card-asset',url,String(e))}
  socialRecords.push({id:r.id,canonical:origin+url,metadata:head.observed,assetPath:model.cardPath,asset,failures:head.failures});
  const links=$('a[href]').map((i,e)=>$(e).attr('href')).get();
- if($('footer a[href="'+base+'/editorial-policy/"]').length!==1)add('editorial-policy-footer-link',url);
+ if($('footer a[href]').length!==1||$('footer a[href]').attr('href')!==base+'/editorial-policy/')add('editorial-policy-footer-link',url);
+ if(r.type==='root'){
+  const cards=$('.domain-discovery .arc-card'),arcs=rows.filter(t=>t.type==='domain');
+  if(cards.length!==arcs.length)add('arc-card-count',url);
+  cards.each((i,el)=>{
+   const card=$(el),arc=arcs[i],a=card.children('a.arc-card-link'),number=arc?.id.split(':')[1],summary=card.children('.arc-preview');
+   if(!arc||a.length!==1||a.attr('href')!==base+'/'+arc.route||a.find('.arc-number').text()!=='Arc '+number||a.find('.arc-title').text()!==arc.title.replace(/^\d{2}\s*[—–:-]\s*/,'')||summary.length!==1||summary.text()!==metadata[arc.id].description||a.attr('aria-describedby')!==summary.attr('id'))add('arc-card-contract',url,arc?.id);
+  });
+ }
  const observed=observeLinks($,r,urls,origin,base);linkRecords.push(...observed.observations);for(const href of observed.privateReferences)add('private-link-reference',url,href);
  pages.set(url,{contract,links,ids:new Set($('[id]').map((i,e)=>$(e).attr('id')).get()),title:$('title').text(),main:$('main').text().trim(),canonical:$('link[rel=canonical]').attr('href')});
  if($('html').attr('lang')!=='en')add('language',url);
@@ -54,14 +62,15 @@ for(const [url,r] of urls){
  checks.mathStylesheetPages=(checks.mathStylesheetPages||0)+Number(mathCss);
 }
 const searchHtml=load(fs.readFileSync('dist/search/index.html','utf8'));if(searchHtml('meta[name=robots]').attr('content')!=='noindex')add('search-indexability','search');
+if(searchHtml('footer a[href]').length!==1||searchHtml('footer a[href]').attr('href')!==base+'/editorial-policy/')add('editorial-policy-footer-link','search');
 if(!utilityContract(searchHtml))add('utility-contract','search');for(const issue of inspectHead(searchHtml).failures)add(issue,'search');
-if(fs.existsSync('dist/404.html')){const errorHtml=load(fs.readFileSync('dist/404.html','utf8'));if(!utilityContract(errorHtml))add('utility-contract','404');for(const issue of inspectHead(errorHtml).failures)add(issue,'404')}
+if(fs.existsSync('dist/404.html')){const errorHtml=load(fs.readFileSync('dist/404.html','utf8'));if(errorHtml('footer a[href]').length!==1||errorHtml('footer a[href]').attr('href')!==base+'/editorial-policy/')add('editorial-policy-footer-link','404');if(!utilityContract(errorHtml))add('utility-contract','404');for(const issue of inspectHead(errorHtml).failures)add(issue,'404')}
 const policyPath='dist/editorial-policy/index.html';
 if(!fs.existsSync(policyPath))add('missing-editorial-policy',mode);
 else{
  const policyHtml=load(fs.readFileSync(policyPath,'utf8'));
  if(!utilityContract(policyHtml)||policyHtml('html').attr('lang')!=='en'||policyHtml('main h1').text()!=='Editorial Policy'||policyHtml('main h2').map((_,e)=>policyHtml(e).text()).get().join('|')!=='The Rules: Evidence Before Ego|How Knowledge Gets Documented')add('editorial-policy-contract',policyPath);
- if(!policyHtml('footer a[href="'+base+'/editorial-policy/"]').length||!policyHtml('footer a[href="'+base+'/"]').length)add('editorial-policy-navigation',policyPath);
+ if(policyHtml('footer a[href]').length!==1||policyHtml('footer a[href]').attr('href')!==base+'/editorial-policy/'||!policyHtml('header a[href="'+base+'/"]').length)add('editorial-policy-navigation',policyPath);
  for(const issue of inspectHead(policyHtml).failures)add(issue,policyPath);
 }
 const rawIndex=fs.readFileSync('dist/assets/search-index.json'),compressedIndex=fs.readFileSync('dist/assets/search-index.bin');
