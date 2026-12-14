@@ -4,9 +4,9 @@ const sort=(a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true});
 const domains=()=>rows.filter(r=>r.type==='domain').sort(sort);
 export const topics=domain=>rows.filter(r=>r.type==='topic'&&r.parent===domain.route).sort(sort);
 export function siteHeader(){
- return '<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-brand" href="'+esc(url(rows[0]))+'">'+esc(rows[0].title)+'</a><nav aria-label="Global navigation" class="global-nav"><a href="'+esc(url(rows[0])+'#knowledge-discovery')+'">Domains</a><a class="search-link" href="'+esc(base+'/search/')+'">Search knowledge</a></nav></div></header>';
+ return '<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-brand" href="'+esc(url(rows[0]))+'">'+esc('SEO-Playbook')+'</a><nav aria-label="Global navigation" class="global-nav"><a href="'+esc(url(rows[0])+'#knowledge-discovery')+'">Arcs</a><a class="search-link" href="'+esc(base+'/search/')+'">Search knowledge</a></nav></div></header>';
 }
-export function siteFooter(){return '<footer class="site-footer"><div class="footer-inner">'+link(rows[0])+'<nav aria-label="Footer navigation"><a href="'+esc(url(rows[0])+'#knowledge-discovery')+'">Knowledge domains</a> <a href="'+esc(base+'/search/')+'">Search</a></nav></div></footer>'}
+export function siteFooter(){return '<footer class="site-footer"><div class="footer-inner"><a href="'+esc(url(rows[0]))+'">SEO-Playbook</a><nav aria-label="Footer navigation"><a href="'+esc(url(rows[0])+'#knowledge-discovery')+'">Knowledge arcs</a> <a href="'+esc(base+'/search/')+'">Search</a></nav></div></footer>'}
 export function groupTopics($,children){
  const found=[],byUrl=new Map(children.map(t=>[url(t),t]));let group=null;
  for(const e of $.root().children().toArray()){
@@ -24,16 +24,16 @@ const groupList=(groups,current)=>groups.map(g=>(g.label?'<p class="nav-group">'
 export function sideNavigation(r,groups){
  if(r.type==='root')return '';
  const parent=r.type==='topic'?rows.find(t=>t.type==='domain'&&t.route===r.parent):r;
- const label=r.type==='topic'?'Browse this domain':'Browse domains';
- const body=r.type==='topic'?'<p class="nav-back"><a href="'+esc(url(rows[0])+'#knowledge-discovery')+'">All domains</a></p><p class="nav-parent">'+link(parent)+'</p>'+groupList(groups.get(parent.id)||[{label:null,items:topics(parent)}],r):groupList([{label:null,items:domains()}],r);
- return '<nav class="domain-sidebar" aria-label="Domain navigation"><details data-desktop-open="domain"><summary>'+label+'</summary><div class="sidebar-content">'+body+'</div></details></nav>';
+ const label=r.type==='topic'?'Browse this arc':'Browse arcs';
+ const body=r.type==='topic'?'<p class="nav-back"><a href="'+esc(url(rows[0])+'#knowledge-discovery')+'">All arcs</a></p><p class="nav-parent">'+link(parent)+'</p>'+groupList(groups.get(parent.id)||[{label:null,items:topics(parent)}],r):groupList([{label:null,items:domains()}],r);
+ return '<nav class="domain-sidebar" aria-label="Arc navigation"><details data-desktop-open="domain"><summary>'+label+'</summary><div class="sidebar-content">'+body+'</div></details></nav>';
 }
 export function presentContent(r,$,groups){
  const source=$.html()||'',body=load(source,null,false);
  if(r.type==='root'||r.type==='domain'){
   const children=r.type==='root'?domains():topics(r);
   const sets=r.type==='root'?[{label:null,items:children}]:(groups.get(r.id)||[{label:null,items:children}]);
-  const discovery='<nav class="knowledge-discovery '+(r.type==='root'?'domain-discovery':'topic-discovery')+'" aria-label="Knowledge navigation" data-generated-navigation="1"><h2 id="knowledge-discovery">'+(r.type==='root'?'Explore knowledge domains':'Explore topics')+'</h2>'+groupList(sets,r)+'</nav>';
+  const discovery='<nav class="knowledge-discovery '+(r.type==='root'?'domain-discovery':'topic-discovery')+'" aria-label="Knowledge navigation" data-generated-navigation="1"><h2 id="knowledge-discovery">'+(r.type==='root'?'Explore knowledge arcs':'Explore chapters')+'</h2>'+groupList(sets,r)+'</nav>';
   if(body('[id="knowledge-discovery"]').length)throw Error('Generated discovery ID conflicts with authored content: '+r.id);
   const h2=body.root().children('h2').toArray();
   const purpose=r.type==='root'?0:h2.findIndex(e=>body(e).text().trim()==='Domain Purpose');

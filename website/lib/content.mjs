@@ -28,5 +28,6 @@ export async function renderContent(r){
   }
   $(e).wrap('<div class="scroll" role="region" aria-label="Scrollable table '+(i+1)+'" tabindex="0"></div>')});
  $('.katex-display,pre').each((i,e)=>{$(e).wrap('<div class="scroll" role="region" aria-label="Scrollable expression or code '+(i+1)+'" tabindex="0"></div>')});
+if(r.type==='root'&&$('#arc-17-k41-version').length===1&&!$('#domain-17-k41-version').length)$('#arc-17-k41-version').before('<span id="domain-17-k41-version"></span>');
 return $;
 }
