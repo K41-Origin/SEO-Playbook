@@ -29,5 +29,16 @@ export async function renderContent(r){
   $(e).wrap('<div class="scroll" role="region" aria-label="Scrollable table '+(i+1)+'" tabindex="0"></div>')});
  $('.katex-display,pre').each((i,e)=>{$(e).wrap('<div class="scroll" role="region" aria-label="Scrollable expression or code '+(i+1)+'" tabindex="0"></div>')});
 if(r.type==='root'&&$('#knowledge-architecture').length===1&&!$('#repository-navigation').length)$('#knowledge-architecture').before('<span id="repository-navigation"></span>');
+// Keep published Arc 01 fragments resolvable after the editorial restructure.
+// These are compatibility targets, not extra headings or authored content.
+if(r.id==='domain:01'){
+ const aliases={'domain-purpose':'understand-before-you-optimize','approach':'understand-before-you-optimize','documentation-standards':'understand-before-you-optimize','knowledge-structure':'knowledge-architecture','content-navigation':'knowledge-architecture','relationships-between-topics':'how-the-fundamentals-connect','scope-boundaries':'beyond-the-fundamentals'};
+ // rehype-slug removes the full stop from the opening heading.
+ for(const [alias,target] of Object.entries(aliases)){
+  const heading=$('h2[id="'+target+'"]');
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Arc 01 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
 return $;
 }

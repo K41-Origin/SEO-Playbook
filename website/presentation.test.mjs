@@ -15,7 +15,7 @@ test('public groups cover actual domain inventory exactly, ambiguous mappings fa
 });
 test('all three page roles preserve actual rendered authored nodes, anchors and metadata',async()=>{
  const {metadata}=loadMetadata(rows),groups=new Map([[domain.id,groupTopics(await renderContent(domain),children)]]);
- for(const r of [rows[0],domain,children.find(t=>t.id==='topic:07.5')]){
+ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),domain,children.find(t=>t.id==='topic:07.5')]){
   const content=await renderContent(r),original=content.html(),$=load(page(r,content,metadata[r.id].description,metadata[r.id].title,groups));
   assert.equal($('main h1').text(),r.title);assert.equal($('main').length,1);
   assert.equal($('head meta[name=description]').attr('content'),metadata[r.id].description);
@@ -45,10 +45,28 @@ test('all three page roles preserve actual rendered authored nodes, anchors and 
     assert.equal($('#'+a.attr('aria-describedby')).text(),metadata[arc.id].description);
    }
   }
+  if(r.id==='domain:01'){
+   assert.equal($('main h1').text(),'Arc 01 — SEO Fundamentals');
+   assert.equal($('head title').text(),'SEO Fundamentals: Understand Before You Optimize | k41');
+   assert.equal(authored.length,1);
+   assert.equal($('[data-generated-navigation="1"]').length,0);
+   assert.equal(authored.attr('id'),'knowledge-discovery');
+   assert.equal(authored.find('.chapter-card').length,5);
+   assert.deepEqual(authored.find('h3 a').map((_,e)=>$(e).attr('href')).get(),topics(r).map(url));
+   for(const chapter of topics(r))assert.equal($('.knowledge-content a[href="'+url(chapter)+'"]').length,1);
+   assert.equal(authored.find('.chapter-card p').length>=10,true);
+   for(const id of ['domain-purpose','approach','knowledge-structure','scope-boundaries','documentation-standards','content-navigation','relationships-between-topics'])assert.equal($('[id="'+id+'"]').length,1);
+  }else if(r.type==='domain')assert.equal($('[data-generated-navigation="1"]').length,1);
   restoreAuthoredContent($,$('.knowledge-content'));
   assert.equal($('.knowledge-content').html(),original);
  }
 });
 test('generated discovery ID collision fails closed',()=>{
  assert.throws(()=>presentContent(rows[0],load('<h2 id="knowledge-discovery">Existing</h2>',null,false),new Map()),/conflicts/);
+});
+
+test('reviewed Arc Chapter discovery fails closed for missing or reordered inventory',async()=>{
+ const r=rows.find(t=>t.id==='domain:01'),$=await renderContent(r);
+ $('h3 a').first().attr('href',url(topics(r)[1]));
+ assert.throws(()=>presentContent(r,$,new Map()),/inventory mismatch/);
 });

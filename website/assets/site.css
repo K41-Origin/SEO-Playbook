@@ -101,3 +101,10 @@ input,button{font:inherit}input[type=search]{max-width:100%;padding:.5rem .65rem
 .arc-touch-hint{display:none;font-size:.875rem;color:var(--muted)}
 .arc-touch-preview .arc-touch-hint{display:block}
 .page-utility .knowledge-content{max-width:var(--reading)}
+
+/* Authored Chapter cards: descriptions remain visible without JavaScript. */
+.topic-discovery[data-authored-navigation] .chapter-card{margin:.8rem 0;padding:1rem;border:1px solid var(--border);border-radius:var(--radius);background:#fff;min-width:0}
+.topic-discovery[data-authored-navigation] .chapter-card h3{margin:0 0 .6rem}
+.topic-discovery[data-authored-navigation] .chapter-card h3 a{display:inline;padding:0;border:0;background:transparent;font-size:inherit;font-weight:650;text-decoration:underline}
+.topic-discovery[data-authored-navigation] .chapter-card p{margin:.5rem 0}
+.topic-discovery[data-authored-navigation] .chapter-card p:last-child{margin-bottom:0}

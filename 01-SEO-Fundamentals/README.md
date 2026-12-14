@@ -1,83 +1,79 @@
-# 01 — SEO Fundamentals
+# Arc 01 — SEO Fundamentals
 
-> SEO foundations. Straight to the concepts, how they work, and what actually matters.
+## Understand Before You Optimize.
 
-## Domain Purpose
+Everyone wants better rankings. Not everyone understands what they are actually optimizing, why it matters, or how to tell whether it worked.
 
-SEO Fundamentals builds a solid understanding of SEO: what SEO is, how organic visibility works, who participates in the search ecosystem, what value SEO creates, and how SEO disciplines relate to one another.
+**SEO Fundamentals establishes the conceptual foundations of search engine optimization (SEO), covering its core principles, organic search visibility, the search ecosystem, objectives, and connected disciplines.**
 
-This is not beginner material that stops at definitions. Each concept should be explained with enough context and mechanism for readers to understand it—not just memorize the terminology.
+This Arc is about understanding SEO as a discipline rather than memorizing a collection of tactics. It connects search systems, audience needs, website decisions, and meaningful outcomes to help you understand where optimization fits and what it can realistically achieve.
 
-## Approach
+Foundational does not mean superficial. Knowing the terminology is a start. Understanding the relationships is where things get interesting.
 
-SEO Fundamentals follows a **foundational but deep** approach with the k41 editorial voice.
+## Knowledge Architecture
 
-- **Get to the point.** Start with the main concept or problem. Skip small talk, generic introductions, and paragraphs that exist only to warm things up.
-- **Explain, do not merely define.** Cover meaning, context, mechanisms, and relevant cause-and-effect relationships.
-- **Be critical, not contrarian for sport.** Test SEO claims and assumptions. Do not accept something just because it gets repeated, but do not reject it just to look different.
-- **Take a position.** State conclusions clearly when the evidence supports them.
-- **Stay accurate.** Distinguish facts, official documentation, interpretations, opinions, and hypotheses. Confidence is not a substitute for evidence.
-- **Be concise without sacrificing depth.** Remove repetition and filler. Do not cut explanations readers actually need to understand the concept.
-- **Use the k41 voice, not a pasted-on persona.** Write naturally, casually, sharply, and skeptically. Sarcasm is welcome when relevant; do not force slang, jokes, or edginess into every section.
+Explore five connected Chapters, each addressing a different part of the SEO foundation.
 
-The principle is simple: **no fluff, no fake certainty, no recycled SEO folklore.**
+### [Chapter 01.1 — SEO Core Concepts](01.1-SEO-Core-Concepts.md)
 
-## Knowledge Structure
+**What is SEO, really?**
 
-This domain consists of five main groups:
+Understand what search engine optimization means, how it connects users with relevant information through search engines, why organic visibility matters, and what SEO can—and cannot—control.
 
-| ID | Group | Scope |
-|---|---|
-| 01.1 | **SEO Core Concepts** | SEO definition, objectives, scope, and fundamental principles. |
-| 01.2 | **Search Visibility** | Organic visibility, rankings, impressions, clicks, and discoverability. |
-| 01.3 | **SEO Ecosystem** | Relationships among websites, search engines, users, publishers, and the search ecosystem. |
-| 01.4 | **SEO Objectives & Value** | Organic search objectives, meaningful outcomes, KPIs, attribution, and business value. |
-| 01.5 | **SEO Disciplines** | Technical SEO, On-Page SEO, Content SEO, Off-Page SEO, and how these disciplines connect. |
+Beyond keywords, backlinks, and the obsession with ranking first.
 
-These five groups define the structure of Domain 01. Topics that require deeper mechanism-level coverage belong in the relevant specialist domain and should be connected through cross-references. Do not duplicate an entire explanation across multiple domains.
+### [Chapter 01.2 — Search Visibility](01.2-Search-Visibility.md)
 
-## Scope Boundaries
+**What does being visible in search actually mean?**
 
-SEO Fundamentals explains foundational concepts and the relationships between them. It is not the place to cover every detail of crawling, indexing, ranking systems, keyword research, content optimization, link building, or analytics.
+Explore organic search visibility, rankings, impressions, clicks, click-through rate (CTR), and average position. Learn how these metrics describe different aspects of search performance and where their interpretations can go wrong.
 
-In-depth coverage of those subjects belongs to their respective domains. Here, explain only the context readers need to understand each subject's role and relevance to SEO.
+A number going up is not much of an insight if you do not understand what the number represents.
 
-## Documentation Standards
+### [Chapter 01.3 — SEO Ecosystem](01.3-SEO-Ecosystem.md)
 
-Every document in this domain must:
+**Who shapes search, and how are they connected?**
 
-1. Clearly answer one main topic or question.
-2. Start with the substance, not a long introduction.
-3. Explain the terminology and mechanisms needed to understand the topic.
-4. Show its relationships or boundaries with other SEO concepts.
-5. Examine relevant misconceptions when they actually matter.
-6. Include traceable sources for every substantive claim.
-7. Make uncertainty visible and distinguish evidence from interpretation.
+Understand the relationships between users, search engines, websites, publishers, content creators, SEO professionals, and technology providers.
 
-Use Google's official documentation as the primary reference for claims about Google Search. For broader concepts, use the most relevant primary sources, research, standards, or trustworthy references. Follow the **Mandatory Source Citation Policy** in the central k41-core SEO-Playbook governance.
+Explore the roles, incentives, and dependencies that shape how information is created, discovered, and presented across search environments.
 
-## Content Navigation
+### [Chapter 01.4 — SEO Objectives & Value](01.4-SEO-Objectives-and-Value.md)
 
-Topics:
+**What should SEO actually achieve?**
 
-| ID | Topic |
-|---|---|
-| 01.1 | [SEO Core Concepts](01.1-SEO-Core-Concepts.md) |
-| 01.2 | [Search Visibility](01.2-Search-Visibility.md) |
-| 01.3 | [SEO Ecosystem](01.3-SEO-Ecosystem.md) |
-| 01.4 | [SEO Objectives & Value](01.4-SEO-Objectives-and-Value.md) |
-| 01.5 | [SEO Disciplines](01.5-SEO-Disciplines.md) |
+Connect organic search visibility with meaningful audience and organizational outcomes. Understand SEO objectives, key performance indicators (KPIs), business value, attribution, and the distinction between observing results and demonstrating contribution.
 
-### Relationships Between Topics
+Traffic can be useful. Knowing what that traffic achieves is more useful.
 
-- **01.1 → 01.2:** SEO Core Concepts introduces organic visibility as a central SEO objective; Search Visibility examines the concept and how to observe it.
-- **01.2 → 01.1:** Search Visibility builds on the SEO definition, search ecosystem, and objectives explained in SEO Core Concepts.
-- **01.1 ↔ 01.3:** SEO Core Concepts introduces the search environment; SEO Ecosystem maps its participants, incentives, and relationships.
-- **01.3 → 01.2:** the ecosystem explains the actors and systems behind the search visibility measured in 01.2.
-- **01.3 → 01.4 and 01.5:** ecosystem participants and their responsibilities provide context for SEO objectives and specialist disciplines.
-- **01.5 → 01.1–01.4:** SEO Disciplines connects the foundational definition, visibility, ecosystem, and objectives to the specialist workstreams that support them.
-- **01.5 → Domains 07–14:** the discipline framework maps to the specialist subjects of On-Page, Content, Technical, Internal Linking, Off-Page, International & Local SEO, and Analytics.
-- **01.4 → 01.2 and 01.3:** SEO objectives determine which visibility dimensions and ecosystem relationships matter when evaluating results.
-- **01.4 → Domain 14:** 01.4 owns foundational objectives, value-chain framing, and the distinction between attribution and causation. [14.8 — SEO Attribution, Conversion Measurement, and Business Impact](../14-SEO-Analytics/14.8-SEO-Attribution-Conversion-Measurement-and-Business-Impact.md) owns detailed attribution and business-outcome measurement; [14.10 — SEO Measurement, Experimentation, and Causal Evaluation](../14-SEO-Analytics/14.10-SEO-Measurement-Experimentation-and-Causal-Evaluation.md) owns intervention design and causal estimation.
-- **01.2 → 01.4:** visibility metrics provide input for evaluating traffic and business value. Full coverage belongs in 01.4.
-- **01.1 and 01.2 → Domains 02, 06, 10, and 14:** search concepts, SERPs, technical implementation, and analytics connect to the specialist subjects covered by those domains.
+### [Chapter 01.5 — SEO Disciplines](01.5-SEO-Disciplines.md)
+
+**How does SEO work fit together?**
+
+Explore the major SEO workstreams, specialist contexts, and supporting capabilities that contribute to organic search performance.
+
+Understand where technical SEO, on-page SEO, content SEO, off-page SEO, internal linking, and other specialized practices fit—and why treating them as isolated activities rarely makes sense.
+
+## How the Fundamentals Connect
+
+SEO makes more sense when you understand the relationships between its concepts.
+
+Start with the discipline itself: what SEO is, what it attempts to improve, and where its influence ends. Then consider the ecosystem in which it operates, including the people, platforms, and systems involved in search discovery.
+
+Visibility provides a way to observe parts of that relationship. Objectives establish whether the resulting exposure, visits, or actions matter. SEO disciplines organize the work needed to improve those outcomes.
+
+These concepts form a connected framework for thinking about SEO:
+
+**Understand the discipline → Understand the ecosystem → Interpret visibility → Define value → Choose the work.**
+
+This is a conceptual framework, not a universal optimization sequence or a search engine ranking formula. In practice, SEO decisions often involve revisiting several of these questions together.
+
+## Beyond the Fundamentals
+
+Knowing what SEO is provides the foundation. Understanding how search works takes you further.
+
+Continue with [Search Engine Fundamentals](../02-Search-Engine-Fundamentals/README.md), [Search Engine Algorithms](../03-Search-Engine-Algorithms/README.md), and [Information Retrieval](../04-Information-Retrieval/README.md) to explore the systems and mechanisms behind search discovery, retrieval, relevance, and ranking.
+
+The specialist Arcs develop the research, optimization, implementation, and measurement practices introduced here. Use them when you need to move from understanding a concept to investigating or solving a specific problem.
+
+**Understand the system. Question the assumptions. Optimize with purpose.**
