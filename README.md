@@ -1,8 +1,8 @@
-# k41 SEO Playbook: Probably Not Another SEO Guru Guide
+# SEO Playbook: Probably Not Another SEO Guru Guide by k41
 
 ## Understand Search. Question the Noise.
 
-**k41 SEO Playbook is an evidence-driven knowledge base for search engine optimization (SEO), search engine technology, information retrieval, and AI-powered search.** Built for learners, SEO practitioners, developers, and researchers, it connects how search systems work with practical decisions about organic visibility.
+**SEO Playbook by k41 is an evidence-driven knowledge base for search engine optimization (SEO), search engine technology, information retrieval, and AI-powered search.** Built for learners, SEO practitioners, developers, and researchers, it connects how search systems work with practical decisions about organic visibility.
 
 The internet already has enough SEO gurus selling certainty about systems they cannot fully observe. Here, we investigate mechanisms, question assumptions, and follow the evidence—from crawling, indexing, and ranking to keyword research, search intent, content strategy, technical SEO, and analytics.
 

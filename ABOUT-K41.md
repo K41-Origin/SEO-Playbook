@@ -10,6 +10,6 @@ Content to be developed.
 
 Content to be developed.
 
-## k41 SEO Playbook
+## SEO Playbook by k41
 
 Content to be developed.

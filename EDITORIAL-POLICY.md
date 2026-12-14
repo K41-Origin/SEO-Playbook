@@ -1,6 +1,6 @@
 # Editorial Policy
 
-This is the editorial standard behind k41 SEO Playbook: how we evaluate SEO claims, develop knowledge, and make uncertainty visible. Strong opinions are welcome; the evidence still gets the last word.
+This is the editorial standard behind SEO Playbook by k41: how we evaluate SEO claims, develop knowledge, and make uncertainty visible. Strong opinions are welcome; the evidence still gets the last word.
 
 ## The Rules: Evidence Before Ego
 
