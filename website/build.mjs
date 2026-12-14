@@ -22,7 +22,7 @@ for(const r of rows){
  const $=await renderContent(r);
  for(const a of $('a[href]').toArray()){try{const u=new URL($(a).attr('href'),origin+url(r));if(['http:','https:'].includes(u.protocol)&&u.origin!==origin)referenceDomains.add(u.hostname)}catch{}}
  const description=metadata[r.id].description;
- records.push({title:r.title,url:url(r),text:$.text()});
+ records.push({title:r.h1??r.title,url:url(r),text:$.text()});
  const html=page(r,$,description,metadata[r.id]?.title,groups);
  const fingerprint=semanticFingerprint(r.body,metadata[r.id]?.title||r.title,description);
  fingerprints.set(r.id,fingerprint);
@@ -56,7 +56,7 @@ const metadataChanges=metadataHistory(rows);
 const assessments=assess(rows.map(r=>({...r,fingerprint:fingerprints.get(r.id)})),provenance,history,metadataChanges).map(a=>({...a,metadataHistory:metadataChanges.get(a.id)}));
 const byId=new Map(assessments.map(a=>[a.id,a]));
 fs.writeFileSync('sitemap-provenance-evidence.json',JSON.stringify(assessments,null,2));
-const inventory=rows.map(({f,route,parent,title,type,id})=>({f,route,parent,title,type,id,descriptionRequired:true,documentTitle:metadata[id]?.title||title+' | SEO-Playbook',canonical:origin+base+'/'+route,language:'en',indexable:true,sitemap:true,output:route+'index.html',fingerprint:fingerprints.get(id),...(byId.get(id).status==='certified'?{lastmod:byId.get(id).lastmod}:{})}));
+const inventory=rows.map(({f,route,parent,title,h1,type,id})=>({f,route,parent,title,...(h1?{h1}:{}),type,id,descriptionRequired:true,documentTitle:metadata[id]?.title||title+' | SEO-Playbook',canonical:origin+base+'/'+route,language:'en',indexable:true,sitemap:true,output:route+'index.html',fingerprint:fingerprints.get(id),...(byId.get(id).status==='certified'?{lastmod:byId.get(id).lastmod}:{})}));
 const docs=plan(inventory,origin+base+'/');for(const [name,xml] of docs)put(name,xml);
 fs.writeFileSync('sitemap-evidence.json',JSON.stringify(verify(docs,inventory,origin+base+'/'),null,2));
 fs.writeFileSync('inventory.json',JSON.stringify(inventory,null,2));

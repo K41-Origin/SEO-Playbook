@@ -32,7 +32,7 @@ if(r.type==='root'&&$('#knowledge-architecture').length===1&&!$('#repository-nav
 // Keep published Arc 01 fragments resolvable after the editorial restructure.
 // These are compatibility targets, not extra headings or authored content.
 if(r.id==='domain:01'){
- const aliases={'domain-purpose':'understand-before-you-optimize','approach':'understand-before-you-optimize','documentation-standards':'understand-before-you-optimize','knowledge-structure':'knowledge-architecture','content-navigation':'knowledge-architecture','relationships-between-topics':'how-the-fundamentals-connect','scope-boundaries':'beyond-the-fundamentals'};
+ const aliases={'understand-before-you-optimize':'seo-fundamentals-a-conceptual-foundation','domain-purpose':'seo-fundamentals-a-conceptual-foundation','approach':'seo-fundamentals-a-conceptual-foundation','documentation-standards':'seo-fundamentals-a-conceptual-foundation','knowledge-structure':'knowledge-architecture','content-navigation':'knowledge-architecture','relationships-between-topics':'how-the-fundamentals-connect','scope-boundaries':'beyond-the-fundamentals'};
  // rehype-slug removes the full stop from the opening heading.
  for(const [alias,target] of Object.entries(aliases)){
   const heading=$('h2[id="'+target+'"]');

@@ -19,7 +19,7 @@ test('all three page roles preserve actual rendered authored nodes, anchors and 
  for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),domain,children.find(t=>t.id==='topic:07.5')]){
   const content=await renderContent(r),original=content.html(),$=load(page(r,content,metadata[r.id].description,metadata[r.id].title,groups));
   assert.deepEqual(observePageElements($,r,metadata[r.id]).failures,[]);
-  assert.equal($('main h1').text(),r.title);assert.equal($('main').length,1);
+  assert.equal($('main h1').text(),r.h1??r.title);assert.equal($('main').length,1);
   assert.equal($('head meta[name=description]').attr('content'),metadata[r.id].description);
   assert.equal($('header nav').length,0);
   assert.equal($('header .site-brand').text(),'k41');
@@ -48,7 +48,9 @@ test('all three page roles preserve actual rendered authored nodes, anchors and 
    }
   }
   if(r.id==='domain:01'){
-   assert.equal($('main h1').text(),'Arc 01 — SEO Fundamentals');
+   assert.equal($('main h1').text(),'SEO Fundamentals: Understand Before You Optimize');
+   assert.equal(r.title,'Arc 01 — SEO Fundamentals');
+   assert.equal($('nav.breadcrumbs [aria-current=page]').text(),r.title);
    assert.equal($('head title').text(),'SEO Fundamentals: Understand Before You Optimize | k41');
    assert.equal(authored.length,1);
    assert.equal($('[data-generated-navigation="1"]').length,0);
