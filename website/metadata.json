@@ -4,28 +4,28 @@
     "description": "SEO Playbook by k41 is an evidence-driven knowledge base for search engine optimization (SEO), search engines, information retrieval, and AI-powered search."
   },
   "domain:01": {
-    "title": "SEO Fundamentals | SEO-Playbook",
-    "description": "Understand the foundations of SEO, including core concepts, organic search visibility, ecosystem relationships, objectives, and connected SEO disciplines."
+    "title": "SEO Fundamentals: Understand Before You Optimize | k41",
+    "description": "Understand SEO fundamentals through five connected chapters covering core concepts, search visibility, the SEO ecosystem, objectives, and disciplines."
   },
   "topic:01.1": {
-    "title": "What Is SEO? Core Concepts and Principles | SEO-Playbook",
-    "description": "Learn what search engine optimization means, how SEO connects users and search engines, and why relevant organic visibility matters more than traffic alone."
+    "title": "What Is SEO? Beyond Keywords and Rankings | k41",
+    "description": "Understand what search engine optimization (SEO) really means, how it works, why organic visibility matters, and what SEO can and cannot control."
   },
   "topic:01.2": {
-    "title": "Search Visibility: Meaning, Metrics and Interpretation | SEO-Playbook",
-    "description": "Understand search visibility, how it differs from rankings, and how impressions, clicks, CTR, and average position help explain organic search performance."
+    "title": "Search Visibility: More Than Just Rankings | k41",
+    "description": "Understand organic search visibility, impressions, clicks, CTR, and average position—and why rankings alone never tell the whole story."
   },
   "topic:01.3": {
-    "title": "SEO Ecosystem: Participants and Relationships | SEO-Playbook",
-    "description": "Explore the SEO ecosystem and how search engines, users, publishers, technology providers, and other participants shape online discovery."
+    "title": "SEO Ecosystem: Who Shapes Search and Why? | k41",
+    "description": "Explore the SEO ecosystem, from users and search engines to publishers, technology providers, and the competing interests that shape search discovery."
   },
   "topic:01.4": {
-    "title": "SEO Objectives, Goals and Business Value | SEO-Playbook",
-    "description": "Learn how to connect SEO objectives to meaningful outcomes, select useful KPIs, and evaluate organic search contribution without overstating attribution."
+    "title": "SEO Objectives & Value: Traffic Isn't the Goal | k41",
+    "description": "Define meaningful SEO objectives, connect organic visibility to real outcomes, and understand KPIs, attribution, and business value beyond traffic."
   },
   "topic:01.5": {
-    "title": "Types of SEO: Core Disciplines and Specializations | SEO-Playbook",
-    "description": "Explore technical, on-page, content, off-page, and other SEO disciplines, their specialist contexts, and how they work together to support organic search."
+    "title": "Types of SEO: Different Disciplines, One System | k41",
+    "description": "Explore the major SEO disciplines, specialist contexts, and supporting capabilities. Understand how they connect, overlap, and work together."
   },
   "domain:02": {
     "title": "Search Engine Fundamentals | SEO-Playbook",
