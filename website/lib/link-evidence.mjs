@@ -29,7 +29,7 @@ export function observeLinks($,source,urls,origin,base){
   if(a.closest('header').length){placement='header';kind='structural'}
   else if(a.closest('footer').length){placement='footer';kind='structural'}
   else if(a.closest('nav[aria-label="Breadcrumb"]').length){placement='breadcrumb';kind='structural'}
-  else if(a.closest('nav[aria-label="Domain navigation"]').length){placement='domain-navigation';kind='structural'}
+  else if(a.closest('nav[aria-label="Domain navigation"],nav[aria-label="Arc navigation"]').length){placement='domain-navigation';kind='structural'}
   else if(a.closest('nav[aria-label="Knowledge navigation"]').length){placement='knowledge-navigation';kind='structural'}
   else if(a.closest('nav.toc').length){placement='table-of-contents';kind='fragment-navigation'}
   else if(a.hasClass('skip')){placement='skip-link';kind='fragment-navigation'}

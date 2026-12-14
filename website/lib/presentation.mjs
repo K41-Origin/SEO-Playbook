@@ -1,12 +1,45 @@
 import {load} from 'cheerio';
 import {rows,base,esc,url,link} from './inventory.mjs';
+import {loadMetadata} from './metadata.mjs';
 const sort=(a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true});
 const domains=()=>rows.filter(r=>r.type==='domain').sort(sort);
 export const topics=domain=>rows.filter(r=>r.type==='topic'&&r.parent===domain.route).sort(sort);
 export function siteHeader(){
- return '<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-brand" href="'+esc(url(rows[0]))+'">'+esc(rows[0].title)+'</a><nav aria-label="Global navigation" class="global-nav"><a href="'+esc(url(rows[0])+'#knowledge-discovery')+'">Domains</a><a class="search-link" href="'+esc(base+'/search/')+'">Search knowledge</a></nav></div></header>';
+ return '<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-brand" href="'+esc(url(rows[0]))+'">'+esc('SEO-Playbook')+'</a><nav aria-label="Global navigation" class="global-nav"><a href="'+esc(url(rows[0])+'#knowledge-discovery')+'">Arcs</a><a class="search-link" href="'+esc(base+'/search/')+'">Search knowledge</a></nav></div></header>';
 }
-export function siteFooter(){return '<footer class="site-footer"><div class="footer-inner">'+link(rows[0])+'<nav aria-label="Footer navigation"><a href="'+esc(url(rows[0])+'#knowledge-discovery')+'">Knowledge domains</a> <a href="'+esc(base+'/search/')+'">Search</a></nav></div></footer>'}
+export const footerPages=[
+ {
+  "route": "editorial-policy/",
+  "source": "EDITORIAL-POLICY.md",
+  "title": "Editorial Policy",
+  "description": "Read the evidence, research, and documentation principles behind k41 SEO Playbook."
+ },
+ {
+  "route": "about-k41/",
+  "source": "ABOUT-K41.md",
+  "title": "About k41",
+  "description": "An introduction to k41 and the purpose behind the SEO Playbook."
+ },
+ {
+  "route": "disclaimer/",
+  "source": "DISCLAIMER.md",
+  "title": "Disclaimer",
+  "description": "The scope and limitations of the information published in k41 SEO Playbook."
+ },
+ {
+  "route": "faq/",
+  "source": "FAQ.md",
+  "title": "FAQ",
+  "description": "Frequently asked questions about k41 SEO Playbook and its knowledge architecture."
+ },
+ {
+  "route": "ecosystem/",
+  "source": "ECOSYSTEM.md",
+  "title": "Ecosystem",
+  "description": "An introduction to the k41 digital ecosystem and the role of SEO Playbook."
+ }
+];
+export function siteFooter(){return '<footer class="site-footer"><div class="footer-inner"><nav aria-label="Footer navigation">'+footerPages.map(p=>'<a href="'+esc(base+'/'+p.route)+'">'+esc(p.title)+'</a>').join(' ')+'</nav></div></footer>'}
 export function groupTopics($,children){
  const found=[],byUrl=new Map(children.map(t=>[url(t),t]));let group=null;
  for(const e of $.root().children().toArray()){
@@ -24,16 +57,52 @@ const groupList=(groups,current)=>groups.map(g=>(g.label?'<p class="nav-group">'
 export function sideNavigation(r,groups){
  if(r.type==='root')return '';
  const parent=r.type==='topic'?rows.find(t=>t.type==='domain'&&t.route===r.parent):r;
- const label=r.type==='topic'?'Browse this domain':'Browse domains';
- const body=r.type==='topic'?'<p class="nav-back"><a href="'+esc(url(rows[0])+'#knowledge-discovery')+'">All domains</a></p><p class="nav-parent">'+link(parent)+'</p>'+groupList(groups.get(parent.id)||[{label:null,items:topics(parent)}],r):groupList([{label:null,items:domains()}],r);
- return '<nav class="domain-sidebar" aria-label="Domain navigation"><details data-desktop-open="domain"><summary>'+label+'</summary><div class="sidebar-content">'+body+'</div></details></nav>';
+ const label=r.type==='topic'?'Browse this arc':'Browse arcs';
+ const body=r.type==='topic'?'<p class="nav-back"><a href="'+esc(url(rows[0])+'#knowledge-discovery')+'">All arcs</a></p><p class="nav-parent">'+link(parent)+'</p>'+groupList(groups.get(parent.id)||[{label:null,items:topics(parent)}],r):groupList([{label:null,items:domains()}],r);
+ return '<nav class="domain-sidebar" aria-label="Arc navigation"><details data-desktop-open="domain"><summary>'+label+'</summary><div class="sidebar-content">'+body+'</div></details></nav>';
+}
+// Remove only generated card decoration and navigation wrappers for authored-fidelity checks.
+export function restoreAuthoredContent($,scope){
+ scope.find('[data-generated-navigation="1"]').remove();
+ scope.find('[data-generated-arc-preview]').remove();
+ scope.find('a[data-arc-card-link]').each((_,el)=>{
+  const a=$(el),label=a.find('.arc-number').text()+' — '+a.find('.arc-title').text();
+  a.text(label).removeAttr('data-arc-card-link').removeAttr('class').removeAttr('aria-describedby');
+  a.parent().removeAttr('class');
+ });
+ const authored=scope.find('[data-authored-navigation="1"]');
+ if(authored.length)authored.replaceWith(authored.contents());
 }
 export function presentContent(r,$,groups){
- const source=$.html()||'',body=load(source,null,false);
- if(r.type==='root'||r.type==='domain'){
+ const source=$.html()||'';let body=load(source,null,false);
+ if(r.type==='root'){
+  if(body('[id="knowledge-discovery"]').length)throw Error('Generated discovery ID conflicts with authored content: '+r.id);
+  const heading=body.root().children('h2#knowledge-architecture');
+  const list=heading.nextAll('ul').first();
+  const actual=list.find('a[href]').map((_,e)=>body(e).attr('href')).get();
+  const expected=domains().map(url);
+  if(heading.length!==1||list.length!==1||JSON.stringify(actual)!==JSON.stringify(expected))throw Error('Authored root Arc navigation mismatch: '+r.id);
+  const headingHtml=heading.toString(),listHtml=list.toString(),start=source.indexOf(headingHtml),listStart=source.indexOf(listHtml,start+headingHtml.length);
+  if(start<0||listStart<0)throw Error('Authored root Arc markup mismatch: '+r.id);
+  const end=listStart+listHtml.length;
+  // Wrap the exact serialized range, including inter-element whitespace, so unwrapping preserves authored fidelity.
+  body=load(source.slice(0,start)+'<nav id="knowledge-discovery" class="knowledge-discovery domain-discovery" aria-label="Knowledge navigation" data-authored-navigation="1">'+source.slice(start,end)+'</nav>'+source.slice(end),null,false);
+  const {metadata}=loadMetadata(rows),arcNav=body('#knowledge-discovery');
+  arcNav.find('ul > li').each((i,el)=>{
+   const li=body(el),a=li.children('a'),arc=domains()[i],number=arc.id.split(':')[1],label='Arc '+number;
+   const title=arc.title.replace(/^(?:Domain\s+|Arc\s+)?\d{2}\s*[—–:-]\s*/i,'');
+   const summary=metadata[arc.id]?.description,previewId='arc-preview-'+number;
+   if(a.length!==1||li.text().trim()!==a.text()||a.text()!==label+' — '+title||!summary?.trim()||body('#'+previewId).length)throw Error('Arc card source or metadata mismatch: '+arc.id);
+   li.attr('class','arc-card');
+   a.attr('class','arc-card-link').attr('data-arc-card-link','1').attr('aria-describedby',previewId)
+    .html('<span class="arc-number">'+esc(label)+'</span> <span class="arc-title">'+esc(title)+'</span>');
+   li.append('<div class="arc-preview" id="'+previewId+'" data-generated-arc-preview="1">'+esc(summary)+'</div>');
+  });
+  arcNav.children('ul').before('<p class="arc-touch-hint" data-generated-arc-preview="1">Tap an Arc to preview it; tap again to open.</p>');
+ }else if(r.type==='domain'){
   const children=r.type==='root'?domains():topics(r);
   const sets=r.type==='root'?[{label:null,items:children}]:(groups.get(r.id)||[{label:null,items:children}]);
-  const discovery='<nav class="knowledge-discovery '+(r.type==='root'?'domain-discovery':'topic-discovery')+'" aria-label="Knowledge navigation" data-generated-navigation="1"><h2 id="knowledge-discovery">'+(r.type==='root'?'Explore knowledge domains':'Explore topics')+'</h2>'+groupList(sets,r)+'</nav>';
+  const discovery='<nav class="knowledge-discovery '+(r.type==='root'?'domain-discovery':'topic-discovery')+'" aria-label="Knowledge navigation" data-generated-navigation="1"><h2 id="knowledge-discovery">'+(r.type==='root'?'Explore knowledge arcs':'Explore chapters')+'</h2>'+groupList(sets,r)+'</nav>';
   if(body('[id="knowledge-discovery"]').length)throw Error('Generated discovery ID conflicts with authored content: '+r.id);
   const h2=body.root().children('h2').toArray();
   const purpose=r.type==='root'?0:h2.findIndex(e=>body(e).text().trim()==='Domain Purpose');
@@ -41,7 +110,7 @@ export function presentContent(r,$,groups){
   if(next)body(next).before(discovery);else body.root().prepend(discovery);
  }
  const rendered=body.html()||'';
- body('[data-generated-navigation="1"]').remove();
+ restoreAuthoredContent(body,body.root());
  if(body.html()!==source)throw Error('Presentation altered authored document: '+r.id);
  return '<div class="knowledge-content">'+rendered+'</div>';
 }

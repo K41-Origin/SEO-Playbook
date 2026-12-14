@@ -8,21 +8,22 @@ import {chromium} from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import {rows,base,url} from './lib/inventory.mjs';
 import {renderContent} from './lib/content.mjs';
-import {groupTopics,topics} from './lib/presentation.mjs';
+import {groupTopics,topics,restoreAuthoredContent,footerPages} from './lib/presentation.mjs';
 const issues=[],records=[],screens=[],add=(id,type,detail)=>issues.push({id,type,detail});
 const groupMap=new Map();for(const r of rows.filter(r=>r.type==='domain'))groupMap.set(r.id,groupTopics(await renderContent(r),topics(r)));
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 for(const r of rows){
  const html=fs.readFileSync('dist/'+r.route+'index.html','utf8'),$=load(html),original=(await renderContent(r)).html(),main=$('.knowledge-content');
  const generated=main.find('[data-generated-navigation="1"]');
- const discovery=generated.find('a[href]').map((_,e)=>$(e).attr('href')).get(),expected=r.type==='root'?rows.filter(t=>t.type==='domain').map(url):r.type==='domain'?topics(r).map(url):[];
+ const authored=main.find('[data-authored-navigation="1"]');
+ const discovery=generated.add(authored).find('a[href]').map((_,e)=>$(e).attr('href')).get(),expected=r.type==='root'?rows.filter(t=>t.type==='domain').map(url):r.type==='domain'?topics(r).map(url):[];
  if(JSON.stringify([...discovery].sort())!==JSON.stringify([...expected].sort()))add(r.id,'discovery-coverage',discovery);
  if(r.type==='topic'){
   const domain=rows.find(t=>t.type==='domain'&&t.route===r.parent),nav=$('nav.domain-sidebar');
   const siblingLinks=nav.find('li a').map((_,e)=>$(e).attr('href')).get();
   if(JSON.stringify([...siblingLinks].sort())!==JSON.stringify(topics(domain).map(url).sort())||nav.find('[aria-current=page]').attr('href')!==url(r))add(r.id,'domain-navigation',siblingLinks);
  }
- generated.remove();
+ restoreAuthoredContent($,main);
  const actual=main.html();if(main.length!==1||actual!==original)add(r.id,'authored-content-fidelity',{expected:sha(original),actual:sha(actual||'')});
  records.push({id:r.id,role:r.type,authoredContentDigest:sha(original),preserved:actual===original,discoveryLinks:discovery.length});
 }
@@ -59,12 +60,26 @@ try{
   if(r.type==='topic'){
    const details=p.locator('.toc details');if(await details.count()){await details.locator('summary').click();if(!await details.evaluate(e=>e.open))add(r.id,'toc-toggle',390);const link=details.locator('a').first(),href=await link.getAttribute('href');await link.click();if(new URL(p.url()).hash!==href)add(r.id,'toc-fragment',href)}
   }
+  if(r.type==='root'){
+   await p.setViewportSize({width:1280,height:800});await p.goto(origin+url(r));
+   const card=p.locator('.arc-card').first(),link=card.locator('a'),preview=card.locator('.arc-preview');
+   if(await preview.isVisible())add(r.id,'arc-preview-initial',1280);
+   await link.hover();if(!await preview.isVisible())add(r.id,'arc-preview-hover',1280);
+   await p.keyboard.press('Escape');if(await preview.isVisible())add(r.id,'arc-preview-escape',1280);
+   await p.mouse.move(1,1);await link.focus();await p.keyboard.press('Tab');await p.keyboard.press('Shift+Tab');
+   if(!await preview.isVisible())add(r.id,'arc-preview-keyboard',1280);
+   const touch=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true}),mobile=await touch.newPage();
+   await mobile.goto(origin+url(r));const tap=mobile.locator('.arc-card-link').first(),target=await tap.getAttribute('href');
+   await tap.tap();if(!await mobile.locator('.arc-preview').first().isVisible()||new URL(mobile.url()).pathname!==url(r))add(r.id,'arc-preview-touch',390);
+   await Promise.all([mobile.waitForURL(u=>u.pathname===target),tap.tap()]);
+   await touch.close();
+  }
   await context.close();
   const nojs=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false}),n=await nojs.newPage();await n.goto(origin+url(r));if(!(await n.locator('.knowledge-content').textContent())?.trim())add(r.id,'nojs-content',390);
   if(r.type==='topic'){const d=n.locator('.domain-sidebar details');await d.locator('summary').click();if(!await d.evaluate(e=>e.open)||!await d.locator('a').first().isVisible())add(r.id,'nojs-navigation',390)}
   await nojs.close();
  }
- for(const route of ['search/','404.html']){
+ for(const route of ['search/',...footerPages.map(p=>p.route),'404.html']){
   const p=await browser.newPage({viewport:{width:390,height:844}});await p.goto(origin+base+'/'+route);if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))add(route,'utility-overflow',390);await p.screenshot({path:'evidence/presentation/'+route.replace('/','').replace('.html','')+'-390.png',animations:'disabled'});await p.close();
  }
 }finally{await browser?.close();server.close()}
