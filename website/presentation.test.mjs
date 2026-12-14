@@ -5,7 +5,7 @@ import {rows,url} from './lib/inventory.mjs';
 import {renderContent} from './lib/content.mjs';
 import {page} from './lib/template.mjs';
 import {loadMetadata} from './lib/metadata.mjs';
-import {groupTopics,topics,presentContent} from './lib/presentation.mjs';
+import {groupTopics,topics,presentContent,restoreAuthoredContent,footerPages} from './lib/presentation.mjs';
 const domain=rows.find(r=>r.id==='domain:07'),children=topics(domain);
 test('public groups cover actual domain inventory exactly, ambiguous mappings fall back',async()=>{
  const groups=groupTopics(await renderContent(domain),children);
@@ -22,7 +22,21 @@ test('all three page roles preserve actual rendered authored nodes, anchors and 
   assert.equal($('header nav[aria-label="Global navigation"]').length,1);
   assert.equal($('nav.domain-sidebar').length,r.type==='root'?0:1);
   if(r.type==='topic')assert.equal($('nav.domain-sidebar a[aria-current=page]').attr('href'),url(r));
-  $('.knowledge-content [data-generated-navigation="1"]').remove();
+  assert.deepEqual($('footer a[href]').map((_,e)=>$(e).text()).get(),footerPages.map(p=>p.title));
+  assert.deepEqual($('footer a[href]').map((_,e)=>$(e).attr('href')).get(),footerPages.map(p=>url(rows[0])+p.route));
+  const authored=$('.knowledge-content [data-authored-navigation="1"]');
+  if(r.type==='root'){
+   assert.equal(authored.length,1);
+   assert.deepEqual(authored.find('a[href]').map((_,e)=>$(e).attr('href')).get(),rows.filter(t=>t.type==='domain').map(url));
+   assert.equal($('.knowledge-content a[href="'+url(rows.find(t=>t.id==='domain:01'))+'"]').length,1);
+   for(const arc of rows.filter(t=>t.type==='domain')){
+    const number=arc.id.split(':')[1],a=authored.find('a[href="'+url(arc)+'"]');
+    assert.equal(a.find('.arc-number').text(),'Arc '+number);
+    assert.equal(a.find('.arc-title').text(),arc.title.replace(/^(?:Domain\s+|Arc\s+)?\d{2}\s*[—–:-]\s*/i,''));
+    assert.equal($('#'+a.attr('aria-describedby')).text(),metadata[arc.id].description);
+   }
+  }
+  restoreAuthoredContent($,$('.knowledge-content'));
   assert.equal($('.knowledge-content').html(),original);
  }
 });

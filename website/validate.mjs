@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {footerPages} from './lib/presentation.mjs';
 import {documentContract,utilityContract,graphEvidence} from './lib/document-contract.mjs';
 import {verify} from './lib/sitemap.mjs';
 import {loadMetadata} from './lib/metadata.mjs';
@@ -18,7 +19,8 @@ const {metadata}=loadMetadata(rows);
 const issues=[], checks={}, pages=new Map(), linkRecords=[], elementRecords=[], socialRecords=[], add=(type,source,target)=>issues.push({type,source,target});
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(path.join(d,x.name)):[path.join(d,x.name)]);
 const files=walk('dist');
-const allowed=new Set([...rows.map(r=>'dist/'+r.route+'index.html'),'dist/search/index.html','dist/assets/search.js','dist/assets/presentation.js','dist/assets/search-index.json','dist/assets/search-index.bin',...rows.map(r=>'dist/'+cardPath(r))]);if((process.env.O4_PRODUCTION==='1'||process.env.O4_CANDIDATE==='1')&&origin==='https://k41x0.github.io'&&base==='/SEO-Playbook')for(const name of ['measurement-config.json','measurement-contract.mjs','measurement-browser.mjs','measurement-entry.mjs'])allowed.add('dist/assets/'+name);
+const footerContract=$=>JSON.stringify($('footer a[href]').map((_,e)=>[$(e).attr('href'),$(e).text()]).get())===JSON.stringify(footerPages.map(p=>[base+'/'+p.route,p.title]).flat());
+const allowed=new Set([...rows.map(r=>'dist/'+r.route+'index.html'),'dist/search/index.html',...footerPages.map(p=>'dist/'+p.route+'index.html'),'dist/assets/search.js','dist/assets/presentation.js','dist/assets/search-index.json','dist/assets/search-index.bin',...rows.map(r=>'dist/'+cardPath(r))]);if((process.env.O4_PRODUCTION==='1'||process.env.O4_CANDIDATE==='1')&&origin==='https://k41x0.github.io'&&base==='/SEO-Playbook')for(const name of ['measurement-config.json','measurement-contract.mjs','measurement-browser.mjs','measurement-entry.mjs'])allowed.add('dist/assets/'+name);
 for(const f of files)if(!allowed.has(f)&&!/^dist\/(?:assets\/(?:site\.css|katex\/(?:katex\.min\.css|fonts\/[\w.-]+\.woff2))|sitemap(?:-[a-z0-9-]+)?\.xml|404\.html|\.nojekyll|robots\.txt)$/.test(f))add('publication-allowlist',f);
 for(const [url,r] of urls){
  const f=path.join('dist',r.route,'index.html');
@@ -33,6 +35,15 @@ for(const [url,r] of urls){
  let asset=null;try{asset=inspectCard(fs.readFileSync('dist/'+model.cardPath))}catch(e){add('social-card-asset',url,String(e))}
  socialRecords.push({id:r.id,canonical:origin+url,metadata:head.observed,assetPath:model.cardPath,asset,failures:head.failures});
  const links=$('a[href]').map((i,e)=>$(e).attr('href')).get();
+ if(!footerContract($))add('footer-navigation-contract',url);
+ if(r.type==='root'){
+  const cards=$('.domain-discovery .arc-card'),arcs=rows.filter(t=>t.type==='domain');
+  if(cards.length!==arcs.length)add('arc-card-count',url);
+  cards.each((i,el)=>{
+   const card=$(el),arc=arcs[i],a=card.children('a.arc-card-link'),number=arc?.id.split(':')[1],summary=card.children('.arc-preview');
+   if(!arc||a.length!==1||a.attr('href')!==base+'/'+arc.route||a.find('.arc-number').text()!=='Arc '+number||a.find('.arc-title').text()!==arc.title.replace(/^(?:Domain\s+|Arc\s+)?\d{2}\s*[—–:-]\s*/i,'')||summary.length!==1||summary.text()!==metadata[arc.id].description||a.attr('aria-describedby')!==summary.attr('id'))add('arc-card-contract',url,arc?.id);
+  });
+ }
  const observed=observeLinks($,r,urls,origin,base);linkRecords.push(...observed.observations);for(const href of observed.privateReferences)add('private-link-reference',url,href);
  pages.set(url,{contract,links,ids:new Set($('[id]').map((i,e)=>$(e).attr('id')).get()),title:$('title').text(),main:$('main').text().trim(),canonical:$('link[rel=canonical]').attr('href')});
  if($('html').attr('lang')!=='en')add('language',url);
@@ -53,8 +64,18 @@ for(const [url,r] of urls){
  checks.mathStylesheetPages=(checks.mathStylesheetPages||0)+Number(mathCss);
 }
 const searchHtml=load(fs.readFileSync('dist/search/index.html','utf8'));if(searchHtml('meta[name=robots]').attr('content')!=='noindex')add('search-indexability','search');
+if(!footerContract(searchHtml))add('footer-navigation-contract','search');
 if(!utilityContract(searchHtml))add('utility-contract','search');for(const issue of inspectHead(searchHtml).failures)add(issue,'search');
-if(fs.existsSync('dist/404.html')){const errorHtml=load(fs.readFileSync('dist/404.html','utf8'));if(!utilityContract(errorHtml))add('utility-contract','404');for(const issue of inspectHead(errorHtml).failures)add(issue,'404')}
+if(fs.existsSync('dist/404.html')){const errorHtml=load(fs.readFileSync('dist/404.html','utf8'));if(!footerContract(errorHtml))add('footer-navigation-contract','404');if(!utilityContract(errorHtml))add('utility-contract','404');for(const issue of inspectHead(errorHtml).failures)add(issue,'404')}
+for(const p of footerPages){
+ const file='dist/'+p.route+'index.html';
+ if(!fs.existsSync(file)){add('missing-supporting-page',file);continue}
+ const $=load(fs.readFileSync(file,'utf8'));
+ if(!utilityContract($)||$('html').attr('lang')!=='en'||$('main h1').length!==1||$('main h1').text()!==p.title||$('title').text()!==p.title+' | SEO-Playbook'||$('head meta[name=description]').attr('content')!==p.description||!$('main .knowledge-content').text().trim())add('supporting-page-contract',file);
+ if(!footerContract($)||!$('header a[href="'+base+'/"]').length)add('supporting-page-navigation',file);
+ if(p.route==='editorial-policy/'&&$('main h2').map((_,e)=>$(e).text()).get().join('|')!=='The Rules: Evidence Before Ego|How Knowledge Gets Documented')add('editorial-policy-contract',file);
+ for(const issue of inspectHead($).failures)add(issue,file);
+}
 const rawIndex=fs.readFileSync('dist/assets/search-index.json'),compressedIndex=fs.readFileSync('dist/assets/search-index.bin');
 try{if(!gunzipSync(compressedIndex).equals(rawIndex)||compressedIndex.length>=rawIndex.length)add('search-compressed-index','search')}catch(e){add('search-compressed-index','search',String(e))}
 checks.searchTransport={rawBytes:rawIndex.length,compressedBytes:compressedIndex.length};

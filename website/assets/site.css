@@ -87,3 +87,18 @@ input,button{font:inherit}input[type=search]{max-width:100%;padding:.5rem .65rem
  .knowledge-content h2{font-size:1.4rem}td,th{padding:.5rem}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Arc cards use the published hub metadata, without duplicating authored summaries. */
+.site-footer .footer-inner{justify-content:center}
+.domain-discovery[data-authored-navigation] ul{gap:.85rem}
+.arc-card{position:relative;min-width:0}
+.domain-discovery a.arc-card-link{display:flex;flex-direction:column;justify-content:center;gap:.25rem;min-height:6rem;height:100%;padding:.9rem 1rem;border:1px solid var(--border);border-radius:var(--radius);background:#fff;text-decoration:none}
+.arc-number{font-size:.75rem;letter-spacing:.035em;color:var(--muted);font-weight:650}
+.arc-title{font-size:1rem;line-height:1.35;color:var(--ink);font-weight:650}
+.arc-preview{position:absolute;inset-inline:0;top:100%;z-index:5;padding:.8rem .9rem;background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 6px 20px #10151d22;font-size:.875rem;line-height:1.55;visibility:hidden;opacity:0;pointer-events:none;overflow-wrap:anywhere}
+.arc-card:not([data-preview-dismissed]):has(.arc-card-link:focus-visible),.arc-card[data-preview-open]{z-index:6}
+.arc-card:not([data-preview-dismissed]):has(.arc-card-link:focus-visible) .arc-preview,.arc-card[data-preview-open] .arc-preview{visibility:visible;opacity:1;pointer-events:auto}
+@media(hover:hover){.arc-card:not([data-preview-dismissed]):hover{z-index:6}.arc-card:not([data-preview-dismissed]):hover .arc-preview{visibility:visible;opacity:1;pointer-events:auto}}
+.arc-touch-hint{display:none;font-size:.875rem;color:var(--muted)}
+.arc-touch-preview .arc-touch-hint{display:block}
+.page-utility .knowledge-content{max-width:var(--reading)}
