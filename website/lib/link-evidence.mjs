@@ -35,7 +35,7 @@ export function observeLinks($,source,urls,origin,base){
   else if(a.hasClass('skip')){placement='skip-link';kind='fragment-navigation'}
   else if(insideMain){
    placement='main-content';
-   if(/^(?:related (?:topics|domains|resources)|content navigation|see also)\b/i.test(section)){placement='related-section';kind='related'}
+   if(/^(?:related (?:topics|chapters|arcs|domains|resources)|content navigation|see also)\b/i.test(section)){placement='related-section';kind='related'}
    else if(/^(?:references|sources|bibliography|key reference sources|primary reference starting points)\b/i.test(section)){placement='reference-section';kind='reference'}
    else if(target&&((source.type==='root'&&target.type==='domain')||(source.type==='domain'&&target.type==='topic'&&target.parent===source.route))){kind='structural'}
    else if(target){kind='body-link'} // editorial contextual fit needs review

@@ -1,4 +1,4 @@
-# SEO Fundamentals: Understand Before You Optimize
+# SEO Fundamentals: Understand Before You Optimize | k41
 
 ## SEO Fundamentals: A Conceptual Foundation
 
