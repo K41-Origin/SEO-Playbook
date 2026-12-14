@@ -48,5 +48,13 @@ if(r.id==='topic:01.1'){
   heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
  }
 }
+if(r.id==='topic:01.2'){
+ const aliases={"2-search-visibility-is-not-ranking":"2-search-visibility-vs-rankings","4-dimensions-that-provide-visibility-context":"4-search-visibility-depends-on-context","5-query-visibility-and-page-visibility":"4-search-visibility-depends-on-context","social-and-video-platform-visibility-in-google-search":"page-visibility","6-search-visibility-in-a-changing-serp":"5-search-visibility-beyond-traditional-rankings","7-how-to-read-search-visibility-changes":"6-how-to-interpret-search-visibility-changes","do-not-compare-periods-carelessly":"6-how-to-interpret-search-visibility-changes","8-search-visibility-data-limitations":"7-search-visibility-data-has-limitations","9-search-visibility-and-seo-value":"8-why-search-visibility-matters","related-topics":"related-chapters"};
+ for(const [alias,target] of Object.entries(aliases)){
+  const heading=$('h2[id="'+target+'"],h3[id="'+target+'"]');
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 01.2 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
 return $;
 }
