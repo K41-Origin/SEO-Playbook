@@ -5,7 +5,7 @@ import {rows,url} from './lib/inventory.mjs';
 import {renderContent} from './lib/content.mjs';
 import {page} from './lib/template.mjs';
 import {loadMetadata} from './lib/metadata.mjs';
-import {groupTopics,topics,presentContent,restoreAuthoredContent} from './lib/presentation.mjs';
+import {groupTopics,topics,presentContent,restoreAuthoredContent,footerPages} from './lib/presentation.mjs';
 const domain=rows.find(r=>r.id==='domain:07'),children=topics(domain);
 test('public groups cover actual domain inventory exactly, ambiguous mappings fall back',async()=>{
  const groups=groupTopics(await renderContent(domain),children);
@@ -22,8 +22,8 @@ test('all three page roles preserve actual rendered authored nodes, anchors and 
   assert.equal($('header nav[aria-label="Global navigation"]').length,1);
   assert.equal($('nav.domain-sidebar').length,r.type==='root'?0:1);
   if(r.type==='topic')assert.equal($('nav.domain-sidebar a[aria-current=page]').attr('href'),url(r));
-  assert.equal($('footer a[href]').length,1);
-  assert.match($('footer a[href]').attr('href'),/\/editorial-policy\/$/);
+  assert.deepEqual($('footer a[href]').map((_,e)=>$(e).text()).get(),footerPages.map(p=>p.title));
+  assert.deepEqual($('footer a[href]').map((_,e)=>$(e).attr('href')).get(),footerPages.map(p=>url(rows[0])+p.route));
   const authored=$('.knowledge-content [data-authored-navigation="1"]');
   if(r.type==='root'){
    assert.equal(authored.length,1);

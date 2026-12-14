@@ -8,7 +8,7 @@ import {chromium} from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import {rows,base,url} from './lib/inventory.mjs';
 import {renderContent} from './lib/content.mjs';
-import {groupTopics,topics,restoreAuthoredContent} from './lib/presentation.mjs';
+import {groupTopics,topics,restoreAuthoredContent,footerPages} from './lib/presentation.mjs';
 const issues=[],records=[],screens=[],add=(id,type,detail)=>issues.push({id,type,detail});
 const groupMap=new Map();for(const r of rows.filter(r=>r.type==='domain'))groupMap.set(r.id,groupTopics(await renderContent(r),topics(r)));
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
@@ -79,7 +79,7 @@ try{
   if(r.type==='topic'){const d=n.locator('.domain-sidebar details');await d.locator('summary').click();if(!await d.evaluate(e=>e.open)||!await d.locator('a').first().isVisible())add(r.id,'nojs-navigation',390)}
   await nojs.close();
  }
- for(const route of ['search/','editorial-policy/','404.html']){
+ for(const route of ['search/',...footerPages.map(p=>p.route),'404.html']){
   const p=await browser.newPage({viewport:{width:390,height:844}});await p.goto(origin+base+'/'+route);if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))add(route,'utility-overflow',390);await p.screenshot({path:'evidence/presentation/'+route.replace('/','').replace('.html','')+'-390.png',animations:'disabled'});await p.close();
  }
 }finally{await browser?.close();server.close()}

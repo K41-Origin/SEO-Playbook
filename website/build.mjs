@@ -5,7 +5,7 @@ import {loadMetadata} from './lib/metadata.mjs';
 import {rows,root,base,origin,esc,url,link,put,sourceDigest} from './lib/inventory.mjs';
 import {renderContent} from './lib/content.mjs';
 import {page} from './lib/template.mjs';
-import {groupTopics,topics,utilityBody} from './lib/presentation.mjs';
+import {groupTopics,topics,utilityBody,footerPages} from './lib/presentation.mjs';
 import {search} from './lib/features.mjs';
 import {renderSocialCards} from './lib/social-card-renderer.mjs';
 const referenceDomains=new Set();
@@ -28,11 +28,13 @@ for(const r of rows){
  fingerprints.set(r.id,fingerprint);
  put(r.route+'index.html',html);
 }
-const policySource=fs.readFileSync(root+'/EDITORIAL-POLICY.md','utf8');
-const policyTitle='Editorial Policy';
-if(!policySource.startsWith('# '+policyTitle+'\n'))throw Error('Editorial policy source identity mismatch');
-const policyContent=await renderContent({f:'EDITORIAL-POLICY.md',body:policySource,type:'utility',route:'editorial-policy/'});
-put('editorial-policy/index.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Editorial Policy | SEO-Playbook</title><meta name="description" content="Read the evidence, research, and documentation principles behind k41 SEO Playbook."><link rel="stylesheet" href="'+base+'/assets/site.css"></head><body class="page-utility">'+utilityBody('<h1>'+esc(policyTitle)+'</h1><div class="knowledge-content">'+policyContent.html()+'</div>')+'</body></html>');
+const supportingSources=new Map();
+for(const p of footerPages){
+ const body=fs.readFileSync(root+'/'+p.source,'utf8');supportingSources.set(p.source,body);
+ if(!body.startsWith('# '+p.title+'\n'))throw Error('Supporting page source identity mismatch: '+p.source);
+ const content=await renderContent({f:p.source,body,type:'utility',route:p.route});
+ put(p.route+'index.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>'+esc(p.title+' | SEO-Playbook')+'</title><meta name="description" content="'+esc(p.description)+'"><link rel="stylesheet" href="'+base+'/assets/site.css"></head><body class="page-utility">'+utilityBody('<h1>'+esc(p.title)+'</h1><div class="knowledge-content">'+content.html()+'</div>')+'</body></html>');
+}
 await renderSocialCards(rows,metadata,origin,base,put);
 search(records);
 if((production||process.env.O4_CANDIDATE==='1')&&origin==='https://k41x0.github.io'&&base==='/SEO-Playbook'){
@@ -58,7 +60,7 @@ const inventory=rows.map(({f,route,parent,title,type,id})=>({f,route,parent,titl
 const docs=plan(inventory,origin+base+'/');for(const [name,xml] of docs)put(name,xml);
 fs.writeFileSync('sitemap-evidence.json',JSON.stringify(verify(docs,inventory,origin+base+'/'),null,2));
 fs.writeFileSync('inventory.json',JSON.stringify(inventory,null,2));
-const after=sourceDigest();if(before!==after||fs.readFileSync(root+'/EDITORIAL-POLICY.md','utf8')!==policySource)throw Error('Source mutation');
+const after=sourceDigest();if(before!==after||[...supportingSources].some(([f,body])=>fs.readFileSync(root+'/'+f,'utf8')!==body))throw Error('Source mutation');
 fs.writeFileSync('source-evidence.json',JSON.stringify({before,after,resources:rows.length,metadataPending:[]},null,2));
 
 console.log('Generated',rows.length,'knowledge pages with required descriptions');

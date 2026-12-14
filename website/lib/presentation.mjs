@@ -7,7 +7,39 @@ export const topics=domain=>rows.filter(r=>r.type==='topic'&&r.parent===domain.r
 export function siteHeader(){
  return '<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-brand" href="'+esc(url(rows[0]))+'">'+esc('SEO-Playbook')+'</a><nav aria-label="Global navigation" class="global-nav"><a href="'+esc(url(rows[0])+'#knowledge-discovery')+'">Arcs</a><a class="search-link" href="'+esc(base+'/search/')+'">Search knowledge</a></nav></div></header>';
 }
-export function siteFooter(){return '<footer class="site-footer"><div class="footer-inner"><nav aria-label="Footer navigation"><a href="'+esc(base+'/editorial-policy/')+'">Editorial Policy</a></nav></div></footer>'}
+export const footerPages=[
+ {
+  "route": "editorial-policy/",
+  "source": "EDITORIAL-POLICY.md",
+  "title": "Editorial Policy",
+  "description": "Read the evidence, research, and documentation principles behind k41 SEO Playbook."
+ },
+ {
+  "route": "about-k41/",
+  "source": "ABOUT-K41.md",
+  "title": "About k41",
+  "description": "An introduction to k41 and the purpose behind the SEO Playbook."
+ },
+ {
+  "route": "disclaimer/",
+  "source": "DISCLAIMER.md",
+  "title": "Disclaimer",
+  "description": "The scope and limitations of the information published in k41 SEO Playbook."
+ },
+ {
+  "route": "faq/",
+  "source": "FAQ.md",
+  "title": "FAQ",
+  "description": "Frequently asked questions about k41 SEO Playbook and its knowledge architecture."
+ },
+ {
+  "route": "ecosystem/",
+  "source": "ECOSYSTEM.md",
+  "title": "Ecosystem",
+  "description": "An introduction to the k41 digital ecosystem and the role of SEO Playbook."
+ }
+];
+export function siteFooter(){return '<footer class="site-footer"><div class="footer-inner"><nav aria-label="Footer navigation">'+footerPages.map(p=>'<a href="'+esc(base+'/'+p.route)+'">'+esc(p.title)+'</a>').join(' ')+'</nav></div></footer>'}
 export function groupTopics($,children){
  const found=[],byUrl=new Map(children.map(t=>[url(t),t]));let group=null;
  for(const e of $.root().children().toArray()){

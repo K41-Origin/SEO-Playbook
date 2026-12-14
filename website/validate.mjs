@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {footerPages} from './lib/presentation.mjs';
 import {documentContract,utilityContract,graphEvidence} from './lib/document-contract.mjs';
 import {verify} from './lib/sitemap.mjs';
 import {loadMetadata} from './lib/metadata.mjs';
@@ -18,7 +19,8 @@ const {metadata}=loadMetadata(rows);
 const issues=[], checks={}, pages=new Map(), linkRecords=[], elementRecords=[], socialRecords=[], add=(type,source,target)=>issues.push({type,source,target});
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(path.join(d,x.name)):[path.join(d,x.name)]);
 const files=walk('dist');
-const allowed=new Set([...rows.map(r=>'dist/'+r.route+'index.html'),'dist/search/index.html','dist/editorial-policy/index.html','dist/assets/search.js','dist/assets/presentation.js','dist/assets/search-index.json','dist/assets/search-index.bin',...rows.map(r=>'dist/'+cardPath(r))]);if((process.env.O4_PRODUCTION==='1'||process.env.O4_CANDIDATE==='1')&&origin==='https://k41x0.github.io'&&base==='/SEO-Playbook')for(const name of ['measurement-config.json','measurement-contract.mjs','measurement-browser.mjs','measurement-entry.mjs'])allowed.add('dist/assets/'+name);
+const footerContract=$=>JSON.stringify($('footer a[href]').map((_,e)=>[$(e).attr('href'),$(e).text()]).get())===JSON.stringify(footerPages.map(p=>[base+'/'+p.route,p.title]).flat());
+const allowed=new Set([...rows.map(r=>'dist/'+r.route+'index.html'),'dist/search/index.html',...footerPages.map(p=>'dist/'+p.route+'index.html'),'dist/assets/search.js','dist/assets/presentation.js','dist/assets/search-index.json','dist/assets/search-index.bin',...rows.map(r=>'dist/'+cardPath(r))]);if((process.env.O4_PRODUCTION==='1'||process.env.O4_CANDIDATE==='1')&&origin==='https://k41x0.github.io'&&base==='/SEO-Playbook')for(const name of ['measurement-config.json','measurement-contract.mjs','measurement-browser.mjs','measurement-entry.mjs'])allowed.add('dist/assets/'+name);
 for(const f of files)if(!allowed.has(f)&&!/^dist\/(?:assets\/(?:site\.css|katex\/(?:katex\.min\.css|fonts\/[\w.-]+\.woff2))|sitemap(?:-[a-z0-9-]+)?\.xml|404\.html|\.nojekyll|robots\.txt)$/.test(f))add('publication-allowlist',f);
 for(const [url,r] of urls){
  const f=path.join('dist',r.route,'index.html');
@@ -33,7 +35,7 @@ for(const [url,r] of urls){
  let asset=null;try{asset=inspectCard(fs.readFileSync('dist/'+model.cardPath))}catch(e){add('social-card-asset',url,String(e))}
  socialRecords.push({id:r.id,canonical:origin+url,metadata:head.observed,assetPath:model.cardPath,asset,failures:head.failures});
  const links=$('a[href]').map((i,e)=>$(e).attr('href')).get();
- if($('footer a[href]').length!==1||$('footer a[href]').attr('href')!==base+'/editorial-policy/')add('editorial-policy-footer-link',url);
+ if(!footerContract($))add('footer-navigation-contract',url);
  if(r.type==='root'){
   const cards=$('.domain-discovery .arc-card'),arcs=rows.filter(t=>t.type==='domain');
   if(cards.length!==arcs.length)add('arc-card-count',url);
@@ -62,16 +64,17 @@ for(const [url,r] of urls){
  checks.mathStylesheetPages=(checks.mathStylesheetPages||0)+Number(mathCss);
 }
 const searchHtml=load(fs.readFileSync('dist/search/index.html','utf8'));if(searchHtml('meta[name=robots]').attr('content')!=='noindex')add('search-indexability','search');
-if(searchHtml('footer a[href]').length!==1||searchHtml('footer a[href]').attr('href')!==base+'/editorial-policy/')add('editorial-policy-footer-link','search');
+if(!footerContract(searchHtml))add('footer-navigation-contract','search');
 if(!utilityContract(searchHtml))add('utility-contract','search');for(const issue of inspectHead(searchHtml).failures)add(issue,'search');
-if(fs.existsSync('dist/404.html')){const errorHtml=load(fs.readFileSync('dist/404.html','utf8'));if(errorHtml('footer a[href]').length!==1||errorHtml('footer a[href]').attr('href')!==base+'/editorial-policy/')add('editorial-policy-footer-link','404');if(!utilityContract(errorHtml))add('utility-contract','404');for(const issue of inspectHead(errorHtml).failures)add(issue,'404')}
-const policyPath='dist/editorial-policy/index.html';
-if(!fs.existsSync(policyPath))add('missing-editorial-policy',mode);
-else{
- const policyHtml=load(fs.readFileSync(policyPath,'utf8'));
- if(!utilityContract(policyHtml)||policyHtml('html').attr('lang')!=='en'||policyHtml('main h1').text()!=='Editorial Policy'||policyHtml('main h2').map((_,e)=>policyHtml(e).text()).get().join('|')!=='The Rules: Evidence Before Ego|How Knowledge Gets Documented')add('editorial-policy-contract',policyPath);
- if(policyHtml('footer a[href]').length!==1||policyHtml('footer a[href]').attr('href')!==base+'/editorial-policy/'||!policyHtml('header a[href="'+base+'/"]').length)add('editorial-policy-navigation',policyPath);
- for(const issue of inspectHead(policyHtml).failures)add(issue,policyPath);
+if(fs.existsSync('dist/404.html')){const errorHtml=load(fs.readFileSync('dist/404.html','utf8'));if(!footerContract(errorHtml))add('footer-navigation-contract','404');if(!utilityContract(errorHtml))add('utility-contract','404');for(const issue of inspectHead(errorHtml).failures)add(issue,'404')}
+for(const p of footerPages){
+ const file='dist/'+p.route+'index.html';
+ if(!fs.existsSync(file)){add('missing-supporting-page',file);continue}
+ const $=load(fs.readFileSync(file,'utf8'));
+ if(!utilityContract($)||$('html').attr('lang')!=='en'||$('main h1').length!==1||$('main h1').text()!==p.title||$('title').text()!==p.title+' | SEO-Playbook'||$('head meta[name=description]').attr('content')!==p.description||!$('main .knowledge-content').text().trim())add('supporting-page-contract',file);
+ if(!footerContract($)||!$('header a[href="'+base+'/"]').length)add('supporting-page-navigation',file);
+ if(p.route==='editorial-policy/'&&$('main h2').map((_,e)=>$(e).text()).get().join('|')!=='The Rules: Evidence Before Ego|How Knowledge Gets Documented')add('editorial-policy-contract',file);
+ for(const issue of inspectHead($).failures)add(issue,file);
 }
 const rawIndex=fs.readFileSync('dist/assets/search-index.json'),compressedIndex=fs.readFileSync('dist/assets/search-index.bin');
 try{if(!gunzipSync(compressedIndex).equals(rawIndex)||compressedIndex.length>=rawIndex.length)add('search-compressed-index','search')}catch(e){add('search-compressed-index','search',String(e))}
