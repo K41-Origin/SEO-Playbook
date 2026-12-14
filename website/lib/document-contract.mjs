@@ -13,13 +13,13 @@ export function documentContract($,r,rows,origin,base){
  if(directives.length)add('knowledge-directive-contract');
  const description=$('head meta[name=description]').attr('content');
  if($('meta[name=description]').length>1||$('meta[name=description]').length!==$('head meta[name=description]').length)add('description-contract');
- if($('main').length!==1||$('h1').text()!==r.title||$('main h1').length!==1)add('document-identity');
+ if($('main').length!==1||$('h1').text()!==(r.h1??r.title)||$('main h1').length!==1)add('document-identity');
  const blocks=$('script').filter((i,e)=>($(e).attr('type')||'').trim().toLowerCase()==='application/ld+json');
  let graph=null;
  try{
  if(blocks.length!==1||!blocks.first().parents('head').length)throw Error('block');
  graph=JSON.parse(blocks.text());
- const page={'@type':r.type==='topic'?'WebPage':'CollectionPage','@id':canonical+'#page',url:canonical,name:r.title,inLanguage:'en',isPartOf:{'@id':home+'#website'}};
+ const page={'@type':r.type==='topic'?'WebPage':'CollectionPage','@id':canonical+'#page',url:canonical,name:r.h1??r.title,inLanguage:'en',isPartOf:{'@id':home+'#website'}};
  if(description!==undefined)page.description=description;
  const expected=[{'@type':'WebSite','@id':home+'#website',url:home,name:'SEO-Playbook',inLanguage:'en'},page];
  const nav=$('nav[aria-label=Breadcrumb]');

@@ -1,6 +1,6 @@
-# Arc 01 — SEO Fundamentals
+# SEO Fundamentals: Understand Before You Optimize | k41
 
-## Understand Before You Optimize.
+## SEO Fundamentals: A Conceptual Foundation
 
 Everyone wants better rankings. Not everyone understands what they are actually optimizing, why it matters, or how to tell whether it worked.
 

@@ -32,11 +32,27 @@ if(r.type==='root'&&$('#knowledge-architecture').length===1&&!$('#repository-nav
 // Keep published Arc 01 fragments resolvable after the editorial restructure.
 // These are compatibility targets, not extra headings or authored content.
 if(r.id==='domain:01'){
- const aliases={'domain-purpose':'understand-before-you-optimize','approach':'understand-before-you-optimize','documentation-standards':'understand-before-you-optimize','knowledge-structure':'knowledge-architecture','content-navigation':'knowledge-architecture','relationships-between-topics':'how-the-fundamentals-connect','scope-boundaries':'beyond-the-fundamentals'};
+ const aliases={'understand-before-you-optimize':'seo-fundamentals-a-conceptual-foundation','domain-purpose':'seo-fundamentals-a-conceptual-foundation','approach':'seo-fundamentals-a-conceptual-foundation','documentation-standards':'seo-fundamentals-a-conceptual-foundation','knowledge-structure':'knowledge-architecture','content-navigation':'knowledge-architecture','relationships-between-topics':'how-the-fundamentals-connect','scope-boundaries':'beyond-the-fundamentals'};
  // rehype-slug removes the full stop from the opening heading.
  for(const [alias,target] of Object.entries(aliases)){
   const heading=$('h2[id="'+target+'"]');
   if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Arc 01 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+if(r.id==='topic:01.1'){
+ const aliases={"2-what-is-the-goal-of-seo":"2-what-is-the-purpose-of-seo","3-how-does-seo-work-in-the-search-ecosystem":"3-how-does-seo-work","4-seo-and-organic-search":"5-seo-vs-paid-search","5-what-does-seo-include":"6-what-does-seo-include","seo-and-generative-ai-search":"7-is-seo-still-relevant-in-ai-powered-search","6-what-seo-is-not":"8-common-seo-misconceptions","seo-is-not-a-ranking-guarantee":"seo-guarantees-rankings","seo-is-not-just-keyword-placement":"seo-is-just-keywords-and-backlinks","seo-is-not-buying-organic-rankings":"5-seo-vs-paid-search","seo-is-not-unlimited-manipulation":"seo-is-manipulating-search-engines","seo-is-not-a-one-time-task":"seo-is-a-one-time-task","7-mental-model-seo-as-a-connection":"9-a-practical-mental-model-for-seo","related-topics":"related-chapters"};
+ for(const [alias,target] of Object.entries(aliases)){
+  const heading=$('h2[id="'+target+'"],h3[id="'+target+'"]');
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 01.1 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+if(r.id==='topic:01.2'){
+ const aliases={"2-search-visibility-is-not-ranking":"2-search-visibility-vs-rankings","4-dimensions-that-provide-visibility-context":"4-search-visibility-depends-on-context","5-query-visibility-and-page-visibility":"4-search-visibility-depends-on-context","social-and-video-platform-visibility-in-google-search":"page-visibility","6-search-visibility-in-a-changing-serp":"5-search-visibility-beyond-traditional-rankings","7-how-to-read-search-visibility-changes":"6-how-to-interpret-search-visibility-changes","do-not-compare-periods-carelessly":"6-how-to-interpret-search-visibility-changes","8-search-visibility-data-limitations":"7-search-visibility-data-has-limitations","9-search-visibility-and-seo-value":"8-why-search-visibility-matters","related-topics":"related-chapters"};
+ for(const [alias,target] of Object.entries(aliases)){
+  const heading=$('h2[id="'+target+'"],h3[id="'+target+'"]');
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 01.2 compatibility anchor mismatch: '+alias);
   heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
  }
 }

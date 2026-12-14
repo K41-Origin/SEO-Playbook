@@ -1,4 +1,9 @@
 {
   "overrides": {},
-  "retired": []
+  "retired": [],
+  "navigationLabels": {
+    "domain:01": "Arc 01 — SEO Fundamentals",
+    "topic:01.1": "01.1 — SEO Core Concepts",
+    "topic:01.2": "01.2 — Search Visibility"
+  }
 }

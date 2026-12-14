@@ -16,10 +16,10 @@ test('public groups cover actual domain inventory exactly, ambiguous mappings fa
 });
 test('all three page roles preserve actual rendered authored nodes, anchors and metadata',async()=>{
  const {metadata}=loadMetadata(rows),groups=new Map([[domain.id,groupTopics(await renderContent(domain),children)]]);
- for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),domain,children.find(t=>t.id==='topic:07.5')]){
+ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='topic:01.1'),rows.find(t=>t.id==='topic:01.2'),domain,children.find(t=>t.id==='topic:07.5')]){
   const content=await renderContent(r),original=content.html(),$=load(page(r,content,metadata[r.id].description,metadata[r.id].title,groups));
   assert.deepEqual(observePageElements($,r,metadata[r.id]).failures,[]);
-  assert.equal($('main h1').text(),r.title);assert.equal($('main').length,1);
+  assert.equal($('main h1').text(),r.h1??r.title);assert.equal($('main').length,1);
   assert.equal($('head meta[name=description]').attr('content'),metadata[r.id].description);
   assert.equal($('header nav').length,0);
   assert.equal($('header .site-brand').text(),'k41');
@@ -48,7 +48,9 @@ test('all three page roles preserve actual rendered authored nodes, anchors and 
    }
   }
   if(r.id==='domain:01'){
-   assert.equal($('main h1').text(),'Arc 01 — SEO Fundamentals');
+   assert.equal($('main h1').text(),metadata[r.id].title);
+   assert.equal(r.title,'Arc 01 — SEO Fundamentals');
+   assert.equal($('nav.breadcrumbs [aria-current=page]').text(),r.title);
    assert.equal($('head title').text(),'SEO Fundamentals: Understand Before You Optimize | k41');
    assert.equal(authored.length,1);
    assert.equal($('[data-generated-navigation="1"]').length,0);
@@ -60,6 +62,22 @@ test('all three page roles preserve actual rendered authored nodes, anchors and 
    assert.equal(authored.find('.chapter-card p').length>=10,true);
    for(const id of ['domain-purpose','approach','knowledge-structure','scope-boundaries','documentation-standards','content-navigation','relationships-between-topics'])assert.equal($('[id="'+id+'"]').length,1);
   }else if(r.type==='domain')assert.equal($('[data-generated-navigation="1"]').length,1);
+  if(r.id==='topic:01.1'){
+   assert.equal($('main h1').text(),metadata[r.id].title);
+   assert.equal(r.title,'01.1 — SEO Core Concepts');
+   assert.equal($('nav.breadcrumbs [aria-current=page]').text(),r.title);
+   assert.equal($('main table').length,2);
+   assert.equal($('nav.toc').length,1);
+   for(const id of ["2-what-is-the-goal-of-seo","3-how-does-seo-work-in-the-search-ecosystem","4-seo-and-organic-search","5-what-does-seo-include","seo-and-generative-ai-search","6-what-seo-is-not","seo-is-not-a-ranking-guarantee","seo-is-not-just-keyword-placement","seo-is-not-buying-organic-rankings","seo-is-not-unlimited-manipulation","seo-is-not-a-one-time-task","7-mental-model-seo-as-a-connection","related-topics"])assert.equal($('[id="'+id+'"]').length,1);
+  }
+  if(r.id==='topic:01.2'){
+   assert.equal($('main h1').text(),metadata[r.id].title);
+   assert.equal(r.title,'01.2 — Search Visibility');
+   assert.equal($('nav.breadcrumbs [aria-current=page]').text(),r.title);
+   assert.equal($('main table').length,5);
+   assert.equal($('nav.toc').length,1);
+   for(const id of ["2-search-visibility-is-not-ranking","4-dimensions-that-provide-visibility-context","5-query-visibility-and-page-visibility","social-and-video-platform-visibility-in-google-search","6-search-visibility-in-a-changing-serp","7-how-to-read-search-visibility-changes","do-not-compare-periods-carelessly","8-search-visibility-data-limitations","9-search-visibility-and-seo-value","related-topics"])assert.equal($('[id="'+id+'"]').length,1);
+  }
   restoreAuthoredContent($,$('.knowledge-content'));
   assert.equal($('.knowledge-content').html(),original);
  }
