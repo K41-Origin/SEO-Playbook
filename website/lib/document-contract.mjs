@@ -25,7 +25,7 @@ export function documentContract($,r,rows,origin,base){
  const nav=$('nav[aria-label=Breadcrumb]');
  if(r.type!=='root'){
  const chain=[rows.find(t=>t.type==='root'),...(r.type==='topic'?[rows.find(t=>t.type==='domain'&&t.route===r.parent)]:[]),r];
- const items=chain.map((t,i)=>({'@type':'ListItem',position:i+1,name:t.title,item:origin+base+'/'+t.route}));
+ const items=chain.map((t,i)=>({'@type':'ListItem',position:i+1,name:t.type==='root'?'SEO-Playbook':t.title,item:origin+base+'/'+t.route}));
  expected.push({'@type':'BreadcrumbList',itemListElement:items});
  const visible=nav.find('li').toArray().map(e=>({name:$(e).text().trim(),item:$(e).find('a').length?new URL($(e).find('a').attr('href'),canonical).href:canonical}));
  if(nav.length!==1||nav.find('[aria-current=page]').length!==1||!isDeepStrictEqual(visible,items.map(({name,item})=>({name,item}))))add('breadcrumb-contract');

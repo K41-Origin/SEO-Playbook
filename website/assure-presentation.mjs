@@ -15,14 +15,15 @@ const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 for(const r of rows){
  const html=fs.readFileSync('dist/'+r.route+'index.html','utf8'),$=load(html),original=(await renderContent(r)).html(),main=$('.knowledge-content');
  const generated=main.find('[data-generated-navigation="1"]');
- const discovery=generated.find('a[href]').map((_,e)=>$(e).attr('href')).get(),expected=r.type==='root'?rows.filter(t=>t.type==='domain').map(url):r.type==='domain'?topics(r).map(url):[];
+ const authored=main.find('[data-authored-navigation="1"]');
+ const discovery=generated.add(authored).find('a[href]').map((_,e)=>$(e).attr('href')).get(),expected=r.type==='root'?rows.filter(t=>t.type==='domain').map(url):r.type==='domain'?topics(r).map(url):[];
  if(JSON.stringify([...discovery].sort())!==JSON.stringify([...expected].sort()))add(r.id,'discovery-coverage',discovery);
  if(r.type==='topic'){
   const domain=rows.find(t=>t.type==='domain'&&t.route===r.parent),nav=$('nav.domain-sidebar');
   const siblingLinks=nav.find('li a').map((_,e)=>$(e).attr('href')).get();
   if(JSON.stringify([...siblingLinks].sort())!==JSON.stringify(topics(domain).map(url).sort())||nav.find('[aria-current=page]').attr('href')!==url(r))add(r.id,'domain-navigation',siblingLinks);
  }
- generated.remove();
+ generated.remove();if(authored.length)authored.replaceWith(authored.contents());
  const actual=main.html();if(main.length!==1||actual!==original)add(r.id,'authored-content-fidelity',{expected:sha(original),actual:sha(actual||'')});
  records.push({id:r.id,role:r.type,authoredContentDigest:sha(original),preserved:actual===original,discoveryLinks:discovery.length});
 }
@@ -64,7 +65,7 @@ try{
   if(r.type==='topic'){const d=n.locator('.domain-sidebar details');await d.locator('summary').click();if(!await d.evaluate(e=>e.open)||!await d.locator('a').first().isVisible())add(r.id,'nojs-navigation',390)}
   await nojs.close();
  }
- for(const route of ['search/','404.html']){
+ for(const route of ['search/','editorial-policy/','404.html']){
   const p=await browser.newPage({viewport:{width:390,height:844}});await p.goto(origin+base+'/'+route);if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))add(route,'utility-overflow',390);await p.screenshot({path:'evidence/presentation/'+route.replace('/','').replace('.html','')+'-390.png',animations:'disabled'});await p.close();
  }
 }finally{await browser?.close();server.close()}

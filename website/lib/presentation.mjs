@@ -6,7 +6,7 @@ export const topics=domain=>rows.filter(r=>r.type==='topic'&&r.parent===domain.r
 export function siteHeader(){
  return '<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-brand" href="'+esc(url(rows[0]))+'">'+esc('SEO-Playbook')+'</a><nav aria-label="Global navigation" class="global-nav"><a href="'+esc(url(rows[0])+'#knowledge-discovery')+'">Arcs</a><a class="search-link" href="'+esc(base+'/search/')+'">Search knowledge</a></nav></div></header>';
 }
-export function siteFooter(){return '<footer class="site-footer"><div class="footer-inner"><a href="'+esc(url(rows[0]))+'">SEO-Playbook</a><nav aria-label="Footer navigation"><a href="'+esc(url(rows[0])+'#knowledge-discovery')+'">Knowledge arcs</a> <a href="'+esc(base+'/search/')+'">Search</a></nav></div></footer>'}
+export function siteFooter(){return '<footer class="site-footer"><div class="footer-inner"><a href="'+esc(url(rows[0]))+'">SEO-Playbook</a><nav aria-label="Footer navigation"><a href="'+esc(url(rows[0])+'#knowledge-discovery')+'">Knowledge arcs</a> <a href="'+esc(base+'/search/')+'">Search</a> <a href="'+esc(base+'/editorial-policy/')+'">Editorial Policy</a></nav></div></footer>'}
 export function groupTopics($,children){
  const found=[],byUrl=new Map(children.map(t=>[url(t),t]));let group=null;
  for(const e of $.root().children().toArray()){
@@ -30,7 +30,17 @@ export function sideNavigation(r,groups){
 }
 export function presentContent(r,$,groups){
  const source=$.html()||'',body=load(source,null,false);
- if(r.type==='root'||r.type==='domain'){
+ if(r.type==='root'){
+  if(body('[id="knowledge-discovery"]').length)throw Error('Generated discovery ID conflicts with authored content: '+r.id);
+  const heading=body.root().children('h2#knowledge-architecture');
+  const list=heading.nextAll('ul').first();
+  const nodes=heading.length===1&&list.length===1?heading.add(heading.nextUntil(list)).add(list):body([]);
+  const actual=list.find('a[href]').map((_,e)=>body(e).attr('href')).get();
+  const expected=domains().map(url);
+  if(!nodes.length||JSON.stringify(actual)!==JSON.stringify(expected))throw Error('Authored root Arc navigation mismatch: '+r.id);
+  heading.before('<nav id="knowledge-discovery" class="knowledge-discovery domain-discovery" aria-label="Knowledge navigation" data-authored-navigation="1"></nav>');
+  body('#knowledge-discovery').append(nodes);
+ }else if(r.type==='domain'){
   const children=r.type==='root'?domains():topics(r);
   const sets=r.type==='root'?[{label:null,items:children}]:(groups.get(r.id)||[{label:null,items:children}]);
   const discovery='<nav class="knowledge-discovery '+(r.type==='root'?'domain-discovery':'topic-discovery')+'" aria-label="Knowledge navigation" data-generated-navigation="1"><h2 id="knowledge-discovery">'+(r.type==='root'?'Explore knowledge arcs':'Explore chapters')+'</h2>'+groupList(sets,r)+'</nav>';
@@ -42,6 +52,7 @@ export function presentContent(r,$,groups){
  }
  const rendered=body.html()||'';
  body('[data-generated-navigation="1"]').remove();
+ const authored=body('[data-authored-navigation="1"]');if(authored.length)authored.replaceWith(authored.contents());
  if(body.html()!==source)throw Error('Presentation altered authored document: '+r.id);
  return '<div class="knowledge-content">'+rendered+'</div>';
 }

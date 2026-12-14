@@ -23,6 +23,13 @@ test('all three page roles preserve actual rendered authored nodes, anchors and 
   assert.equal($('nav.domain-sidebar').length,r.type==='root'?0:1);
   if(r.type==='topic')assert.equal($('nav.domain-sidebar a[aria-current=page]').attr('href'),url(r));
   $('.knowledge-content [data-generated-navigation="1"]').remove();
+  const authored=$('.knowledge-content [data-authored-navigation="1"]');
+  if(r.type==='root'){
+   assert.equal(authored.length,1);
+   assert.deepEqual(authored.find('a[href]').map((_,e)=>$(e).attr('href')).get(),rows.filter(t=>t.type==='domain').map(url));
+   assert.equal($('.knowledge-content a[href="'+url(rows.find(t=>t.id==='domain:01'))+'"]').length,1);
+  }
+  if(authored.length)authored.replaceWith(authored.contents());
   assert.equal($('.knowledge-content').html(),original);
  }
 });

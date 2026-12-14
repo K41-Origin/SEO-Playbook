@@ -87,3 +87,9 @@ input,button{font:inherit}input[type=search]{max-width:100%;padding:.5rem .65rem
  .knowledge-content h2{font-size:1.4rem}td,th{padding:.5rem}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* The homepage uses its single authored Arc inventory as discovery navigation. */
+.domain-discovery[data-authored-navigation] li{padding:.75rem .8rem;border:1px solid var(--border);border-radius:var(--radius);background:#fff;line-height:1.5}
+.domain-discovery[data-authored-navigation] a{display:block;padding:0;margin-bottom:.35rem;border:0;background:transparent}
+.domain-discovery[data-authored-navigation] a:hover{background:transparent;text-decoration:underline}
+.page-utility .knowledge-content{max-width:var(--reading)}
