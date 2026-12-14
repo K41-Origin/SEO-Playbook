@@ -13,8 +13,7 @@ a:hover{text-decoration-thickness:2px}
 .site-header a{color:#fff}
 .site-header :focus-visible{outline-color:#fff}
 .site-brand{font-size:1.15rem;font-weight:750;text-decoration:none}
-.global-nav,.site-footer nav{display:flex;flex-wrap:wrap;gap:.75rem 1.2rem;align-items:center;font-size:.875rem}
-.search-link{padding:.35rem .7rem;border:1px solid #64748b;border-radius:var(--radius);text-decoration:none;background:#252e3a}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:.75rem 1.2rem;align-items:center;font-size:.875rem}
 .page-frame{max-width:var(--shell);margin:auto;padding:clamp(1rem,3vw,2rem);display:grid;gap:1rem;align-items:start}
 main,nav,header,footer,.knowledge-content,.scroll,.page-frame>*{min-width:0;max-width:100%}
 main{width:100%;margin:auto;max-width:var(--reading)}
@@ -82,7 +81,7 @@ input,button{font:inherit}input[type=search]{max-width:100%;padding:.5rem .65rem
 }
 @media(max-width:599px){
  body{font-size:1rem}.header-inner{padding:.65rem 1rem;gap:.5rem}
- .site-brand{font-size:1.05rem}.global-nav{gap:.5rem;font-size:.8rem}.search-link{padding:.25rem .45rem}
+ .site-brand{font-size:1.05rem}
  .page-frame{padding:1rem;gap:.85rem}h1{font-size:1.85rem}
  .knowledge-content h2{font-size:1.4rem}td,th{padding:.5rem}
 }

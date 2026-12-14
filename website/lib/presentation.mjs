@@ -5,14 +5,14 @@ const sort=(a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true});
 const domains=()=>rows.filter(r=>r.type==='domain').sort(sort);
 export const topics=domain=>rows.filter(r=>r.type==='topic'&&r.parent===domain.route).sort(sort);
 export function siteHeader(){
- return '<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-brand" href="'+esc(url(rows[0]))+'">'+esc('SEO-Playbook')+'</a><nav aria-label="Global navigation" class="global-nav"><a href="'+esc(url(rows[0])+'#knowledge-discovery')+'">Arcs</a><a class="search-link" href="'+esc(base+'/search/')+'">Search knowledge</a></nav></div></header>';
+ return '<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-brand" href="'+esc(url(rows[0]))+'" aria-label="k41 — SEO Playbook home">k41</a></div></header>';
 }
 export const footerPages=[
  {
   "route": "editorial-policy/",
   "source": "EDITORIAL-POLICY.md",
   "title": "Editorial Policy",
-  "description": "Read the evidence, research, and documentation principles behind k41 SEO Playbook."
+  "description": "Read the evidence, research, and documentation principles behind SEO Playbook by k41."
  },
  {
   "route": "about-k41/",
@@ -24,13 +24,13 @@ export const footerPages=[
   "route": "disclaimer/",
   "source": "DISCLAIMER.md",
   "title": "Disclaimer",
-  "description": "The scope and limitations of the information published in k41 SEO Playbook."
+  "description": "The scope and limitations of the information published in SEO Playbook by k41."
  },
  {
   "route": "faq/",
   "source": "FAQ.md",
   "title": "FAQ",
-  "description": "Frequently asked questions about k41 SEO Playbook and its knowledge architecture."
+  "description": "Frequently asked questions about SEO Playbook by k41 and its knowledge architecture."
  },
  {
   "route": "ecosystem/",
@@ -64,7 +64,7 @@ export function sideNavigation(r,groups){
 // Remove only generated card decoration and navigation wrappers for authored-fidelity checks.
 export function restoreAuthoredContent($,scope){
  scope.find('[data-generated-navigation="1"]').remove();
- scope.find('[data-generated-arc-preview]').remove();
+ scope.find('[data-generated-arc-preview], [data-generated-search-link]').remove();
  scope.find('a[data-arc-card-link]').each((_,el)=>{
   const a=$(el),label=a.find('.arc-number').text()+' — '+a.find('.arc-title').text();
   a.text(label).removeAttr('data-arc-card-link').removeAttr('class').removeAttr('aria-describedby');
@@ -88,6 +88,7 @@ export function presentContent(r,$,groups){
   // Wrap the exact serialized range, including inter-element whitespace, so unwrapping preserves authored fidelity.
   body=load(source.slice(0,start)+'<nav id="knowledge-discovery" class="knowledge-discovery domain-discovery" aria-label="Knowledge navigation" data-authored-navigation="1">'+source.slice(start,end)+'</nav>'+source.slice(end),null,false);
   const {metadata}=loadMetadata(rows),arcNav=body('#knowledge-discovery');
+  arcNav.before('<p data-generated-search-link="1"><a href="'+esc(base+'/search/')+'">Search the knowledge base</a></p>');
   arcNav.find('ul > li').each((i,el)=>{
    const li=body(el),a=li.children('a'),arc=domains()[i],number=arc.id.split(':')[1],label='Arc '+number;
    const title=arc.title.replace(/^(?:Domain\s+|Arc\s+)?\d{2}\s*[—–:-]\s*/i,'');
