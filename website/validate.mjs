@@ -39,7 +39,7 @@ for(const [url,r] of urls){
   if(cards.length!==arcs.length)add('arc-card-count',url);
   cards.each((i,el)=>{
    const card=$(el),arc=arcs[i],a=card.children('a.arc-card-link'),number=arc?.id.split(':')[1],summary=card.children('.arc-preview');
-   if(!arc||a.length!==1||a.attr('href')!==base+'/'+arc.route||a.find('.arc-number').text()!=='Arc '+number||a.find('.arc-title').text()!==arc.title.replace(/^\d{2}\s*[—–:-]\s*/,'')||summary.length!==1||summary.text()!==metadata[arc.id].description||a.attr('aria-describedby')!==summary.attr('id'))add('arc-card-contract',url,arc?.id);
+   if(!arc||a.length!==1||a.attr('href')!==base+'/'+arc.route||a.find('.arc-number').text()!=='Arc '+number||a.find('.arc-title').text()!==arc.title.replace(/^(?:Domain\s+|Arc\s+)?\d{2}\s*[—–:-]\s*/i,'')||summary.length!==1||summary.text()!==metadata[arc.id].description||a.attr('aria-describedby')!==summary.attr('id'))add('arc-card-contract',url,arc?.id);
   });
  }
  const observed=observeLinks($,r,urls,origin,base);linkRecords.push(...observed.observations);for(const href of observed.privateReferences)add('private-link-reference',url,href);

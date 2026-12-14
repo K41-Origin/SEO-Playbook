@@ -58,12 +58,12 @@ export function presentContent(r,$,groups){
   const {metadata}=loadMetadata(rows),arcNav=body('#knowledge-discovery');
   arcNav.find('ul > li').each((i,el)=>{
    const li=body(el),a=li.children('a'),arc=domains()[i],number=arc.id.split(':')[1],label='Arc '+number;
-   const title=arc.title.replace(/^\d{2}\s*[—–:-]\s*/,'');
+   const title=arc.title.replace(/^(?:Domain\s+|Arc\s+)?\d{2}\s*[—–:-]\s*/i,'');
    const summary=metadata[arc.id]?.description,previewId='arc-preview-'+number;
-   if(a.length!==1||li.text()!==a.text()||a.text()!==label+' — '+title||!summary?.trim()||body('#'+previewId).length)throw Error('Arc card source or metadata mismatch: '+arc.id);
+   if(a.length!==1||li.text().trim()!==a.text()||a.text()!==label+' — '+title||!summary?.trim()||body('#'+previewId).length)throw Error('Arc card source or metadata mismatch: '+arc.id);
    li.attr('class','arc-card');
    a.attr('class','arc-card-link').attr('data-arc-card-link','1').attr('aria-describedby',previewId)
-    .html('<span class="arc-number">'+esc(label)+'</span><span class="arc-title">'+esc(title)+'</span>');
+    .html('<span class="arc-number">'+esc(label)+'</span> <span class="arc-title">'+esc(title)+'</span>');
    li.append('<div class="arc-preview" id="'+previewId+'" data-generated-arc-preview="1">'+esc(summary)+'</div>');
   });
   arcNav.children('ul').before('<p class="arc-touch-hint" data-generated-arc-preview="1">Tap an Arc to preview it; tap again to open.</p>');

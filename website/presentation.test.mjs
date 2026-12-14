@@ -32,7 +32,7 @@ test('all three page roles preserve actual rendered authored nodes, anchors and 
    for(const arc of rows.filter(t=>t.type==='domain')){
     const number=arc.id.split(':')[1],a=authored.find('a[href="'+url(arc)+'"]');
     assert.equal(a.find('.arc-number').text(),'Arc '+number);
-    assert.equal(a.find('.arc-title').text(),arc.title.replace(/^\d{2}\s*[—–:-]\s*/,''));
+    assert.equal(a.find('.arc-title').text(),arc.title.replace(/^(?:Domain\s+|Arc\s+)?\d{2}\s*[—–:-]\s*/i,''));
     assert.equal($('#'+a.attr('aria-describedby')).text(),metadata[arc.id].description);
    }
   }

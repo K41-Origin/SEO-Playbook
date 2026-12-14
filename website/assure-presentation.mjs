@@ -71,7 +71,7 @@ try{
    const touch=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true}),mobile=await touch.newPage();
    await mobile.goto(origin+url(r));const tap=mobile.locator('.arc-card-link').first(),target=await tap.getAttribute('href');
    await tap.tap();if(!await mobile.locator('.arc-preview').first().isVisible()||new URL(mobile.url()).pathname!==url(r))add(r.id,'arc-preview-touch',390);
-   await tap.tap();if(new URL(mobile.url()).pathname!==target)add(r.id,'arc-preview-touch-navigation',390);
+   await Promise.all([mobile.waitForURL(u=>u.pathname===target),tap.tap()]);
    await touch.close();
   }
   await context.close();
