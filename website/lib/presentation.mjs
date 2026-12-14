@@ -70,6 +70,7 @@ export function restoreAuthoredContent($,scope){
   a.text(label).removeAttr('data-arc-card-link').removeAttr('class').removeAttr('aria-describedby');
   a.parent().removeAttr('class');
  });
+ scope.find('[data-generated-chapter-card="1"]').each((_,el)=>$(el).replaceWith($(el).contents()));
  const authored=scope.find('[data-authored-navigation="1"]');
  if(authored.length)authored.replaceWith(authored.contents());
 }
@@ -100,6 +101,26 @@ export function presentContent(r,$,groups){
    li.append('<div class="arc-preview" id="'+previewId+'" data-generated-arc-preview="1">'+esc(summary)+'</div>');
   });
   arcNav.children('ul').before('<p class="arc-touch-hint" data-generated-arc-preview="1">Tap an Arc to preview it; tap again to open.</p>');
+ }else if(r.id==='domain:01'){
+  // Opt in only the reviewed Arc; preserve the legacy discovery contract elsewhere.
+  if(body('[id="knowledge-discovery"]').length)throw Error('Generated discovery ID conflicts with authored content: '+r.id);
+  const heading=body.root().children('h2#knowledge-architecture'),endHeading=body.root().children('h2#how-the-fundamentals-connect');
+  if(heading.length!==1||endHeading.length!==1)throw Error('Authored Chapter section missing: '+r.id);
+  const section=heading.nextUntil(endHeading).filter((_,e)=>!body(e).is('[data-legacy-anchor]'));
+  const children=topics(r),chapterHeadings=section.filter('h3');
+  const actual=section.find('a[href]').map((_,e)=>body(e).attr('href')).get();
+  if(chapterHeadings.length!==children.length||JSON.stringify(actual)!==JSON.stringify(children.map(url)))throw Error('Authored Chapter inventory mismatch: '+r.id);
+  chapterHeadings.each((i,e)=>{
+   const h=body(e),a=h.children('a'),chapter=children[i],label='Chapter '+chapter.title.replace(/^Chapter\s+/i,'');
+   if(a.length!==1||a.attr('href')!==url(chapter)||h.text()!==label||!h.next().is('p'))throw Error('Authored Chapter label or description mismatch: '+chapter.id);
+  });
+  const last=section.last(),headingHtml=heading.toString(),lastHtml=last.toString(),start=source.indexOf(headingHtml),end=source.indexOf(lastHtml,start+headingHtml.length)+lastHtml.length;
+  if(start<0||!last.length||end<=start||source.slice(end).indexOf(endHeading.toString())<0)throw Error('Authored Chapter range mismatch: '+r.id);
+  const chapterMarkup=source.slice(start,end);
+  const starts=chapterHeadings.map((_,e)=>chapterMarkup.indexOf(body(e).toString())).get();
+  if(starts.some((v,i)=>v<0||(i>0&&v<=starts[i-1])))throw Error('Authored Chapter markup mismatch: '+r.id);
+  const cards=starts.map((v,i)=>'<div class="chapter-card" data-generated-chapter-card="1">'+chapterMarkup.slice(v,starts[i+1]??chapterMarkup.length)+'</div>').join('');
+  body=load(source.slice(0,start)+'<nav id="knowledge-discovery" class="knowledge-discovery topic-discovery" aria-label="Chapter navigation" data-authored-navigation="1">'+chapterMarkup.slice(0,starts[0])+cards+'</nav>'+source.slice(end),null,false);
  }else if(r.type==='domain'){
   const children=r.type==='root'?domains():topics(r);
   const sets=r.type==='root'?[{label:null,items:children}]:(groups.get(r.id)||[{label:null,items:children}]);
