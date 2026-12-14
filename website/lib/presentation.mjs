@@ -29,17 +29,19 @@ export function sideNavigation(r,groups){
  return '<nav class="domain-sidebar" aria-label="Arc navigation"><details data-desktop-open="domain"><summary>'+label+'</summary><div class="sidebar-content">'+body+'</div></details></nav>';
 }
 export function presentContent(r,$,groups){
- const source=$.html()||'',body=load(source,null,false);
+ const source=$.html()||'';let body=load(source,null,false);
  if(r.type==='root'){
   if(body('[id="knowledge-discovery"]').length)throw Error('Generated discovery ID conflicts with authored content: '+r.id);
   const heading=body.root().children('h2#knowledge-architecture');
   const list=heading.nextAll('ul').first();
-  const nodes=heading.length===1&&list.length===1?heading.add(heading.nextUntil(list)).add(list):body([]);
   const actual=list.find('a[href]').map((_,e)=>body(e).attr('href')).get();
   const expected=domains().map(url);
-  if(!nodes.length||JSON.stringify(actual)!==JSON.stringify(expected))throw Error('Authored root Arc navigation mismatch: '+r.id);
-  heading.before('<nav id="knowledge-discovery" class="knowledge-discovery domain-discovery" aria-label="Knowledge navigation" data-authored-navigation="1"></nav>');
-  body('#knowledge-discovery').append(nodes);
+  if(heading.length!==1||list.length!==1||JSON.stringify(actual)!==JSON.stringify(expected))throw Error('Authored root Arc navigation mismatch: '+r.id);
+  const headingHtml=heading.toString(),listHtml=list.toString(),start=source.indexOf(headingHtml),listStart=source.indexOf(listHtml,start+headingHtml.length);
+  if(start<0||listStart<0)throw Error('Authored root Arc markup mismatch: '+r.id);
+  const end=listStart+listHtml.length;
+  // Wrap the exact serialized range, including inter-element whitespace, so unwrapping preserves authored fidelity.
+  body=load(source.slice(0,start)+'<nav id="knowledge-discovery" class="knowledge-discovery domain-discovery" aria-label="Knowledge navigation" data-authored-navigation="1">'+source.slice(start,end)+'</nav>'+source.slice(end),null,false);
  }else if(r.type==='domain'){
   const children=r.type==='root'?domains():topics(r);
   const sets=r.type==='root'?[{label:null,items:children}]:(groups.get(r.id)||[{label:null,items:children}]);
