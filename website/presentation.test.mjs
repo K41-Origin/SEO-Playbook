@@ -5,6 +5,7 @@ import {rows,url} from './lib/inventory.mjs';
 import {renderContent} from './lib/content.mjs';
 import {page} from './lib/template.mjs';
 import {loadMetadata} from './lib/metadata.mjs';
+import {observePageElements} from './lib/page-element-evidence.mjs';
 import {groupTopics,topics,presentContent,restoreAuthoredContent,footerPages} from './lib/presentation.mjs';
 const domain=rows.find(r=>r.id==='domain:07'),children=topics(domain);
 test('public groups cover actual domain inventory exactly, ambiguous mappings fall back',async()=>{
@@ -17,6 +18,7 @@ test('all three page roles preserve actual rendered authored nodes, anchors and 
  const {metadata}=loadMetadata(rows),groups=new Map([[domain.id,groupTopics(await renderContent(domain),children)]]);
  for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),domain,children.find(t=>t.id==='topic:07.5')]){
   const content=await renderContent(r),original=content.html(),$=load(page(r,content,metadata[r.id].description,metadata[r.id].title,groups));
+  assert.deepEqual(observePageElements($,r,metadata[r.id]).failures,[]);
   assert.equal($('main h1').text(),r.title);assert.equal($('main').length,1);
   assert.equal($('head meta[name=description]').attr('content'),metadata[r.id].description);
   assert.equal($('header nav').length,0);
@@ -52,6 +54,7 @@ test('all three page roles preserve actual rendered authored nodes, anchors and 
    assert.equal($('[data-generated-navigation="1"]').length,0);
    assert.equal(authored.attr('id'),'knowledge-discovery');
    assert.equal(authored.find('.chapter-card').length,5);
+   assert.equal($('nav.toc').length,0);
    assert.deepEqual(authored.find('h3 a').map((_,e)=>$(e).attr('href')).get(),topics(r).map(url));
    for(const chapter of topics(r))assert.equal($('.knowledge-content a[href="'+url(chapter)+'"]').length,1);
    assert.equal(authored.find('.chapter-card p').length>=10,true);
