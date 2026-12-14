@@ -2,42 +2,44 @@
 
 ## Understand Search. Question the Noise.
 
-SEO is full of confident claims. Some are useful. Some are outdated. Some are guesses wearing a lab coat.
+**SEO-Playbook is an evidence-driven knowledge base for search engine optimization (SEO), search engine technology, information retrieval, and AI-powered search.** It connects the fundamentals of organic search with the systems, research, and practical methods behind online discovery.
 
-SEO-Playbook exists to separate the signal from the noise.
+SEO has no shortage of confident advice. Knowing why something works, when it works, and what the evidence actually supports? That's the part worth getting right.
 
-This is an encyclopedic knowledge base for understanding search engine optimization in depth: the concepts, systems, mechanisms, research, methods, and changes shaping how people discover information—from foundational search technology to advanced SEO and AI-driven discovery.
+From crawling, indexing, and ranking to keyword research, search intent, technical SEO, content strategy, and analytics, this playbook explores the mechanisms behind the practice. It is built for people who want to understand search, not just memorize the latest list of alleged ranking factors.
 
-We are not here to worship SEO jargon, collect shiny tactics, or repeat whatever the algorithm discourse decided was true this week. We want to know what is happening, why it happens, what the evidence actually supports, and where the answer is still unknown.
-
-**Less SEO folklore. More actual understanding.**
+**Understand the system. Question the assumptions. Follow the evidence.**
 
 ## What This Project Is
 
-SEO-Playbook is built to become a broad, deep, connected, and continuously maintained body of SEO knowledge—something that can be researched, challenged, verified, and updated as search evolves.
+SEO-Playbook is a connected, continuously maintained reference for learners, SEO practitioners, developers, and researchers. It is designed to help you build a working mental model of search, investigate unfamiliar concepts, make informed optimization decisions, and evaluate claims against their evidence.
 
-It is a knowledge base. Not a one-size-fits-all checklist. Not a shortcut catalog. Definitely not another shrine to alleged ranking factors.
+- **Learning SEO?** Start with the fundamentals, then follow the search-engine and information-retrieval domains to understand how the underlying systems work.
+- **Working on a website?** Explore keyword research and search intent, on-page SEO, content SEO, semantic SEO, technical SEO, internal linking, and off-page SEO according to the problem you're solving.
+- **Investigating performance or new search experiences?** Use the analytics, advanced SEO, and AI & Search Evolution domains to connect observations with mechanisms, limitations, and possible explanations.
 
-The goal is understanding, not pretending every SEO problem has a neat five-step answer.
+This is a knowledge base, not a universal checklist, shortcut catalog, or collection of ranking promises. The aim is relevant organic visibility and useful decisions grounded in understanding—not the illusion of control over a system we do not fully observe.
 
 ## The Rules: Evidence Before Ego
 
-Strong opinions are welcome. Unsupported certainty is not.
+Strong opinions are welcome. Unsupported certainty is not. Here's the standard:
 
-- **Accuracy over confidence.** A claim does not become true because someone says it loudly—or because it ranks on Google.
-- **Evidence over repetition.** Prefer primary sources, official documentation, credible research, and reproducible tests. Popularity is not proof.
-- **Mechanisms over buzzwords.** Explain how something works, not just what people call it.
-- **Connections over silos.** SEO disciplines overlap. Documentation should show those relationships instead of pretending every topic lives in isolation.
-- **Healthy skepticism.** Question assumptions, industry myths, and claims that conveniently have no evidence.
-- **Intellectual honesty.** Separate established facts from observations, interpretations, hypotheses, and things we simply do not know yet.
-- **Keep evolving.** Search changes. Documentation that never gets reviewed eventually becomes confidently wrong.
-- **English only.** English is the sole publication language across all topic pages, indexes, and repository documentation.
+- **Accuracy over confidence.** A claim is not more credible just because it is repeated, delivered with authority, or published by a page that ranks well.
+- **Evidence over repetition.** Start with primary sources, official documentation, credible research, and reproducible tests. Trace claims back to their actual support.
+- **Mechanisms over buzzwords.** Explain what a system does, how its components interact, and why an SEO practice may matter under specific conditions.
+- **Connections over silos.** Follow the relationships between search systems, content, websites, users, and measurement. Give each concept a clear home rather than repeating the same explanation everywhere.
+- **Healthy skepticism.** Challenge industry myths, convenient explanations, and unsupported claims—even when they come from sources we usually trust.
+- **Intellectual honesty.** Distinguish established facts, documented observations, interpretations, hypotheses, and unknowns. Correlation is not a causal explanation.
+- **Keep evolving.** Review the knowledge when search systems, standards, evidence, or relevant policies change. Yesterday's useful advice can become tomorrow's outdated recommendation.
+- **English only.** English is the sole publication language across topic pages, domain indexes, and repository documentation.
 
-For Google Search-related topics, Google's official documentation is the starting point. Not the finish line for critical thinking. Read what Google actually says, distinguish it from practitioner interpretation, and do not promote correlation, speculation, or a single anecdotal test into a confirmed ranking factor.
+For Google Search, official Google documentation is the primary reference baseline. It establishes what Google publicly documents, not a complete view of its proprietary systems or a description of every search engine. Research and practitioner evidence can add context, but their scope and limitations matter.
+
+A screenshot, a traffic spike, and a confident thread do not magically add up to a ranking formula.
 
 ## Knowledge Architecture
 
-The project has 17 top-level knowledge domains. This structure is deliberate; keep it coherent rather than inventing a new category every time a topic gets complicated.
+SEO-Playbook organizes its knowledge into 17 top-level domains, from foundational search concepts and retrieval technology to applied SEO, measurement, and emerging search experiences. Each domain has a distinct responsibility; together they provide a connected map of the discipline.
 
 | No. | Knowledge Domain |
 |---:|---|
@@ -59,38 +61,36 @@ The project has 17 top-level knowledge domains. This structure is deliberate; ke
 | 16 | AI & Search Evolution |
 | 17 | **k41-version — SEO Hacks, Tricks & Experimental Strategies** |
 
-Put each topic where its primary subject belongs. Use cross-links when it meaningfully connects to other domains. Do not create duplicate silos just because a subject refuses to stay in one neat little box.
+Each topic belongs to the domain that owns its primary subject. Cross-links connect related mechanisms and applications without turning overlapping disciplines into duplicate explanations. The taxonomy is SEO-Playbook's knowledge architecture, not an official search-engine classification.
 
 ## How Knowledge Gets Documented
 
-Use the structure that helps explain the subject. Depending on the topic, a document may cover:
+Each topic is organized around a specific question or body of knowledge. Start with the definition, explain the underlying mechanism, and connect it to practical SEO decisions where relevant. Depending on the subject, a document may cover:
 
-- Definition and terminology
-- Background and context
-- Core concepts and components
-- Mechanisms: how it works
-- Evidence, research, and references
-- Examples and practical implications
-- Relationships to other SEO concepts
-- Limitations, risks, and uncertainties
+- Definitions, terminology, and conceptual context
+- Core components, mechanisms, and system relationships
+- Research, evidence, and specific references
+- Examples, practical applications, and relevant trade-offs
+- Related concepts, prerequisites, and boundaries
+- Limitations, risks, and unresolved questions
 
-Not every page needs every section. This is a knowledge base, not a paperwork simulator. Structure exists to make ideas easier to understand, verify, and connect.
+The structure follows the subject, not a mandatory word count or template. A definition should not need three pages of filler, and a complex search system deserves more than a definition and five bullet points.
 
-Substantive claims must be supported by sources. Prefer primary evidence, cite the specific material behind a claim, and make uncertainty visible. A references section is not decoration; it is how readers can check the work instead of taking our word for it.
+Substantive claims must be traceable to sources that actually support them. Prefer primary evidence and distinguish what a source establishes from what we infer. References are there so you can check the explanation, challenge it, and learn beyond it—not to make the page look academic.
+
+When evidence is insufficient, the documentation should say so. A useful answer can include a clear explanation of what remains unknown.
 
 ## Domain 17: k41-version
 
-**k41-version — SEO Hacks, Tricks & Experimental Strategies** is the lab for unconventional SEO approaches, experiments, automation, competitive intelligence, growth experiments, and original k41 discoveries.
+**k41-version — SEO Hacks, Tricks & Experimental Strategies** is the reserved research lab for unconventional SEO approaches, automation, competitive intelligence, growth experiments, and original k41 discoveries.
 
-This is where we can investigate unusual ideas without pretending every unusual idea is genius.
+This is where curiosity gets more room to operate without getting a free pass on evidence. A clever hypothesis is still a hypothesis. A traffic spike is not proof of causation. Calling something a hack does not make it effective—or safe.
 
-A hack is not automatically clever. A trick is not automatically effective. A spike in traffic is not automatically proof of causation. And one successful test does not make a universal SEO law. Let's not get carried away.
-
-Every documented experiment should give readers enough context to judge it: objective, proposed mechanism, method, test conditions, observations, evidence, limitations, risks, and relevant search-engine policy implications.
+Every documented experiment should explain its objective, proposed mechanism, method, test conditions, observations, evidence, limitations, risks, and relevant search-engine policy implications.
 
 ### Evidence and Maturity Labels
 
-Use these labels to show exactly how much confidence a technique or claim deserves:
+Use these labels to show how much confidence a technique or claim deserves:
 
 - **Verified:** Supported by sufficiently strong and relevant evidence.
 - **Tested:** Tested under documented conditions; results may not generalize.
@@ -99,13 +99,13 @@ Use these labels to show exactly how much confidence a technique or claim deserv
 - **Unverified:** Available evidence is insufficient.
 - **Deprecated:** No longer relevant or recommended under the documented conditions.
 
-Do not dress anecdotes up as science. Do not sell assumptions as ranking factors. If evidence is weak, say it. If a technique is risky or conflicts with search-engine policies, make that impossible to miss.
+Do not dress anecdotes up as science, sell assumptions as confirmed ranking factors, or hide a technique's risks behind a clever name. If evidence is weak or an approach conflicts with search-engine policies, make that explicit.
 
-Curiosity gets us into the lab. Evidence decides what gets to leave it.
+Curiosity gets us into the lab. Evidence decides what gets to leave it. Domain 17 is currently reserved; no experimental topic documentation has been published.
 
 ## Repository Navigation
 
-Start here, then use each domain index as the canonical entry point for its scope, topic architecture, and detailed topic navigation. The root README links to domain indexes only; topic-level navigation belongs to the owning domain index. AI-facing governance and authoritative audit evidence are maintained in the private k41-core project workspace.
+Choose a knowledge domain based on what you want to understand or investigate. Each domain index explains its scope, organizes the topics it owns, and provides the links to their detailed explanations. This homepage is the entry point; topic-level navigation belongs to the relevant domain index. AI-facing governance and authoritative audit evidence remain in the private k41-core project workspace.
 
 - [01 — SEO Fundamentals](01-SEO-Fundamentals/README.md) — foundational SEO concepts, visibility, ecosystem, objectives, and discipline taxonomy.
 - [02 — Search Engine Fundamentals](02-Search-Engine-Fundamentals/README.md) — search-system architecture, discovery, crawling, processing, indexing, retrieval, and serving.
