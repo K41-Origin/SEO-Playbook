@@ -56,5 +56,13 @@ if(r.id==='topic:01.2'){
   heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
  }
 }
+if(r.id==='topic:01.3'){
+ const aliases={"2-the-main-participants":"2-who-participates-in-the-seo-ecosystem","3-how-the-participants-connect":"3-how-the-seo-ecosystem-works","33-incentives-are-not-identical":"4-why-the-participants-have-different-interests","4-the-search-ecosystem-is-not-just-google":"5-the-search-ecosystem-is-not-just-google","5-organic-search-paid-search-and-other-discovery-channels":"6-seo-and-other-digital-discovery-channels","6-where-seo-fits-in-the-ecosystem":"7-where-seo-fits-in-the-ecosystem","7-common-misunderstandings":"7-where-seo-fits-in-the-ecosystem","seo-is-just-about-google":"5-the-search-ecosystem-is-not-just-google","the-seo-team-controls-everything-that-affects-rankings":"33-responsibilities-and-dependencies","more-tools-mean-better-seo":"27-tools-data-and-measurement-providers","paid-ads-improve-organic-rankings":"29-advertisers-and-paid-media-platforms","every-search-platform-works-like-google":"5-the-search-ecosystem-is-not-just-google","every-user-interaction-is-a-ranking-signal":"32-feedback-and-measurement-flow","related-topics":"related-chapters"};
+ for(const [alias,target] of Object.entries(aliases)){
+  const heading=$('h2[id="'+target+'"],h3[id="'+target+'"]');
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 01.3 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
 return $;
 }
