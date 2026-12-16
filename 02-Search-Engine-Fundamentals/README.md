@@ -2,62 +2,17 @@
 
 ## How Do Search Engines Work?
 
-Everyone wants to rank higher. Fewer people stop to understand the system they are trying to rank in.
+Everyone wants to rank higher. Fewer people understand the system they are trying to rank in.
 
-**Search engine fundamentals explain how search engines discover, crawl, process, index, retrieve, and deliver information in response to user queries.** Understanding these processes provides the foundation for understanding how search works—and where search engine optimization (SEO) actually fits.
+**Search engine fundamentals explain how search engines work by discovering, crawling, processing, indexing, retrieving, evaluating, and serving information in response to search queries.**
 
-A search engine is an information retrieval system. It organizes or accesses a collection of information, interprets search input, identifies potentially relevant information, and returns a response.
+A search engine is an information retrieval system designed to help users find useful information within a searchable collection. Behind the search box is a connected system of components responsible for acquiring information, interpreting queries, identifying relevant candidates, and delivering search responses.
 
-For web search engines, that means working with an enormous, distributed, constantly changing collection of resources. Pages appear, disappear, move, change, and sometimes contradict each other. Search engines have to make that information searchable while operating under practical constraints.
+This Arc explores search engines as operational systems rather than treating search as a mysterious ranking algorithm. It connects search engine architecture, web crawling, indexing, retrieval, infrastructure, and operational limitations to build a practical foundation for understanding search engine optimization (SEO).
 
-The search box is the easy part to see. The system behind it is where things get interesting.
+Web search is the primary context, with Google Search as the main documented implementation reference and Microsoft Bing as a useful comparison.
 
-This Arc explores search engines as operational systems, using web search as the primary context and Google Search as the main documented implementation reference. Other search engines, including Microsoft Bing, provide useful comparisons where their documented behavior helps explain different approaches.
-
-Google is a reference, not a universal blueprint. Understanding its public documentation does not mean knowing every detail of its internal architecture.
-
-## The Two Sides of a Search Engine
-
-A useful way to understand crawler-based web search is to distinguish between preparing information for search and responding to a search query.
-
-These responsibilities are connected, but they do not necessarily happen at the same time.
-
-### Content Preparation
-
-Before a search engine can retrieve information from its index, it needs to acquire, interpret, and organize that information.
-
-| Process | What it does |
-|---|---|
-| Discovery | Identifies URLs and resources that may be available for processing. |
-| Crawling | Requests resources and retrieves their responses. |
-| Document processing and rendering | Interprets retrieved resources, processes their structure, and extracts information. |
-| Indexing | Selects, organizes, and maintains information in searchable structures. |
-
-These processes help build and maintain a searchable collection.
-
-Discovery does not guarantee crawling. Crawling does not guarantee indexing. And indexing does not guarantee that a document will appear for a particular query.
-
-Each process has its own responsibilities, dependencies, and limitations.
-
-### Query-Time Processing
-
-When someone submits a query, the search system needs to interpret the request, identify potentially useful information, and prepare a response.
-
-| Process | What it does |
-|---|---|
-| Query processing | Interprets and prepares the submitted search input. |
-| Retrieval | Identifies candidate information from searchable collections. |
-| Ranking and evaluation | Assesses candidates and determines their relative ordering or selection. |
-| Result generation | Prepares result representations and assembles the response. |
-| Serving | Delivers the prepared response to the user or requesting client. |
-
-For an indexed search system, the searchable collection connects content preparation with query-time processing.
-
-Google publicly describes its search process through three broad stages: crawling, indexing, and serving search results. [1] Microsoft also documents how Bing discovers, indexes, and evaluates information to deliver search results. [2]
-
-The more detailed model used here separates functional responsibilities to make their relationships easier to understand.
-
-It is a conceptual model—not a disclosed map of Google's internal services, a universal processing sequence, or a claim that every search engine relies on the same architecture.
+Google is a reference, not a universal blueprint. Understanding search does not mean pretending to know everything happening behind the search box.
 
 ## Knowledge Architecture
 
@@ -67,177 +22,162 @@ Explore 12 connected Chapters covering the components, processes, infrastructure
 
 **What is a search engine, really?**
 
-Understand what search engines are, what problems they solve, and how they help users retrieve information from searchable collections.
+Understand what search engines are, how they connect users with information, and why searchable collections form the foundation of information discovery.
 
-Explore the difference between search engines, web browsers, and websites, along with the role of web search within the wider world of information retrieval.
+Explore the relationship between search engines, search queries, information retrieval, websites, and web browsers.
 
-A search engine is more than the interface you type into.
+A search engine is considerably more than the box you type into.
 
 ### [Chapter 02.2 — Search Engine Architecture](02.2-Search-Engine-Architecture.md)
 
-**How do the components of a search engine fit together?**
+**How does the system fit together?**
 
-Explore the logical architecture of search engines, including their major components, data flows, content preparation, and query-time processing.
+Explore the logical architecture of search engines, including their major components, data flows, content preparation, query-time processing, and operational dependencies.
 
-Understand how these responsibilities connect without confusing a conceptual architecture with the private infrastructure of a particular search provider.
+Understand how different system responsibilities connect without confusing an explanatory model with a search provider's proprietary infrastructure.
 
 ### [Chapter 02.3 — Web Discovery](02.3-Web-Discovery.md)
 
-**How do search engines find URLs in the first place?**
+**How do search engines find pages on the web?**
 
-Understand how search engines become aware of web resources through links, sitemaps, previously known URLs, and supported submission mechanisms.
+Understand how search engines discover URLs through links, sitemaps, previously known resources, and supported submission mechanisms.
 
-Explore why discovering a URL is different from crawling it—and why making a page discoverable does not guarantee that it will enter a search index.
+Explore the difference between making a resource discoverable and having that resource successfully crawled or indexed.
 
-Publishing a page and making a search engine aware of it are two different things.
+Publishing a page does not automatically make the search engine aware of it.
 
 ### [Chapter 02.4 — Web Crawling](02.4-Web-Crawling.md)
 
-**What happens when a search engine requests a page?**
+**What happens when a search engine visits a website?**
 
-Explore how web crawlers retrieve resources, interpret crawl access instructions, handle HTTP responses, and revisit previously discovered URLs.
+Explore how web crawlers request resources, process HTTP responses, interpret robots.txt instructions, and determine which resources to revisit.
 
-Understand the relationships between crawler behavior, robots.txt, crawl scheduling, server capacity, and crawl demand, including the limits of successful crawling.
+Understand how crawl scheduling, accessibility, server responses, and operational constraints influence the acquisition of web content.
+
+A successful crawl is an acquisition event, not an indexing guarantee.
 
 ### [Chapter 02.5 — Document Processing & Rendering](02.5-Document-Processing-and-Rendering.md)
 
-**What happens after a search engine retrieves a document?**
+**What happens after a search engine retrieves a page?**
 
-Understand how search engines interpret retrieved resources through document parsing, resource loading, JavaScript rendering, and information extraction.
+Understand document parsing, resource loading, JavaScript rendering, and information extraction within search engine processing.
 
-Explore the difference between initial HTML and rendered content, and why successfully retrieving a resource does not necessarily mean that all of its information is available for downstream processing.
+Explore how initial HTML, rendered content, and resource dependencies affect the information available to downstream search processes.
+
+Retrieving a document and understanding its content are different responsibilities.
 
 ### [Chapter 02.6 — Search Indexing](02.6-Search-Indexing.md)
 
 **How does information become searchable?**
 
-Explore how search engines analyze, select, organize, and maintain information within searchable collections.
+Explore how search engines analyze, select, organize, and maintain information within search indexes.
 
-Understand search indexes, duplicate detection, canonicalization, index eligibility, and the processes involved in updating or removing stored information.
+Understand duplicate detection, canonicalization, index eligibility, information updates, and the distinction between processed resources and indexed information.
 
-The index is a maintained collection of information, not a complete copy of the web.
+The search index is a maintained collection of selected information, not a complete copy of the internet.
 
 ### [Chapter 02.7 — Query Processing](02.7-Query-Processing.md)
 
-**How does a search engine interpret what someone searches for?**
+**How do search engines interpret what people search for?**
 
-Understand how search systems handle submitted queries, including parsing, normalization, spelling variations, language interpretation, and relevant context.
+Understand how search systems process submitted queries through parsing, normalization, language interpretation, spelling handling, and contextual information.
 
-Explore how a query becomes an input that downstream retrieval components can work with—and why interpreting a query is not the same as perfectly understanding a person's information need.
+Explore how search input becomes a usable representation for downstream retrieval without assuming that a system perfectly understands every user's information need.
 
 ### [Chapter 02.8 — Search Retrieval](02.8-Search-Retrieval.md)
 
-**How do search engines find potentially relevant information?**
+**How do search engines find relevant information?**
 
-Explore how search systems identify candidate documents and other information from searchable collections in response to a query.
+Explore how search systems identify candidate information from searchable collections in response to a query.
 
-Understand the operational role of retrieval, the trade-offs involved in finding useful candidates, and the distinction between retrieving information and determining its final prominence in search results.
+Understand the operational relationship between query processing, search indexes, candidate retrieval, and ranking.
+
+Finding potentially relevant information is not the same as deciding what deserves to appear first.
 
 ### [Chapter 02.9 — Search Result Generation & Serving](02.9-Search-Result-Generation-and-Serving.md)
 
-**How does retrieved information become a delivered search response?**
+**How does retrieved information become a search response?**
 
-Understand how search engines prepare result representations, generate titles and snippets where applicable, assemble query-specific responses, and deliver them to users.
+Understand how search engines prepare result representations, generate titles and snippets where applicable, assemble responses, and deliver them to users.
 
-Explore the distinction between selecting information, representing that information, and serving the resulting response.
+Explore the distinction between selecting information, representing it, and serving the resulting response.
 
-What a search engine knows about a document is not necessarily what it chooses to show.
+What a search engine knows about a page is not necessarily what it chooses to show.
 
 ### [Chapter 02.10 — Search Engine Infrastructure](02.10-Search-Engine-Infrastructure.md)
 
 **What makes large-scale search possible?**
 
-Explore the computing, storage, networking, and operational systems that support search engines at scale.
+Explore the computing, storage, networking, and distributed systems supporting modern search engines.
 
-Understand distributed processing, scalability, capacity, latency, reliability, and fault tolerance as foundations of search infrastructure.
+Understand how scalability, latency, capacity, reliability, and fault tolerance shape the operation of search infrastructure.
 
-Search is not just an algorithm. It is also a substantial engineering problem.
+Search is not just an algorithm. It is an engineering problem at scale.
 
 ### [Chapter 02.11 — Search Engine Types & Models](02.11-Search-Engine-Types-and-Models.md)
 
 **Do all search engines work the same way?**
 
-Explore how search systems differ by search scope, searchable corpus, information acquisition, and architecture.
+Explore how search engines differ by search scope, searchable corpus, information acquisition, and system architecture.
 
 Understand general-purpose web search, specialized search, site search, enterprise search, federated search, and hybrid architectures.
 
-Different search systems solve different problems. Their architectures reflect those differences.
+Different information problems call for different search systems.
 
 ### [Chapter 02.12 — Search Engine Limitations](02.12-Search-Engine-Limitations.md)
 
 **What can search engines not reliably do?**
 
-Understand the limitations of search engines, including incomplete web coverage, crawl constraints, rendering dependencies, selective indexing, information freshness, and uncertainty in query interpretation.
+Understand incomplete web coverage, crawling constraints, rendering dependencies, selective indexing, information freshness, query ambiguity, and other limitations of search systems.
 
-Explore the operational trade-offs that affect what information search systems can collect, understand, retrieve, and present.
+Explore the operational trade-offs that influence what search engines can discover, process, retrieve, and present.
 
-A search result is a system's response to a request—not a complete representation of everything that exists.
+Search results represent a system's response to a request, not everything that exists or everything worth knowing.
 
 ## How Search Engine Components Connect
 
-Search engines make more sense when you understand the relationships between their components rather than treating each process as an isolated technical term.
+Search engines make more sense when you understand their relationships instead of memorizing isolated technical terms.
 
-Discovery establishes awareness of resources. Crawling attempts to acquire them. Document processing interprets the acquired information, while indexing organizes selected information for later search.
+For crawler-based web search, a useful conceptual model separates two connected responsibilities: preparing information for search and responding to search queries.
 
-Query processing prepares a request. Retrieval identifies candidates. Ranking and evaluation help determine which information should be selected or prioritized, while result generation and serving turn those decisions into a delivered response.
+**Content preparation**
 
-Infrastructure supports these responsibilities across the system. Operational constraints influence what the system can process, how quickly it can respond, and how reliably it can maintain its searchable collections.
+Discovery identifies potentially available resources. Crawling attempts to acquire them. Document processing interprets the retrieved information, while indexing selects and organizes information for later search.
 
-The important distinctions are not just differences in terminology.
+**Discovery → Crawling → Document processing → Indexing**
 
-| Distinction | Why it matters |
-|---|---|
-| Discovery vs. crawling | Knowing a resource exists is different from successfully requesting it. |
-| Processing vs. indexing | Interpreting information is different from selecting and retaining it for search. |
-| Indexing vs. retrieval | Being available in a searchable collection is different from being retrieved for a particular query. |
-| Retrieval vs. ranking | Identifying candidates is different from determining their relative ordering or selection. |
-| Ranking vs. result generation | Evaluating information is different from deciding how it will be represented in a response. |
-| Result generation vs. serving | Preparing a response is different from delivering it. |
+**Query-time processing**
 
-These are functional distinctions. Real search systems may combine responsibilities, repeat processes, distribute workloads, or use architectures that do not follow a strictly linear sequence.
+Query processing prepares the search input. Retrieval identifies candidates. Ranking and evaluation help determine their selection or relative prominence, while result generation and serving prepare and deliver a response.
 
-Understanding those relationships gives you a better mental model of search than memorizing a list of stages.
+**Query processing → Retrieval → Ranking and evaluation → Result generation → Serving**
 
-## Why Search Engine Fundamentals Matter for SEO
+The search index connects these responsibilities in indexed search systems. Infrastructure supports their operation, while system constraints influence coverage, freshness, reliability, and response times.
 
-SEO operates within the conditions created by search systems.
+Google describes Search using three broad stages: crawling, indexing, and serving search results in its [guide to how Google Search works](https://developers.google.com/search/docs/fundamentals/how-search-works). Microsoft documents crawling, indexing, and ranking responsibilities in [how Bing delivers search results](https://support.microsoft.com/en-us/bing/how-bing-delivers-search-results).
 
-A page that cannot be discovered presents a different problem from a page that cannot be crawled. A rendering problem is different from an indexing decision. A page that is indexed but rarely appears for relevant queries requires a different investigation again.
+The more detailed model presented here separates functional responsibilities for educational purposes. It is not a universal execution sequence or a disclosure of any search engine's internal service architecture.
 
-Consider a newly published article.
+Understanding these distinctions is particularly useful for SEO.
 
-The search engine may discover its URL through a link or sitemap. A crawler may retrieve the page, and processing systems may extract its information. The search engine may then decide to include selected information in its index.
+A page that cannot be discovered presents a different problem from a page that cannot be crawled. A rendering dependency is different from an indexing decision. An indexed page that rarely appears for relevant queries requires another kind of investigation.
 
-Even if all of that happens successfully, the article still needs to be retrieved and considered useful for a particular search request before it can appear in the resulting response.
+Discovery does not guarantee crawling. Crawling does not guarantee indexing. Indexing does not guarantee retrieval, ranking, or appearance in search results.
 
-Each of these conditions represents a different part of the system. Each requires different evidence when investigating a problem.
+Treating every search visibility problem as a ranking problem is a great way to investigate the wrong thing.
 
-That is why treating every search visibility problem as a ranking problem is a poor starting point.
-
-Before deciding what to optimize, understand which system responsibility is relevant, what evidence is available, and what remains uncertain.
-
-Website owners can improve the conditions under which their information is discovered, accessed, processed, and understood. They cannot directly dictate every decision a search engine makes.
-
-Understanding the system does not eliminate uncertainty. It helps you avoid confusing uncertainty with a diagnosis.
+Understand which part of the system is relevant, identify the available evidence, and distinguish what website owners can influence from decisions made by search engines.
 
 ## Beyond Search Engine Fundamentals
 
-This Arc explains search engines as operational systems. The connected Arcs develop the mechanisms, theories, research methods, and optimization practices that extend this foundation.
+Understanding how search engines work provides the operational foundation. Understanding the mechanisms and decisions behind search takes you further.
 
-- [SEO Fundamentals](../01-SEO-Fundamentals/README.md) — Understand the discipline, its objectives, and its relationship with search visibility.
-- [Search Engine Algorithms](../03-Search-Engine-Algorithms/README.md) — Explore ranking systems, relevance evaluation, algorithms, and the mechanisms involved in assessing information.
-- [Information Retrieval](../04-Information-Retrieval/README.md) — Develop a deeper understanding of document representation, indexing structures, retrieval models, and scoring methods.
-- [Keyword & Search Intent](../05-Keyword-and-Search-Intent/README.md) — Explore search queries, audience needs, intent, and keyword research from the SEO perspective.
-- [SERP & Search Features](../06-SERP-and-Search-Features/README.md) — Understand how search responses are presented and how different result formats shape the search experience.
-- [Technical SEO](../10-Technical-SEO/README.md) — Move from understanding search engine behavior to investigating and improving website-side technical conditions.
+Continue with [Search Engine Algorithms](../03-Search-Engine-Algorithms/README.md) and [Information Retrieval](../04-Information-Retrieval/README.md) to explore ranking systems, relevance evaluation, document representation, and retrieval models in greater depth.
 
-Knowing how search engines work does not give you a secret formula for ranking first.
+Explore [Keyword & Search Intent](../05-Keyword-and-Search-Intent/README.md) and [SERP & Search Features](../06-SERP-and-Search-Features/README.md) to connect search system behavior with audience needs, search queries, and visible search experiences.
 
-It gives you something more useful: a framework for understanding the system, asking better questions, and making optimization decisions based on evidence rather than algorithm folklore.
+Use [Technical SEO](../10-Technical-SEO/README.md) when you need to investigate or improve website-side conditions that affect discovery, crawling, rendering, and indexing. Revisit [SEO Fundamentals](../01-SEO-Fundamentals/README.md) to connect these mechanisms with the wider discipline of search engine optimization.
 
-**Understand the system. Identify the constraints. Optimize what you can actually influence.**
+Understanding search engines will not give you a secret formula for ranking first. It gives you something more useful: a framework for understanding the system, asking better questions, and making decisions based on evidence rather than algorithm folklore.
 
-## References
-
-1. Google Search Central. [In-Depth Guide to How Google Search Works](https://developers.google.com/search/docs/fundamentals/how-search-works).
-2. Microsoft Support. [How Bing Delivers Search Results](https://support.microsoft.com/en-us/bing/how-bing-delivers-search-results).
+**Understand the system. Question the assumptions. Optimize what you can actually influence.**
