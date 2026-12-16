@@ -8,13 +8,18 @@
     "topic:01.3": "01.3 — SEO Ecosystem",
     "topic:01.4": "01.4 — SEO Objectives & Value",
     "topic:01.5": "01.5 — SEO Disciplines",
+    "domain:02": "Arc 02 — Search Engine Fundamentals",
     "topic:02.1": "02.1 — Introduction to Search Engines",
     "topic:02.2": "02.2 — Search Engine Architecture",
     "topic:02.3": "02.3 — Web Discovery",
     "topic:02.4": "02.4 — Web Crawling",
     "topic:02.5": "02.5 — Document Processing & Rendering",
-    "domain:02": "Arc 02 — Search Engine Fundamentals",
     "topic:02.6": "02.6 — Search Indexing",
-    "topic:02.7": "02.7 — Query Processing"
+    "topic:02.7": "02.7 — Query Processing",
+    "topic:02.8": "02.8 — Search Retrieval",
+    "topic:02.9": "02.9 — Search Result Generation & Serving",
+    "topic:02.10": "02.10 — Search Engine Infrastructure",
+    "topic:02.11": "02.11 — Search Engine Types & Models",
+    "topic:02.12": "02.12 — Search Engine Limitations"
   }
 }
