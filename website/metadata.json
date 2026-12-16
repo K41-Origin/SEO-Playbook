@@ -80,60 +80,60 @@
     "description": "Understand the limitations of search engines, from incomplete web coverage and selective indexing to freshness, retrieval, and operational trade-offs."
   },
   "domain:03": {
-    "title": "Search Engine Algorithms | SEO-Playbook",
-    "description": "Explore how search engines evaluate and rank candidate results through relevance, signals, quality, spam detection, machine learning, and system evolution."
+    "title": "Search Engine Algorithms: How Search Ranking Works | k41",
+    "description": "Understand search engine algorithms through 13 connected chapters covering ranking systems, signals, relevance, PageRank, quality, spam, and machine learning."
   },
   "topic:03.1": {
-    "title": "Search Ranking Systems: Concepts and Principles | SEO-Playbook",
-    "description": "Understand what search ranking systems do, how they evaluate candidates, and why result ordering depends on the query and available evidence."
+    "title": "Search Ranking Systems: More Than One Algorithm | k41",
+    "description": "Understand what search ranking systems are, how search engines evaluate candidate results, and why algorithms, signals, factors, and updates are not the same."
   },
   "topic:03.2": {
-    "title": "Ranking Architecture and Multi-Stage Ranking | SEO-Playbook",
-    "description": "Explore how multi-stage ranking organizes candidate evaluation and balances relevance, computational cost, latency, and ranking effectiveness."
+    "title": "Multi-Stage Ranking: How Search Ranking Is Built | k41",
+    "description": "Explore ranking architecture, candidate scoring, re-ranking, and how multi-stage ranking balances relevance, computational cost, latency, and scale."
   },
   "topic:03.3": {
-    "title": "Ranking Signals and Signal Interaction | SEO-Playbook",
-    "description": "Understand ranking signals, page-level and site-wide evidence, signal interactions, and the limits of public knowledge about ranking weights."
+    "title": "Ranking Signals: Beyond the Ranking Factors Checklist | k41",
+    "description": "Understand ranking signals, page-level and site-wide evidence, how signals interact, and why search engine ranking factors have no publicly known universal weights."
   },
   "topic:03.4": {
-    "title": "Relevance and Query-Document Matching | SEO-Playbook",
-    "description": "Explore how ranking systems assess query-document relevance through meaning, context, and matching evidence beyond exact keyword overlap."
+    "title": "Search Relevance: Beyond Exact Keyword Matching | k41",
+    "description": "Understand how search engines evaluate query-document relevance through lexical, semantic, topical, passage-level, and contextual matching."
   },
   "topic:03.5": {
-    "title": "Link Analysis and PageRank | SEO-Playbook",
-    "description": "Understand how search engines use hyperlink graphs, PageRank, and other link evidence, and why backlink counts alone do not explain ranking."
+    "title": "PageRank and Link Analysis: Beyond Backlink Counts | k41",
+    "description": "Understand how PageRank and link analysis work, how search engines interpret hyperlink graphs and link evidence, and why backlink counts alone are insufficient."
   },
   "topic:03.6": {
-    "title": "Content Quality, Helpfulness and Originality Systems | SEO-Playbook",
-    "description": "Explore search-engine quality systems, helpfulness, originality, reliability, E-E-A-T, and the distinction between evaluation and direct ranking."
+    "title": "Content Quality in Search: Helpfulness and E-E-A-T | k41",
+    "description": "Explore search engine content quality systems, helpfulness, originality, reliability, and E-E-A-T without confusing quality evaluation with direct ranking factors."
   },
   "topic:03.7": {
-    "title": "Spam Detection and Demotion Systems | SEO-Playbook",
-    "description": "Understand how search engines detect and treat spam, distinguish automated systems from manual actions, and reassess affected content."
+    "title": "Search Spam Detection: Beyond Ranking Penalties | k41",
+    "description": "Understand how search engines detect and treat spam through systems such as SpamBrain, signal neutralization, demotion, removal, and manual actions."
   },
   "topic:03.8": {
-    "title": "Freshness and Temporal Ranking | SEO-Playbook",
-    "description": "Explore query-dependent freshness, temporal relevance, content age, and why newer information is not automatically a better search result."
+    "title": "Freshness in Search Ranking: Newer Is Not Always Better | k41",
+    "description": "Understand freshness in search ranking, Query Deserves Freshness (QDF), temporal relevance, and why changing a publication date cannot replace meaningful updates."
   },
   "topic:03.9": {
-    "title": "Contextual Ranking and Personalization | SEO-Playbook",
-    "description": "Understand how location, language, device, time, and individual context can influence search results without assuming universal personalization."
+    "title": "Search Personalization: Why Search Results Differ | k41",
+    "description": "Explore contextual ranking and search personalization, including location, language, device, time, and why different results do not always indicate personalization."
   },
   "topic:03.10": {
-    "title": "Specialized and Result-Specific Ranking Systems | SEO-Playbook",
-    "description": "Explore ranking and selection systems for local results, reviews, news, site diversity, and deduplication, including their distinct responsibilities."
+    "title": "Specialized Ranking Systems: Local, Reviews and News | k41",
+    "description": "Explore specialized search ranking systems for local results, editorial reviews, and news, alongside site diversity and deduplication mechanisms."
   },
   "topic:03.11": {
-    "title": "Machine Learning and Neural Ranking Systems | SEO-Playbook",
-    "description": "Understand how machine learning and neural models support search ranking, language understanding, semantic matching, and relevance estimation."
+    "title": "Machine Learning in Search Ranking: RankBrain and BERT | k41",
+    "description": "Understand how machine learning and neural ranking support language understanding and relevance through RankBrain, BERT, neural matching, and passage ranking."
   },
   "topic:03.12": {
-    "title": "Ranking Evaluation and Testing | SEO-Playbook",
-    "description": "Explore offline evaluation, live experiments, human quality assessment, behavioral feedback, and trade-offs in search-engine ranking tests."
+    "title": "Search Ranking Evaluation: How Engines Test Changes | k41",
+    "description": "Explore how search engines evaluate ranking quality through offline metrics, live experiments, human assessment, behavioral feedback, and quality guardrails."
   },
   "topic:03.13": {
-    "title": "Ranking Updates and System Evolution | SEO-Playbook",
-    "description": "Understand how ranking systems change, how updates are tested and rolled out, and how to interpret volatility without assuming causation."
+    "title": "Search Ranking Updates: How Algorithms Evolve | k41",
+    "description": "Understand core updates, spam updates, ranking system evolution, and rollout timelines—and why ranking volatility alone does not establish causation."
   },
   "domain:04": {
     "title": "Information Retrieval | SEO-Playbook",
