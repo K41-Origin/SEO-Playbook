@@ -39,7 +39,7 @@ test('Chapter 02.11 and 02.12 related navigation preserves labels and legacy fra
   assert.equal(links.length,id==='topic:02.11'?9:15);
   links.each((_,e)=>{
    const label=$(e).text();
-   assert.match(label,/^(?:Chapter \d{2}\\.\d+|Arc \d{2}) — /);
+   assert.match(label,/^(?:Chapter \d{2}\.\d+|Arc \d{2}) — /);
   });
   if(id==='topic:02.12'){
    assert.equal($('#related-topics[data-legacy-anchor="1"]').length,1);
