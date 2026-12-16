@@ -30,6 +30,23 @@ test('Arc 02 navigation labels remain stable when Chapter editorial H1s change',
   assert.equal(link.text(),'Chapter '+label);
  }
 });
+test('Chapter 02.11 and 02.12 related navigation preserves labels and legacy fragment',async()=>{
+ for(const id of ['topic:02.11','topic:02.12']){
+  const chapter=rows.find(r=>r.id===id),$=await renderContent(chapter);
+  assert.equal($('h2#related-chapters').length,1);
+  assert.equal($('h2#related-topics').length,0);
+  const links=$('h2#related-chapters').nextAll('ul').first().find('li > a');
+  assert.equal(links.length,id==='topic:02.11'?9:15);
+  links.each((_,e)=>{
+   const label=$(e).text();
+   assert.match(label,/^(?:Chapter \d{2}\.\d+|Arc \d{2}) — /);
+  });
+  if(id==='topic:02.12'){
+   assert.equal($('#related-topics[data-legacy-anchor="1"]').length,1);
+   assert.equal($('#related-topics').next('h2').attr('id'),'related-chapters');
+  }
+ }
+});
 test('public groups cover actual domain inventory exactly, ambiguous mappings fall back',async()=>{
  const groups=groupTopics(await renderContent(domain),children);
  assert.equal(groups.length,3);assert.deepEqual(groups.flatMap(g=>g.items.map(t=>t.id)).sort(),children.map(t=>t.id).sort());
