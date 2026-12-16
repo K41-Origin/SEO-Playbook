@@ -8,6 +8,28 @@ import {loadMetadata} from './lib/metadata.mjs';
 import {observePageElements} from './lib/page-element-evidence.mjs';
 import {groupTopics,topics,presentContent,restoreAuthoredContent,footerPages} from './lib/presentation.mjs';
 const domain=rows.find(r=>r.id==='domain:07'),children=topics(domain);
+test('Arc 02 navigation labels remain stable when Chapter editorial H1s change',async()=>{
+ const arc=rows.find(r=>r.id==='domain:02'),chapters=topics(arc);
+ const expected={
+  'topic:02.8':'02.8 — Search Retrieval',
+  'topic:02.9':'02.9 — Search Result Generation & Serving',
+  'topic:02.10':'02.10 — Search Engine Infrastructure',
+  'topic:02.11':'02.11 — Search Engine Types & Models',
+  'topic:02.12':'02.12 — Search Engine Limitations'
+ };
+ assert.equal(chapters.length,12);
+ const authored=await renderContent(arc);
+ for(const [id,label] of Object.entries(expected)){
+  const chapter=chapters.find(r=>r.id===id);
+  assert.ok(chapter,'Missing Chapter identity: '+id);
+  assert.equal(chapter.title,label);
+  assert.equal(chapter.h1,chapter.body.match(/^# (.+)$/m)?.[1]);
+  assert.notEqual(chapter.h1,label);
+  const link=authored('h3 a[href="'+url(chapter)+'"]');
+  assert.equal(link.length,1);
+  assert.equal(link.text(),'Chapter '+label);
+ }
+});
 test('public groups cover actual domain inventory exactly, ambiguous mappings fall back',async()=>{
  const groups=groupTopics(await renderContent(domain),children);
  assert.equal(groups.length,3);assert.deepEqual(groups.flatMap(g=>g.items.map(t=>t.id)).sort(),children.map(t=>t.id).sort());
