@@ -28,56 +28,56 @@
     "description": "Explore the major SEO disciplines, specialist contexts, and supporting capabilities. Understand how they connect, overlap, and work together."
   },
   "domain:02": {
-    "title": "Search Engine Fundamentals | SEO-Playbook",
-    "description": "Explore how search engines discover, crawl, process, index, retrieve, and serve information, including their architecture, infrastructure, and limitations."
+    "title": "Search Engine Fundamentals: How Search Works | k41",
+    "description": "Understand how search engines work through 12 connected chapters covering architecture, discovery, crawling, indexing, retrieval, serving, and limitations."
   },
   "topic:02.1": {
-    "title": "What Is a Search Engine? | SEO-Playbook",
-    "description": "Understand what search engines do, how web search works at a high level, and how search engines differ from browsers and websites."
+    "title": "What Is a Search Engine? More Than a Search Box | k41",
+    "description": "Understand what search engines are, how web search works, what problems search systems solve, and how they differ from browsers and websites."
   },
   "topic:02.2": {
-    "title": "Search Engine Architecture: Components and Data Flows | SEO-Playbook",
-    "description": "Explore the logical components of a search engine, from content preparation and indexing to query processing, retrieval, and response delivery."
+    "title": "Search Engine Architecture: How the System Fits Together | k41",
+    "description": "Explore search engine architecture, its core components, and how information flows through content preparation, indexing, query processing, retrieval, and serving."
   },
   "topic:02.3": {
-    "title": "Web Discovery: How Search Engines Find URLs | SEO-Playbook",
-    "description": "Learn how search engines discover URLs through links, sitemaps, and other sources, and why discovery does not guarantee crawling or indexing."
+    "title": "Web Discovery: How Search Engines Find URLs | k41",
+    "description": "Understand how search engines discover URLs through links, sitemaps, and URL submission—and why discovery does not guarantee crawling or indexing."
   },
   "topic:02.4": {
-    "title": "Web Crawling: How Search Engines Retrieve Pages | SEO-Playbook",
-    "description": "Understand crawler requests, robots.txt access, HTTP responses, crawl scheduling, and revisit behavior, including the limits of successful crawling."
+    "title": "Web Crawling: How Search Engines Fetch Pages | k41",
+    "description": "Understand how web crawlers work, from HTTP requests and robots.txt to response handling, crawl scheduling, and why crawling does not guarantee indexing."
   },
   "topic:02.5": {
-    "title": "Document Processing and Rendering in Search Engines | SEO-Playbook",
-    "description": "Learn how search engines parse retrieved documents, load resources, render JavaScript, and extract information for downstream processing."
+    "title": "Search Engine Rendering: From HTML to Content | k41",
+    "description": "Explore document processing, HTML parsing, JavaScript rendering, and content extraction. Understand how search engines prepare documents for indexing."
   },
   "topic:02.6": {
-    "title": "Search Indexing: How Search Engines Organize Information | SEO-Playbook",
-    "description": "Understand how search engines select, organize, update, and remove searchable information, including duplicate detection and canonicalization."
+    "title": "Search Engine Indexing: What Gets Into the Index? | k41",
+    "description": "Understand how search engine indexing works, how information is selected, organized, and updated, and the role of duplicate detection and canonicalization."
   },
   "topic:02.7": {
-    "title": "Query Processing in Search Engines | SEO-Playbook",
-    "description": "Explore how search engines interpret submitted queries, handle language and spelling variations, and prepare input for candidate retrieval."
+    "title": "Query Processing: How Search Engines Interpret Queries | k41",
+    "description": "Explore how search engines process queries through parsing, normalization, spelling correction, language interpretation, and contextual preparation for retrieval."
   },
   "topic:02.8": {
-    "title": "Search Retrieval: Finding Candidate Information | SEO-Playbook",
-    "description": "Learn how search engines retrieve candidate information from searchable collections, how retrieval models differ, and why retrieval is not ranking."
+    "title": "Search Retrieval: How Engines Find Candidate Results | k41",
+    "description": "Understand how search engines retrieve candidate documents from searchable indexes, the trade-offs involved, and why retrieval is not the same as ranking."
   },
   "topic:02.9": {
-    "title": "Search Result Generation and Serving | SEO-Playbook",
-    "description": "Understand how search engines prepare result representations, assemble query-specific responses, and deliver them to users."
+    "title": "Search Result Generation: From Candidates to Results | k41",
+    "description": "Explore how search engines generate title links and snippets, assemble query-specific responses, and serve search results to users after retrieval and evaluation."
   },
   "topic:02.10": {
-    "title": "Search Engine Infrastructure: Distributed Systems at Scale | SEO-Playbook",
-    "description": "Explore the computing, storage, networking, scalability, and reliability mechanisms that support large-scale search engine workloads."
+    "title": "Search Engine Infrastructure: Search at Scale | k41",
+    "description": "Explore the distributed computing, storage, networking, scalability, and fault tolerance that make large-scale search engine operations possible."
   },
   "topic:02.11": {
-    "title": "Types of Search Engines and Search Architecture Models | SEO-Playbook",
-    "description": "Compare search engines by scope, corpus, acquisition method, and architecture, including indexed, federated, and combined search models."
+    "title": "Types of Search Engines: Different Ways to Search | k41",
+    "description": "Explore general-purpose, vertical, site, and enterprise search engines, and compare indexed, federated, metasearch, and hybrid search architectures."
   },
   "topic:02.12": {
-    "title": "Search Engine Limitations and Trade-Offs | SEO-Playbook",
-    "description": "Understand the constraints on web coverage, crawling, rendering, indexing, freshness, retrieval, and the observability of search engine internals."
+    "title": "Search Engine Limitations: The Web Is Not the Index | k41",
+    "description": "Understand the limitations of search engines, from incomplete web coverage and selective indexing to freshness, retrieval, and operational trade-offs."
   },
   "domain:03": {
     "title": "Search Engine Algorithms | SEO-Playbook",
