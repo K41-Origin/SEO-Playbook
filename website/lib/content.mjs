@@ -72,5 +72,10 @@ if(r.id==='topic:01.4'){
   heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
  }
 }
+if(r.id==='topic:01.5'){
+ const heading=$('h2[id="related-chapters"]');
+ if(heading.length!==1||$('[id="related-topics"]').length)throw Error('Chapter 01.5 compatibility anchor mismatch');
+ heading.before('<span id="related-topics" data-legacy-anchor="1"></span>');
+}
 return $;
 }
