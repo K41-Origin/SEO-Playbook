@@ -13,6 +13,8 @@
     "topic:02.3": "02.3 — Web Discovery",
     "topic:02.4": "02.4 — Web Crawling",
     "topic:02.5": "02.5 — Document Processing & Rendering",
-    "domain:02": "Arc 02 — Search Engine Fundamentals"
+    "domain:02": "Arc 02 — Search Engine Fundamentals",
+    "topic:02.6": "02.6 — Search Indexing",
+    "topic:02.7": "02.7 — Query Processing"
   }
 }
