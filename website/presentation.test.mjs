@@ -16,7 +16,7 @@ test('public groups cover actual domain inventory exactly, ambiguous mappings fa
 });
 test('all three page roles preserve actual rendered authored nodes, anchors and metadata',async()=>{
  const {metadata}=loadMetadata(rows),groups=new Map([[domain.id,groupTopics(await renderContent(domain),children)]]);
- for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='topic:01.1'),rows.find(t=>t.id==='topic:01.2'),domain,children.find(t=>t.id==='topic:07.5')]){
+ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='topic:01.1'),rows.find(t=>t.id==='topic:01.2'),rows.find(t=>t.id==='topic:01.3'),domain,children.find(t=>t.id==='topic:07.5')]){
   const content=await renderContent(r),original=content.html(),$=load(page(r,content,metadata[r.id].description,metadata[r.id].title,groups));
   assert.deepEqual(observePageElements($,r,metadata[r.id]).failures,[]);
   assert.equal($('main h1').text(),r.h1??r.title);assert.equal($('main').length,1);
@@ -77,6 +77,14 @@ test('all three page roles preserve actual rendered authored nodes, anchors and 
    assert.equal($('main table').length,5);
    assert.equal($('nav.toc').length,1);
    for(const id of ["2-search-visibility-is-not-ranking","4-dimensions-that-provide-visibility-context","5-query-visibility-and-page-visibility","social-and-video-platform-visibility-in-google-search","6-search-visibility-in-a-changing-serp","7-how-to-read-search-visibility-changes","do-not-compare-periods-carelessly","8-search-visibility-data-limitations","9-search-visibility-and-seo-value","related-topics"])assert.equal($('[id="'+id+'"]').length,1);
+  }
+  if(r.id==='topic:01.3'){
+   assert.equal($('main h1').text(),metadata[r.id].title);
+   assert.equal(r.title,'01.3 — SEO Ecosystem');
+   assert.equal($('nav.breadcrumbs [aria-current=page]').text(),r.title);
+   assert.equal($('main table').length,4);
+   assert.equal($('nav.toc').length,1);
+   for(const id of ["2-the-main-participants","3-how-the-participants-connect","33-incentives-are-not-identical","4-the-search-ecosystem-is-not-just-google","5-organic-search-paid-search-and-other-discovery-channels","6-where-seo-fits-in-the-ecosystem","7-common-misunderstandings","seo-is-just-about-google","the-seo-team-controls-everything-that-affects-rankings","more-tools-mean-better-seo","paid-ads-improve-organic-rankings","every-search-platform-works-like-google","every-user-interaction-is-a-ranking-signal","related-topics"])assert.equal($('[id="'+id+'"]').length,1);
   }
   restoreAuthoredContent($,$('.knowledge-content'));
   assert.equal($('.knowledge-content').html(),original);
