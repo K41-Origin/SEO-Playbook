@@ -1,149 +1,157 @@
-# 03 — Search Engine Algorithms
+# Search Engine Algorithms: How Search Ranking Works | k41
 
-> Ranking is not one magic score. Understand the systems, evidence, and trade-offs behind result ordering.
+## How Do Search Engines Rank Results?
 
-## Domain Purpose
+Everyone wants to rank first. Not everyone understands what ranking actually involves.
 
-Search Engine Algorithms explains how search engines evaluate and order candidate results for a query. It covers ranking systems, ranking signals, relevance, link analysis, quality and spam systems, freshness, context, machine learning, evaluation, and system evolution.
+**Search engine algorithms are computational methods that help search engines evaluate, select, and order candidate results in response to a query.** Ranking systems may combine multiple methods and kinds of evidence. They are not one universal score or a publicly known checklist of ranking factors.
 
-The domain covers search engines generally, with **web search as the primary context, Google Search as the main implementation reference, and other engines such as Bing as comparative references**.
+Ranking does not begin with every page on the internet. [Search retrieval](../02-Search-Engine-Fundamentals/02.8-Search-Retrieval.md) identifies candidates; ranking evaluates and orders them for a particular request. [Result generation and serving](../02-Search-Engine-Fundamentals/02.9-Search-Result-Generation-and-Serving.md) handle the downstream response. Different search engines may organize these responsibilities differently.
 
-The goal is to understand ranking mechanisms—not to collect alleged ranking factors or turn every announced update into a separate SEO superstition.
+This Arc investigates the mechanisms behind search ranking: ranking architecture, signals, relevance, PageRank, content quality, spam detection, freshness, personalization, specialized systems, machine learning, and the processes used to evaluate and change ranking systems.
 
-Search engines are proprietary systems. Public documentation can establish what a provider says about its systems, but it rarely reveals the complete implementation, feature set, signal weights, or decision logic. This domain must never pretend otherwise.
+Web search is the main context, with Google Search as the primary documented implementation reference and Microsoft Bing as a comparison. Google's [ranking systems guide](https://developers.google.com/search/docs/appearance/ranking-systems-guide) describes several systems and signals, but public documentation does not expose every production component, weight, or decision rule.
 
-## Scope
+Understanding the mechanisms is useful. Pretending to know the secret formula is not.
 
-Domain 03 owns the **search-engine-side evaluation and ordering of candidate results**.
+## Knowledge Architecture
 
-It covers:
+Explore 13 connected Chapters, each examining a different responsibility or limitation within search ranking.
 
-- The concepts and architecture of search ranking systems.
-- Ranking signals and how different signal categories may interact.
-- Query-document relevance and link-based analysis.
-- Quality, helpfulness, originality, spam, and freshness systems.
-- Contextual and specialized ranking behavior.
-- Machine-learning and neural approaches documented in ranking.
-- How ranking systems are evaluated, tested, updated, and evolved.
+### [Chapter 03.1 — Introduction to Search Ranking Systems](03.1-Introduction-to-Search-Ranking-Systems.md)
 
-It does not own website implementation, SEO execution, general information-retrieval theory, search-engine infrastructure, keyword research, or the user-visible design of the SERP. Those subjects have their own canonical domains and are connected below.
+**What is a search ranking system, really?**
 
-## Knowledge Structure
+Understand why search engines rank eligible candidates and how algorithms, ranking systems, models, signals, factors, and updates relate without treating these terms as interchangeable.
 
-| ID | Topic | Canonical scope |
-|---|---|---|
-| 03.1 | [**Introduction to Search Ranking Systems**](03.1-Introduction-to-Search-Ranking-Systems.md) | What ranking systems do, why ranking is needed, and the distinctions between algorithms, systems, signals, models, factors, and updates. |
-| 03.2 | [**Ranking Architecture & Multi-Stage Ranking**](03.2-Ranking-Architecture-and-Multi-Stage-Ranking.md) | Conceptual ranking stages, candidate evaluation, re-ranking, system interaction, and the limits of what public sources reveal about deployed architecture. |
-| 03.3 | [**Ranking Signals & Signal Interaction**](03.3-Ranking-Signals-and-Signal-Interaction.md) | Signal categories, page-level and site-wide signals, signal interpretation, combinations, and the limits of public knowledge about weights. |
-| 03.4 | [**Relevance & Query-Document Matching**](03.4-Relevance-and-Query-Document-Matching.md) | How ranking systems assess the relationship between a query and candidate documents, including lexical, semantic, passage-level, and contextual relevance. |
-| 03.5 | [**Link Analysis & PageRank**](03.5-Link-Analysis-and-PageRank.md) | Web link graphs, link analysis, PageRank, link-derived evidence, manipulation risks, and the limits of public knowledge about modern implementations. |
-| 03.6 | [**Content Quality, Helpfulness & Originality Systems**](03.6-Content-Quality-Helpfulness-and-Originality-Systems.md) | Search systems associated with content quality, helpfulness, originality, and reliable information. |
-| 03.7 | [**Spam Detection & Demotion Systems**](03.7-Spam-Detection-and-Demotion-Systems.md) | Detection and treatment of search spam, manipulation, policy violations, signal neutralization, and ranking demotions. |
-| 03.8 | [**Freshness & Temporal Ranking**](03.8-Freshness-and-Temporal-Ranking.md) | How time-sensitive relevance is handled, including freshness-related systems, query-dependent freshness needs, temporal evidence, and content age. |
-| 03.9 | [**Contextual Ranking & Personalization**](03.9-Contextual-Ranking-and-Personalization.md) | How search systems use request context and individual-specific information, while distinguishing localization, personalization, and ordinary result variability. |
-| 03.10 | [**Specialized & Result-Specific Ranking Systems**](03.10-Specialized-and-Result-Specific-Ranking-Systems.md) | Specialized ranking and result-set mechanisms for local results, editorial reviews, news, site diversity, and deduplication. |
-| 03.11 | [**Machine Learning & Neural Ranking Systems**](03.11-Machine-Learning-and-Neural-Ranking-Systems.md) | Machine-learning and neural methods used to evaluate or order candidates in ranking, including documented systems such as RankBrain, BERT, neural matching, and passage ranking. Neural candidate-retrieval methods are covered in Domain 04.9. |
-| 03.12 | [**Ranking Evaluation & Testing**](03.12-Ranking-Evaluation-and-Testing.md) | How ranking systems are evaluated through offline measures, live experiments, human assessment, behavioral feedback, and quality guardrails. |
-| 03.13 | [**Ranking Updates & System Evolution**](03.13-Ranking-Updates-and-System-Evolution.md) | Continuous ranking-system evolution, update categories, rollouts, named-system lifecycle, public update histories, and evidence-based interpretation of ranking changes. |
+Ranking is a responsibility shared by multiple mechanisms, not a magic switch.
 
-This table defines canonical ownership. Individual topic documents should explain their assigned subject in depth and link to adjacent topics rather than reproducing their content.
+### [Chapter 03.2 — Ranking Architecture & Multi-Stage Ranking](03.2-Ranking-Architecture-and-Multi-Stage-Ranking.md)
 
-## Ranking Model: Conceptual Flow
+**How can ranking work at search-engine scale?**
 
-Use this as a learning model, not a literal diagram of Google's or Bing's undisclosed production architecture:
+Explore candidate evaluation, initial scoring, re-ranking, and specialized processing. Understand why multi-stage ranking balances ranking effectiveness with compute, latency, and scale.
 
-1. **Candidate retrieval** supplies documents that may be relevant to a query. The operational search pipeline is introduced in [Domain 02 — Search Engine Fundamentals](../02-Search-Engine-Fundamentals/README.md); deeper retrieval theory belongs to Domain 04.
-2. **Relevance assessment** evaluates how well candidates address the query.
-3. **Signal and system evaluation** considers relevant evidence about documents, sources, links, context, quality, freshness, and other documented dimensions.
-4. **Specialized processing and re-ranking** may apply additional systems for particular query or result contexts.
-5. **Result ordering** produces an ordered set for downstream result generation and serving.
+A useful architecture model is not a leaked diagram of Google's internal systems.
 
-Real systems may combine, parallelize, repeat, or otherwise organize these responsibilities differently. This sequence is an explanatory abstraction, not a claim about exact internal architecture. Google's public documentation describes multiple ranking systems and signal types, but does not disclose a complete universal scoring formula or every production stage. ([Google Search ranking systems guide](https://developers.google.com/search/docs/appearance/ranking-systems-guide); [How Google Search works](https://developers.google.com/search/docs/fundamentals/how-search-works))
+### [Chapter 03.3 — Ranking Signals & Signal Interaction](03.3-Ranking-Signals-and-Signal-Interaction.md)
 
-## Canonical Ownership & Cross-Domain Integration
+**What evidence can influence a ranking decision?**
 
-The same subject can affect several SEO disciplines without requiring the same explanation to be copied into every domain. **Domain 03 owns the search-engine ranking mechanism. Other domains own their own perspective and implementation.**
+Understand ranking signals and features, page-level and site-wide evidence, and why the usefulness of different signals depends on the query and system involved.
 
-| Domain | Canonical ownership | Integration rule |
-|---|---|---|
-| **01 — SEO Fundamentals** | SEO definitions, visibility, ecosystem, objectives, and discipline overview. | Domain 01 introduces ranking as part of organic visibility. Domain 03 explains how ranking systems evaluate and order results. |
-| **02 — Search Engine Fundamentals** | Search-engine architecture and operational pipeline. | Domain 02 identifies where ranking sits after retrieval; Domain 03 owns ranking mechanisms and behavior. |
-| **[04 — Information Retrieval](../04-Information-Retrieval/README.md)** | IR theory, formal retrieval models, mathematical scoring, and evaluation theory. | Domain 04 owns formal metric definitions and general IR evaluation methods; Domain 03.12 explains how ranking evaluation is applied to search-system testing. |
-| **05 — Keyword & Search Intent** | Keyword research, query meaning, classification, and searcher intent for SEO. | Domain 05 owns query and intent analysis; Domain 03 owns how ranking systems assess query-document relevance. |
-| **06 — SERP & Search Features** | SERP composition, visible result formats, and search features. | Domain 03 explains algorithmic selection or ordering where documented; Domain 06 explains how results and features appear to users. |
-| **07 — On-Page SEO** | Website-side page elements and their optimization. | Domain 07 owns implementation; Domain 03 explains only the documented ranking role of relevant signals. |
-| **08 — Content SEO** | Content strategy, planning, production, and optimization. | Domain 08 owns creating and improving content; Domain 03 owns the search-engine systems associated with quality, helpfulness, and originality. |
-| [09 — Semantic SEO](../09-Semantic-SEO/README.md) | Semantic content architecture, entities, topical relationships, and semantic optimization. | Domain 09 owns semantic SEO methods; Domain 03 owns documented semantic and neural ranking systems. |
-| **10 — Technical SEO** | Website-side technical implementation and search accessibility. | Domain 10 owns implementation; Domain 03 explains only the ranking implications supported by evidence. |
-| **11 — Internal Linking** | Internal link architecture and implementation. | Domain 11 owns internal linking strategy; Domain 03 owns link-analysis and PageRank mechanisms. |
-| **12 — Off-Page SEO** | Backlinks, digital reputation, promotion, and off-site SEO practices. | Domain 12 owns off-page practice; Domain 03 owns link-based ranking and documented link-spam treatment. |
-| **13 — International & Local SEO** | Website and business implementation for geographic and language markets. | Domain 13 owns localization and international SEO execution; Domain 03 owns documented geographic and contextual ranking mechanisms. |
-| [**14 — SEO Analytics**](../14-SEO-Analytics/README.md) | SEO measurement, reporting, and business interpretation. | Domain 14 owns SEO performance measurement; Domain 03 owns search-engine ranking evaluation and experimentation. |
-| **15 — Advanced SEO** | Advanced SEO applications and cross-disciplinary methods. | Domain 15 integrates established knowledge from specialist domains; it must link to canonical explanations rather than duplicate them. |
-| **16 — AI & Search Evolution** | The broader impact of AI on search products, discovery, and the search ecosystem. | Domain 16 owns the wider AI-search landscape; Domain 03 owns machine-learning and neural methods specifically used in ranking. |
-| **17 — k41-version** | Experiments, unconventional tactics, and original k41 investigations. | Domain 17 may test ranking-related hypotheses, but must link to Domain 03 for established mechanisms and label evidence maturity accurately. |
+A list of alleged ranking factors does not reveal the formula—or prove that one exists in that form.
 
-### Boundary Rules
+### [Chapter 03.4 — Relevance & Query-Document Matching](03.4-Relevance-and-Query-Document-Matching.md)
 
-- **Retrieval vs. ranking:** retrieval finds candidate documents; ranking evaluates and orders them. Domain 02 covers the pipeline role, Domain 04 covers retrieval theory, and Domain 03 covers ranking systems.
-- **Relevance vs. search intent:** Domain 05 studies what a query means to a searcher and SEO; Domain 03 studies the engine-side assessment of query-document relevance.
-- **Ranking systems vs. ranking signals:** a system is a mechanism or collection of mechanisms; a signal is evidence that may be used by a system. Do not use these terms interchangeably.
-- **Ranking updates vs. ranking systems:** an update changes or improves systems; it is not necessarily a new system. Domain 03.13 owns update history, while each system's mechanism belongs to its canonical topic.
-- **Ranking vs. SERP presentation:** Domain 03 owns algorithmic evaluation and ordering; Domain 06 owns user-visible result layouts and features.
-- **Ranking relevance vs. SEO implementation:** Domain 03 explains documented search-engine behavior; implementation and optimization belong to the relevant SEO domain.
-- **Ranking evaluation vs. SEO analytics:** Domain 03 covers how search systems assess their own ranking quality; Domain 14 covers how site owners measure SEO outcomes.
+**How does a search engine decide whether a result answers the query?**
 
-These are editorial boundaries. They do not imply that production systems have perfectly isolated components or that every ranking decision can be assigned to one publicly known signal.
+Explore lexical, semantic, topical, passage-level, and contextual relevance. Understand how matching can go beyond shared words while remaining distinct from content quality and practitioner-side search intent research.
 
-## Evidence & Research Rules
+Matching the words is not necessarily matching the need.
 
-Every topic is governed by the central SEO-Playbook instructions maintained in k41-core. Domain 03 applies these additional rules:
+### [Chapter 03.5 — Link Analysis & PageRank](03.5-Link-Analysis-and-PageRank.md)
 
-1. **Start with primary evidence.** For Google ranking behavior, consult the current Google Search Central ranking systems guide and the most specific linked documentation. For Bing, use Microsoft's official documentation. Use academic papers and standards for general methods and theory.
-2. **Attribute every engine-specific claim.** State which search engine the evidence describes. A Google implementation is not automatically a universal search-engine rule.
-3. **Do not invent the formula.** Do not claim to know exact signal weights, thresholds, feature combinations, or production architecture unless reliable evidence actually establishes them.
-4. **Separate systems, signals, and updates.** Preserve the difference between a named ranking system, a signal, a model, an algorithmic method, and an update to an existing system.
-5. **Do not manufacture ranking factors.** Industry repetition, correlation studies, patents, leaked documents, and isolated experiments do not independently prove that a factor is currently used in production ranking.
-6. **Treat patents carefully.** A patent documents a claimed invention or possible method. It does not prove that the method was implemented, remains active, or is used by a particular search engine.
-7. **Track lifecycle accurately.** Label systems as currently documented, integrated into broader systems, retired, historical, or unclear. Recheck volatile claims against current official sources.
-8. **Do not flatten specialized systems into universal ranking.** A system used for a particular search context must not be described as affecting every query or every result.
-9. **Keep ML claims specific.** Do not infer that a technology is used in general ranking merely because a search engine uses it somewhere in Search. Document its stated scope and limitations.
-10. **Distinguish public facts from interpretation.** Label conceptual models and reasoned interpretations. Explicitly state when internal behavior is not publicly disclosed.
-11. **Avoid duplicate explanations.** Give each concept one canonical home. Other documents should summarize only what is needed for context and link to the owner.
-12. **Keep citations close to claims.** Every substantive topic needs inline citations and a matching References section, as required by the central k41-core SEO-Playbook governance.
+**What can hyperlinks tell a ranking system?**
 
-## Key Reference Sources
+Understand the web's link graph, the principles behind PageRank, link-derived evidence, and the difference between a page's relative prominence and its relevance to a particular query.
 
-These are starting points, not a substitute for topic-level research. Each topic must cite the specific sources that support its claims.
+Backlink counts are not a substitute for understanding link analysis.
 
-- Google. [A guide to Google Search ranking systems](https://developers.google.com/search/docs/appearance/ranking-systems-guide). Google Search Central. Accessed 2026-11-14.
-- Google. [In-depth guide to how Google Search works](https://developers.google.com/search/docs/fundamentals/how-search-works). Google Search Central. Accessed 2026-11-14.
-- Google. [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies). Google Search Central. Accessed 2026-11-14.
-- Google. [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content). Google Search Central. Accessed 2026-11-14.
-- Google. [Google Search documentation updates](https://developers.google.com/search/updates). Google Search Central. Accessed 2026-11-14.
-- Google. [Google Search Status Dashboard — ranking updates](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history). Google. Accessed 2026-11-15.
-- Google. [Google Search's core updates and your website](https://developers.google.com/search/docs/appearance/core-updates). Google Search Central. Accessed 2026-11-15.
-- Google. [Google Search spam updates and your site](https://developers.google.com/search/docs/appearance/spam-updates). Google Search Central. Accessed 2026-11-15.
-- Google. [How we update Search to improve your results](https://blog.google/products-and-platforms/products/search/how-we-update-search-improve-results/). Google, 2021-06-02. Accessed 2026-11-15.
-- Microsoft. [Bing Webmaster Guidelines](https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a). Microsoft Bing. Accessed 2026-11-14.
+### [Chapter 03.6 — Content Quality, Helpfulness & Originality Systems](03.6-Content-Quality-Helpfulness-and-Originality-Systems.md)
 
-## Content Navigation
+**Why can a relevant page still be a poor search result?**
 
-The links below point to documents that currently exist. Topic IDs define the agreed architecture; detailed topic pages are linked as they are documented.
+Explore documented search-engine approaches to helpfulness, reliability, originality, and quality evaluation. Understand the role of E-E-A-T and why guidance for evaluating quality is not automatically a direct ranking factor.
 
-- [Domain 01 — SEO Fundamentals](../01-SEO-Fundamentals/README.md)
-- [Domain 02 — Search Engine Fundamentals](../02-Search-Engine-Fundamentals/README.md)
-- [03.1 — Introduction to Search Ranking Systems](03.1-Introduction-to-Search-Ranking-Systems.md)
-- [03.2 — Ranking Architecture & Multi-Stage Ranking](03.2-Ranking-Architecture-and-Multi-Stage-Ranking.md)
-- [03.3 — Ranking Signals & Signal Interaction](03.3-Ranking-Signals-and-Signal-Interaction.md)
-- [03.4 — Relevance & Query-Document Matching](03.4-Relevance-and-Query-Document-Matching.md)
-- [03.5 — Link Analysis & PageRank](03.5-Link-Analysis-and-PageRank.md)
-- [03.6 — Content Quality, Helpfulness & Originality Systems](03.6-Content-Quality-Helpfulness-and-Originality-Systems.md)
-- [03.7 — Spam Detection & Demotion Systems](03.7-Spam-Detection-and-Demotion-Systems.md)
-- [03.8 — Freshness & Temporal Ranking](03.8-Freshness-and-Temporal-Ranking.md)
-- [03.9 — Contextual Ranking & Personalization](03.9-Contextual-Ranking-and-Personalization.md)
-- [03.10 — Specialized & Result-Specific Ranking Systems](03.10-Specialized-and-Result-Specific-Ranking-Systems.md)
-- [03.11 — Machine Learning & Neural Ranking Systems](03.11-Machine-Learning-and-Neural-Ranking-Systems.md)
-- [03.12 — Ranking Evaluation & Testing](03.12-Ranking-Evaluation-and-Testing.md)
-- [03.13 — Ranking Updates & System Evolution](03.13-Ranking-Updates-and-System-Evolution.md)
-- [Repository README](../README.md)
+Helpful content is a substantive goal, not a phrase to repeat until it ranks.
+
+### [Chapter 03.7 — Spam Detection & Demotion Systems](03.7-Spam-Detection-and-Demotion-Systems.md)
+
+**What happens when content or signals try to manipulate search?**
+
+Understand automated spam detection, SpamBrain, link-signal neutralization, demotions, removals, and manual actions. Explore why different violations and mechanisms have different outcomes.
+
+Not every ranking loss is a penalty. Not every ignored signal is visible.
+
+### [Chapter 03.8 — Freshness & Temporal Ranking](03.8-Freshness-and-Temporal-Ranking.md)
+
+**When does newer information deserve greater prominence?**
+
+Explore query-dependent freshness, temporal relevance, Query Deserves Freshness (QDF), and the distinction between meaningful content changes and cosmetic date updates.
+
+The newest answer is not always the best answer.
+
+### [Chapter 03.9 — Contextual Ranking & Personalization](03.9-Contextual-Ranking-and-Personalization.md)
+
+**Why can the same query produce different results?**
+
+Understand how location, language, device, time, and other request context can affect result evaluation. Distinguish contextual ranking from individual personalization and ordinary search-result variability.
+
+Different results do not automatically mean everyone has a personalized algorithm.
+
+### [Chapter 03.10 — Specialized & Result-Specific Ranking Systems](03.10-Specialized-and-Result-Specific-Ranking-Systems.md)
+
+**Does every kind of search use the same ranking approach?**
+
+Explore ranking mechanisms for local results, editorial reviews, and news, alongside result-set diversity and deduplication. Understand why specialized contexts require more precise explanations than a universal ranking checklist.
+
+A local result, a news story, and a general webpage do not necessarily face identical evaluation conditions.
+
+### [Chapter 03.11 — Machine Learning & Neural Ranking Systems](03.11-Machine-Learning-and-Neural-Ranking-Systems.md)
+
+**What role do machine-learning models play in ranking?**
+
+Understand learned and neural approaches to language interpretation, semantic matching, and relevance estimation. Explore documented systems such as RankBrain, neural matching, BERT, and passage ranking without confusing ranking with neural candidate retrieval.
+
+Calling every search capability “AI” explains remarkably little.
+
+### [Chapter 03.12 — Ranking Evaluation & Testing](03.12-Ranking-Evaluation-and-Testing.md)
+
+**How do search engines know whether a ranking change is better?**
+
+Explore offline evaluation, human relevance judgments, controlled live experiments, behavioral evidence, and quality guardrails. Understand why improving one measure does not guarantee better search experiences.
+
+A convincing metric is not the same as a convincing result.
+
+### [Chapter 03.13 — Ranking Updates & System Evolution](03.13-Ranking-Updates-and-System-Evolution.md)
+
+**How do ranking systems change over time?**
+
+Understand core updates, spam updates, system integration and retirement, rollout timelines, and how to interpret observed changes without assigning causes that the evidence cannot establish.
+
+Ranking volatility is an observation, not a diagnosis.
+
+## How Ranking Systems Connect
+
+Search ranking makes more sense when its mechanisms are understood as connected responsibilities rather than a set of independently adjustable factors.
+
+[Search Engine Fundamentals](../02-Search-Engine-Fundamentals/README.md) explains how searchable information and candidate results become available. Within that broader process, a useful conceptual ranking model looks like this:
+
+**Candidate retrieval → Relevance and signal evaluation → Specialized selection or re-ranking → Result ordering → Result generation and serving**
+
+Relevance helps assess the relationship between a query and candidates. Link evidence, content-quality mechanisms, freshness, context, and spam systems may contribute different forms of evaluation or affect which candidates remain eligible. Specialized systems can apply to particular result types or requests. The precise interactions and execution sequence vary by engine and are not completely disclosed.
+
+Multi-stage ranking concerns how evaluation work can be organized efficiently. Machine learning describes methods used within some ranking responsibilities; it is not necessarily one additional step after all the others.
+
+**Evaluation and testing** assess whether systems perform well and whether changes improve outcomes. **Ranking updates and system evolution** describe how those mechanisms change over time. Neither should be mistaken for a compulsory per-query stage.
+
+This is an explanatory model, not a representation of Google Search's or Bing's proprietary deployment architecture. Google describes ranking through multiple documented systems in its [ranking systems guide](https://developers.google.com/search/docs/appearance/ranking-systems-guide), while Microsoft explains ranking at a high level in [how Bing delivers search results](https://support.microsoft.com/en-us/bing/how-bing-delivers-search-results).
+
+The distinction matters for SEO. A page that cannot be retrieved has a different problem from a relevant page evaluated against stronger candidates. A change in visibility does not, by itself, identify which ranking mechanism was involved.
+
+Start by identifying the responsibility, then examine the evidence available. An explanation is only as good as the assumptions it can defend.
+
+## Beyond Search Engine Algorithms
+
+Knowing how ranking mechanisms work is different from knowing how to implement an SEO strategy—or how to measure whether one worked.
+
+Continue with [Information Retrieval](../04-Information-Retrieval/README.md) for formal retrieval models, representations, and evaluation metrics. Explore [Keyword & Search Intent](../05-Keyword-and-Search-Intent/README.md) to investigate audience queries, and [SERP & Search Features](../06-SERP-and-Search-Features/README.md) to understand how selected results appear to users.
+
+For website-side decisions, use [On-Page SEO](../07-On-Page-SEO/README.md), [Content SEO](../08-Content-SEO/README.md), [Semantic SEO](../09-Semantic-SEO/README.md), [Technical SEO](../10-Technical-SEO/README.md), [Internal Linking](../11-Internal-Linking/README.md), and [Off-Page SEO](../12-Off-Page-SEO/README.md). Those Arcs own implementation and optimization practices; this Arc owns the ranking mechanisms that can inform them.
+
+For specialized applications, see [International & Local SEO](../13-International-and-Local-SEO/README.md). For site-side performance interpretation, see [SEO Analytics](../14-SEO-Analytics/README.md). For broader changes to search products and AI-powered discovery, explore [AI & Search Evolution](../16-AI-and-Search-Evolution/README.md).
+
+Search engines will keep changing. A reliable understanding of ranking comes from examining documented mechanisms, distinguishing evidence from inference, and accepting the limits of what is public.
+
+**Understand the mechanisms. Question the ranking myths. Follow the evidence.**
