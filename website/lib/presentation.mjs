@@ -101,10 +101,10 @@ export function presentContent(r,$,groups){
    li.append('<div class="arc-preview" id="'+previewId+'" data-generated-arc-preview="1">'+esc(summary)+'</div>');
   });
   arcNav.children('ul').before('<p class="arc-touch-hint" data-generated-arc-preview="1">Tap an Arc to preview it; tap again to open.</p>');
- }else if(r.id==='domain:01'){
-  // Opt in only the reviewed Arc; preserve the legacy discovery contract elsewhere.
+ }else if(r.id==='domain:01'||r.id==='domain:02'){
+  // Use the same authored Chapter navigation contract for reviewed Arcs 01 and 02.
   if(body('[id="knowledge-discovery"]').length)throw Error('Generated discovery ID conflicts with authored content: '+r.id);
-  const heading=body.root().children('h2#knowledge-architecture'),endHeading=body.root().children('h2#how-the-fundamentals-connect');
+  const heading=body.root().children('h2#knowledge-architecture'),endHeading=body.root().children(r.id==='domain:01'?'h2#how-the-fundamentals-connect':'h2#how-search-engine-components-connect');
   if(heading.length!==1||endHeading.length!==1)throw Error('Authored Chapter section missing: '+r.id);
   const section=heading.nextUntil(endHeading).filter((_,e)=>!body(e).is('[data-legacy-anchor]'));
   const children=topics(r),chapterHeadings=section.filter('h3');
