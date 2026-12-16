@@ -40,6 +40,24 @@ if(r.id==='domain:01'){
   heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
  }
 }
+// Retain inbound Arc 02 fragments while consolidating redundant sections.
+if(r.id==='domain:02'){
+ const connections=$('h2[id="how-search-engine-components-connect"]');
+ const preparation=$('p').filter((_,e)=>$(e).text().trim()==='Content preparation');
+ const query=$('p').filter((_,e)=>$(e).text().trim()==='Query-time processing');
+ const sources=$('p').filter((_,e)=>$(e).text().startsWith('Google describes Search using three broad stages:'));
+ const aliases=[
+  ['the-two-sides-of-a-search-engine',connections],
+  ['why-search-engine-fundamentals-matter-for-seo',connections],
+  ['content-preparation',preparation],
+  ['query-time-processing',query],
+  ['references',sources]
+ ];
+ for(const [alias,target] of aliases){
+  if(target.length!==1||$('[id="'+alias+'"]').length)throw Error('Arc 02 compatibility anchor mismatch: '+alias);
+  target.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
 if(r.id==='topic:01.1'){
  const aliases={"2-what-is-the-goal-of-seo":"2-what-is-the-purpose-of-seo","3-how-does-seo-work-in-the-search-ecosystem":"3-how-does-seo-work","4-seo-and-organic-search":"5-seo-vs-paid-search","5-what-does-seo-include":"6-what-does-seo-include","seo-and-generative-ai-search":"7-is-seo-still-relevant-in-ai-powered-search","6-what-seo-is-not":"8-common-seo-misconceptions","seo-is-not-a-ranking-guarantee":"seo-guarantees-rankings","seo-is-not-just-keyword-placement":"seo-is-just-keywords-and-backlinks","seo-is-not-buying-organic-rankings":"5-seo-vs-paid-search","seo-is-not-unlimited-manipulation":"seo-is-manipulating-search-engines","seo-is-not-a-one-time-task":"seo-is-a-one-time-task","7-mental-model-seo-as-a-connection":"9-a-practical-mental-model-for-seo","related-topics":"related-chapters"};
  for(const [alias,target] of Object.entries(aliases)){
