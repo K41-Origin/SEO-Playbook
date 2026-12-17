@@ -1,7 +1,7 @@
 import {load} from 'cheerio';
 import {rows,base,esc,url,link} from './inventory.mjs';
 import {loadMetadata} from './metadata.mjs';
-const authoredChapterEnds=new Map([['domain:01','how-the-fundamentals-connect'],['domain:02','how-search-engine-components-connect'],['domain:03','how-ranking-systems-connect']]);
+const authoredChapterEnds=new Map([['domain:01','how-the-fundamentals-connect'],['domain:02','how-search-engine-components-connect'],['domain:03','how-ranking-systems-connect'],['domain:04','how-information-retrieval-methods-connect']]);
 const sort=(a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true});
 const domains=()=>rows.filter(r=>r.type==='domain').sort(sort);
 export const topics=domain=>rows.filter(r=>r.type==='topic'&&r.parent===domain.route).sort(sort);
@@ -103,7 +103,7 @@ export function presentContent(r,$,groups){
   });
   arcNav.children('ul').before('<p class="arc-touch-hint" data-generated-arc-preview="1">Tap an Arc to preview it; tap again to open.</p>');
  }else if(authoredChapterEnds.has(r.id)){
-  // Use the same authored Chapter navigation contract for reviewed Arcs 01–03.
+  // Use the same authored Chapter navigation contract for reviewed Arcs 01–04.
   if(body('[id="knowledge-discovery"]').length)throw Error('Generated discovery ID conflicts with authored content: '+r.id);
   const heading=body.root().children('h2#knowledge-architecture'),endHeading=body.root().children('h2#'+authoredChapterEnds.get(r.id));
   if(heading.length!==1||endHeading.length!==1)throw Error('Authored Chapter section missing: '+r.id);
