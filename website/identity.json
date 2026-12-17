@@ -20,6 +20,20 @@
     "topic:02.9": "02.9 — Search Result Generation & Serving",
     "topic:02.10": "02.10 — Search Engine Infrastructure",
     "topic:02.11": "02.11 — Search Engine Types & Models",
-    "topic:02.12": "02.12 — Search Engine Limitations"
+    "topic:02.12": "02.12 — Search Engine Limitations",
+    "domain:03": "Arc 03 — Search Engine Algorithms",
+    "topic:03.1": "03.1 — Introduction to Search Ranking Systems",
+    "topic:03.2": "03.2 — Ranking Architecture & Multi-Stage Ranking",
+    "topic:03.3": "03.3 — Ranking Signals & Signal Interaction",
+    "topic:03.4": "03.4 — Relevance & Query-Document Matching",
+    "topic:03.5": "03.5 — Link Analysis & PageRank",
+    "topic:03.6": "03.6 — Content Quality, Helpfulness & Originality Systems",
+    "topic:03.7": "03.7 — Spam Detection & Demotion Systems",
+    "topic:03.8": "03.8 — Freshness & Temporal Ranking",
+    "topic:03.9": "03.9 — Contextual Ranking & Personalization",
+    "topic:03.10": "03.10 — Specialized & Result-Specific Ranking Systems",
+    "topic:03.11": "03.11 — Machine Learning & Neural Ranking Systems",
+    "topic:03.12": "03.12 — Ranking Evaluation & Testing",
+    "topic:03.13": "03.13 — Ranking Updates & System Evolution"
   }
 }
