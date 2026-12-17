@@ -136,56 +136,56 @@
     "description": "Understand core updates, spam updates, ranking system evolution, and rollout timelines—and why ranking volatility alone does not establish causation."
   },
   "domain:04": {
-    "title": "Information Retrieval | SEO-Playbook",
-    "description": "Study information retrieval theory, document representation, classical and neural retrieval models, and formal relevance evaluation."
+    "title": "Information Retrieval: How Information Is Found | k41",
+    "description": "Explore information retrieval (IR), from document representation and indexing to classical retrieval models, neural search, hybrid retrieval, and evaluation."
   },
   "topic:04.1": {
-    "title": "Introduction to Information Retrieval | SEO-Playbook",
-    "description": "Understand information needs, queries, documents, relevance, and the distinction between retrieval and ranking."
+    "title": "What Is Information Retrieval? Beyond Keyword Matching | k41",
+    "description": "Learn what information retrieval (IR) is, how information needs, queries, documents, and relevance connect, and why retrieval goes beyond keyword matching."
   },
   "topic:04.2": {
-    "title": "Information Representation & Document Modeling | SEO-Playbook",
-    "description": "Explore document and passage representations, fields, metadata, and retrievable information units."
+    "title": "Document Modeling in Information Retrieval | k41",
+    "description": "Understand how information retrieval systems represent documents, passages, metadata, fields, and structures as searchable units for different retrieval tasks."
   },
   "topic:04.3": {
-    "title": "Text Processing & Term Representation | SEO-Playbook",
-    "description": "Learn how tokenization, normalization, and term selection prepare text for retrieval."
+    "title": "Text Processing in Information Retrieval: From Text to Terms | k41",
+    "description": "Explore tokenization, text normalization, stop words, stemming, lemmatization, and term representation in information retrieval systems."
   },
   "topic:04.4": {
-    "title": "Information Retrieval Indexing & Data Structures | SEO-Playbook",
-    "description": "Understand inverted indexes, dictionaries, postings, positional data, construction, and compression."
+    "title": "Information Retrieval Indexing: Inverted Indexes & Data Structures | k41",
+    "description": "Learn how inverted indexes, term dictionaries, postings lists, positional indexes, and index construction support efficient information retrieval."
   },
   "topic:04.5": {
-    "title": "Boolean Retrieval Model | SEO-Playbook",
-    "description": "Explore Boolean query evaluation, postings operations, exact matching, and set-based retrieval limitations."
+    "title": "Boolean Retrieval Model: How Exact Matching Works | k41",
+    "description": "Understand the Boolean retrieval model, AND, OR, and NOT operators, postings-list operations, exact matching, and the limitations of unranked retrieval."
   },
   "topic:04.6": {
-    "title": "Vector Space Model & Term Weighting | SEO-Playbook",
-    "description": "Learn vector-space representations, TF-IDF weighting, similarity functions, and ranked retrieval."
+    "title": "Vector Space Model: TF-IDF and Cosine Similarity | k41",
+    "description": "Explore the vector space model in information retrieval, including TF-IDF, term weighting, document vectors, cosine similarity, and ranked retrieval."
   },
   "topic:04.7": {
-    "title": "Probabilistic Information Retrieval Models | SEO-Playbook",
-    "description": "Understand probabilistic relevance estimation, the Binary Independence Model, and BM25."
+    "title": "Probabilistic Information Retrieval: From BIM to BM25 | k41",
+    "description": "Understand probabilistic retrieval models, the Probability Ranking Principle, Binary Independence Model, BM25 scoring, and their assumptions and limitations."
   },
   "topic:04.8": {
-    "title": "Relevance Feedback & Query Expansion | SEO-Playbook",
-    "description": "Explore relevance feedback, Rocchio, pseudo-relevance feedback, and query expansion methods."
+    "title": "Relevance Feedback & Query Expansion in IR | k41",
+    "description": "Learn how relevance feedback, the Rocchio algorithm, pseudo-relevance feedback, and query expansion refine retrieval queries—and how query drift occurs."
   },
   "topic:04.9": {
-    "title": "Semantic & Neural Information Retrieval | SEO-Playbook",
-    "description": "Learn semantic matching, embeddings, dense and sparse neural retrieval, and encoder architecture trade-offs."
+    "title": "Semantic & Neural Retrieval: Beyond Lexical Matching | k41",
+    "description": "Explore semantic and neural information retrieval, embeddings, dense and neural sparse retrieval, bi-encoders, ANN search, and neural interaction models."
   },
   "topic:04.10": {
-    "title": "Hybrid & Advanced Retrieval Methods | SEO-Playbook",
-    "description": "Explore hybrid retrieval, candidate merging, reciprocal rank fusion, and multi-stage effectiveness and efficiency trade-offs."
+    "title": "Hybrid Retrieval: Combining Lexical and Semantic Search | k41",
+    "description": "Understand hybrid retrieval, candidate merging, score and rank fusion, reciprocal rank fusion (RRF), multi-stage retrieval, and their efficiency trade-offs."
   },
   "topic:04.11": {
-    "title": "Relevance Assessment & Evaluation Frameworks | SEO-Playbook",
-    "description": "Understand relevance judgments, assessors, test collections, pooling, and evaluation design limitations."
+    "title": "Information Retrieval Evaluation: How Relevance Is Judged | k41",
+    "description": "Learn how relevance judgments, assessors, test collections, qrels, pooling, and evaluation frameworks support credible information retrieval experiments."
   },
   "topic:04.12": {
-    "title": "Information Retrieval Evaluation Metrics | SEO-Playbook",
-    "description": "Learn how precision, recall, MAP, MRR, nDCG, and other IR metrics are defined and interpreted."
+    "title": "Information Retrieval Metrics: Precision, Recall, MAP & nDCG | k41",
+    "description": "Learn how to calculate and interpret information retrieval metrics, including precision, recall, F1, MAP, MRR, and nDCG, with worked examples and limitations."
   },
   "domain:05": {
     "title": "Keyword & Search Intent | SEO-Playbook",
