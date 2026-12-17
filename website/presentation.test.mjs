@@ -55,7 +55,7 @@ test('public groups cover actual domain inventory exactly, ambiguous mappings fa
 });
 test('all three page roles preserve actual rendered authored nodes, anchors and metadata',async()=>{
  const {metadata}=loadMetadata(rows),groups=new Map([[domain.id,groupTopics(await renderContent(domain),children)]]);
- for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='domain:02'),rows.find(t=>t.id==='domain:03'),rows.find(t=>t.id==='topic:01.1'),rows.find(t=>t.id==='topic:01.2'),rows.find(t=>t.id==='topic:01.3'),domain,children.find(t=>t.id==='topic:07.5')]){
+ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='domain:02'),rows.find(t=>t.id==='domain:03'),rows.find(t=>t.id==='domain:04'),rows.find(t=>t.id==='topic:01.1'),rows.find(t=>t.id==='topic:01.2'),rows.find(t=>t.id==='topic:01.3'),domain,children.find(t=>t.id==='topic:07.5')]){
   const content=await renderContent(r),original=content.html(),$=load(page(r,content,metadata[r.id].description,metadata[r.id].title,groups));
   assert.deepEqual(observePageElements($,r,metadata[r.id]).failures,[]);
   assert.equal($('main h1').text(),r.h1??r.title);assert.equal($('main').length,1);
@@ -86,12 +86,12 @@ test('all three page roles preserve actual rendered authored nodes, anchors and 
     assert.equal($('#'+a.attr('aria-describedby')).text(),metadata[arc.id].description);
    }
   }
-  if(['domain:01','domain:02','domain:03'].includes(r.id)){
-   const isArc01=r.id==='domain:01',isArc02=r.id==='domain:02',count=isArc01?5:isArc02?12:13;
+  if(['domain:01','domain:02','domain:03','domain:04'].includes(r.id)){
+   const isArc01=r.id==='domain:01',isArc02=r.id==='domain:02',isArc04=r.id==='domain:04',count=isArc01?5:r.id==='domain:03'?13:12;
    assert.equal($('main h1').text(),metadata[r.id].title);
-   assert.equal(r.title,isArc01?'Arc 01 — SEO Fundamentals':isArc02?'Arc 02 — Search Engine Fundamentals':'Arc 03 — Search Engine Algorithms');
+   assert.equal(r.title,isArc01?'Arc 01 — SEO Fundamentals':isArc02?'Arc 02 — Search Engine Fundamentals':isArc04?'Arc 04 — Information Retrieval':'Arc 03 — Search Engine Algorithms');
    assert.equal($('nav.breadcrumbs [aria-current=page]').text(),r.title);
-   assert.equal($('head title').text(),isArc01?'SEO Fundamentals: Understand Before You Optimize | k41':isArc02?'Search Engine Fundamentals: How Search Works | k41':'Search Engine Algorithms: How Search Ranking Works | k41');
+   assert.equal($('head title').text(),isArc01?'SEO Fundamentals: Understand Before You Optimize | k41':isArc02?'Search Engine Fundamentals: How Search Works | k41':isArc04?'Information Retrieval: How Information Is Found | k41':'Search Engine Algorithms: How Search Ranking Works | k41');
    assert.equal(authored.length,1);
    assert.equal($('[data-generated-navigation="1"]').length,0);
    assert.equal(authored.attr('id'),'knowledge-discovery');
@@ -106,6 +106,10 @@ test('all three page roles preserve actual rendered authored nodes, anchors and 
     assert.equal($('.knowledge-content h2#references').length,0);
     assert.equal($('.knowledge-content h2').map((_,e)=>$(e).text()).get().join('|'),'How Do Search Engines Work?|Knowledge Architecture|How Search Engine Components Connect|Beyond Search Engine Fundamentals');
     for(const id of ['the-two-sides-of-a-search-engine','why-search-engine-fundamentals-matter-for-seo','content-preparation','query-time-processing','references'])assert.equal($('[id="'+id+'"][data-legacy-anchor="1"]').length,1);
+   }else if(isArc04){
+    assert.equal($('.knowledge-content h2').map((_,e)=>$(e).text()).get().join('|'),'What Is Information Retrieval?|Knowledge Architecture|How Information Retrieval Methods Connect|Beyond Information Retrieval');
+    for(const card of authored.find('.chapter-card').toArray())assert.equal($(card).children('h3').length,1);
+    for(const id of ['domain-purpose','scope','knowledge-structure','information-retrieval-conceptual-model','canonical-ownership-cross-domain-integration'])assert.equal($('[id="'+id+'"]').length,1);
    }else{
     assert.equal($('.knowledge-content h2').map((_,e)=>$(e).text()).get().join('|'),'How Do Search Engines Rank Results?|Knowledge Architecture|How Ranking Systems Connect|Beyond Search Engine Algorithms');
     for(const card of authored.find('.chapter-card').toArray())assert.equal($(card).children('h3').length,1);
@@ -144,7 +148,7 @@ test('generated discovery ID collision fails closed',()=>{
 });
 
 test('reviewed Arc Chapter discovery fails closed for missing or reordered inventory',async()=>{
- for(const id of ['domain:01','domain:02','domain:03']){
+ for(const id of ['domain:01','domain:02','domain:03','domain:04']){
   const r=rows.find(t=>t.id===id),$=await renderContent(r);
   $('h3 a').first().attr('href',url(topics(r)[1]));
   assert.throws(()=>presentContent(r,$,new Map()),/inventory mismatch/);
