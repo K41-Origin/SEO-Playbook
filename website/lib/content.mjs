@@ -58,6 +58,15 @@ if(r.id==='domain:02'){
   target.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
  }
 }
+// Preserve Arc 04 legacy fragments; raw Markdown HTML is not rendered by remark-rehype.
+if(r.id==='domain:04'){
+ const aliases={'domain-purpose':'what-is-information-retrieval','scope':'what-is-information-retrieval','knowledge-structure':'knowledge-architecture','information-retrieval-conceptual-model':'how-information-retrieval-methods-connect','canonical-ownership-cross-domain-integration':'beyond-information-retrieval'};
+ for(const [alias,target] of Object.entries(aliases)){
+  const heading=$('h2[id="'+target+'"]');
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Arc 04 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
 if(r.id==='topic:01.1'){
  const aliases={"2-what-is-the-goal-of-seo":"2-what-is-the-purpose-of-seo","3-how-does-seo-work-in-the-search-ecosystem":"3-how-does-seo-work","4-seo-and-organic-search":"5-seo-vs-paid-search","5-what-does-seo-include":"6-what-does-seo-include","seo-and-generative-ai-search":"7-is-seo-still-relevant-in-ai-powered-search","6-what-seo-is-not":"8-common-seo-misconceptions","seo-is-not-a-ranking-guarantee":"seo-guarantees-rankings","seo-is-not-just-keyword-placement":"seo-is-just-keywords-and-backlinks","seo-is-not-buying-organic-rankings":"5-seo-vs-paid-search","seo-is-not-unlimited-manipulation":"seo-is-manipulating-search-engines","seo-is-not-a-one-time-task":"seo-is-a-one-time-task","7-mental-model-seo-as-a-connection":"9-a-practical-mental-model-for-seo","related-topics":"related-chapters"};
  for(const [alias,target] of Object.entries(aliases)){
