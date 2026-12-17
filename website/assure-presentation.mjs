@@ -36,7 +36,7 @@ const root=path.resolve('dist'),server=http.createServer((req,res)=>{
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
 fs.mkdirSync('evidence/presentation',{recursive:true});
-const selected=[rows[0],rows.find(r=>r.id==='domain:01'),rows.find(r=>r.id==='domain:02'),rows.find(r=>r.id==='domain:03'),rows.find(r=>r.id==='domain:07'),rows.find(r=>r.id==='topic:07.5'),rows.find(r=>r.route.includes('evaluation-metrics')),rows.find(r=>r.route.includes('seo-metrics-kpis'))].filter(Boolean);
+const selected=[rows[0],rows.find(r=>r.id==='domain:01'),rows.find(r=>r.id==='domain:02'),rows.find(r=>r.id==='domain:03'),rows.find(r=>r.id==='domain:04'),rows.find(r=>r.id==='domain:07'),rows.find(r=>r.id==='topic:07.5'),rows.find(r=>r.route.includes('evaluation-metrics')),rows.find(r=>r.route.includes('seo-metrics-kpis'))].filter(Boolean);
 let browser;
 try{
  browser=await chromium.launch();
@@ -57,7 +57,7 @@ try{
   await p.setViewportSize({width:390,height:844});await p.goto(origin+url(r));
   await p.keyboard.press('Tab');if(!await p.locator('.skip').evaluate(e=>e===document.activeElement))add(r.id,'skip-focus',390);
   await p.keyboard.press('Enter');if(!await p.locator('main').evaluate(e=>e===document.activeElement))add(r.id,'skip-activation',390);
-  if(['domain:01','domain:02','domain:03'].includes(r.id)){
+  if(['domain:01','domain:02','domain:03','domain:04'].includes(r.id)){
    const cards=p.locator('.chapter-card');if(await cards.count()!==topics(r).length)add(r.id,'chapter-card-count',390);
    for(const card of await cards.all())if(!await card.locator('p').first().isVisible())add(r.id,'chapter-description-hidden',390);
   }
@@ -80,7 +80,7 @@ try{
   }
   await context.close();
   const nojs=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false}),n=await nojs.newPage();await n.goto(origin+url(r));if(!(await n.locator('.knowledge-content').textContent())?.trim())add(r.id,'nojs-content',390);
-  if(['domain:01','domain:02','domain:03'].includes(r.id)){const cards=n.locator('.chapter-card');if(await cards.count()!==topics(r).length||!await cards.first().locator('p').first().isVisible())add(r.id,'nojs-chapter-discovery',390)}
+  if(['domain:01','domain:02','domain:03','domain:04'].includes(r.id)){const cards=n.locator('.chapter-card');if(await cards.count()!==topics(r).length||!await cards.first().locator('p').first().isVisible())add(r.id,'nojs-chapter-discovery',390)}
   if(r.type==='topic'){const d=n.locator('.domain-sidebar details');await d.locator('summary').click();if(!await d.evaluate(e=>e.open)||!await d.locator('a').first().isVisible())add(r.id,'nojs-navigation',390)}
   await nojs.close();
  }
