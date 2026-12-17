@@ -34,6 +34,19 @@
     "topic:03.10": "03.10 — Specialized & Result-Specific Ranking Systems",
     "topic:03.11": "03.11 — Machine Learning & Neural Ranking Systems",
     "topic:03.12": "03.12 — Ranking Evaluation & Testing",
-    "topic:03.13": "03.13 — Ranking Updates & System Evolution"
+    "topic:03.13": "03.13 — Ranking Updates & System Evolution",
+    "domain:04": "Arc 04 — Information Retrieval",
+    "topic:04.1": "04.1 — Introduction to Information Retrieval",
+    "topic:04.2": "04.2 — Information Representation & Document Modeling",
+    "topic:04.3": "04.3 — Text Processing & Term Representation",
+    "topic:04.4": "04.4 — Information Retrieval Indexing & Data Structures",
+    "topic:04.5": "04.5 — Boolean Retrieval Model",
+    "topic:04.6": "04.6 — Vector Space Model & Term Weighting",
+    "topic:04.7": "04.7 — Probabilistic Information Retrieval Models",
+    "topic:04.8": "04.8 — Relevance Feedback & Query Expansion",
+    "topic:04.9": "04.9 — Semantic & Neural Information Retrieval",
+    "topic:04.10": "04.10 — Hybrid & Advanced Retrieval Methods",
+    "topic:04.11": "04.11 — Relevance Assessment & Evaluation Frameworks",
+    "topic:04.12": "04.12 — Information Retrieval Evaluation Metrics"
   }
 }
