@@ -77,6 +77,15 @@ if(r.id==='domain:05'){
  }
 }
 
+// Preserve Chapter 05.7 historic closing-section fragment IDs after SP-026 rewrite.
+if(r.id==='topic:05.7'){
+ const aliases={'key-takeaways':'summary','related-topics':'related-chapters'};
+ for(const [alias,target] of Object.entries(aliases)){
+  const heading=$('h2[id="'+target+'"]');
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 05.7 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
 // Preserve original Chapter 05.3 H2/H3 fragments after SP-026 editorial restructuring.
 // Preserve pre-SP-026 Chapter 05.4 H2/H3 fragment URLs after editorial restructuring.
 if(r.id==='topic:05.4'){
