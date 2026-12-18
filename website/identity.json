@@ -47,6 +47,16 @@
     "topic:04.9": "04.9 — Semantic & Neural Information Retrieval",
     "topic:04.10": "04.10 — Hybrid & Advanced Retrieval Methods",
     "topic:04.11": "04.11 — Relevance Assessment & Evaluation Frameworks",
-    "topic:04.12": "04.12 — Information Retrieval Evaluation Metrics"
+    "topic:04.12": "04.12 — Information Retrieval Evaluation Metrics",
+    "domain:05": "Arc 05 — Keyword & Search Intent",
+    "topic:05.1": "05.1 — Introduction to Keyword Research",
+    "topic:05.2": "05.2 — Seed Keyword & Audience-Language Discovery",
+    "topic:05.3": "05.3 — Keyword Expansion & Query Variations",
+    "topic:05.4": "05.4 — Keyword Data Sources & Metrics",
+    "topic:05.5": "05.5 — Search Intent Concepts & Taxonomies",
+    "topic:05.6": "05.6 — SERP-Based Intent Analysis & Validation",
+    "topic:05.7": "05.7 — Keyword Clustering & Query Grouping",
+    "topic:05.8": "05.8 — Keyword Opportunity & Prioritization",
+    "topic:05.9": "05.9 — Keyword-to-Page Mapping & Research Deliverables"
   }
 }
