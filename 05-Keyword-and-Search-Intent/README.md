@@ -94,7 +94,7 @@ Keyword research is a connected set of decisions, not a rigid production pipelin
 
 **Discover and expand.** Define the audience, research task, and offering or content context. Gather observed language as seeds; distinguish source evidence from researcher interpretation. Expand those seeds into plausible candidate queries without equating a larger list with better research.
 
-**Interpret data and intent.** The numbers answer different questions. Google Keyword Planner offers keyword ideas and search estimates for advertising research [1]. Google Trends shows sampled, normalized search interest rather than absolute market search volume [2]. Search Console reports search performance for a property, not total market demand [3]. Document source settings and limits, infer intent as a hypothesis, and examine actual results when that interpretation matters.
+**Interpret data and intent.** Explore [keyword data sources and metrics](05.4-Keyword-Data-Sources-and-Metrics.md) to distinguish demand estimates, relative interest, and property-level performance. Document source settings and limits, infer intent as a hypothesis, and examine actual results when that interpretation matters.
 
 **Group and decide.** Compare query tasks and intent evidence before clustering. Prioritize groups according to relevance, value, feasibility, effort, risk, and uncertainty. Map selected groups to appropriate existing or proposed pages and preserve the reasoning behind each decision.
 
@@ -111,9 +111,3 @@ A researcher may inspect result formats for intent clues, but [SERP & Search Fea
 Local and multilingual applications require context from [International & Local SEO](../13-International-and-Local-SEO/README.md). [SEO Analytics](../14-SEO-Analytics/README.md) owns post-publication performance analysis. A keyword-to-page mapping recommendation does not prove traffic, conversions, or rankings.
 
 **Understand the demand. Question the metrics. Target with purpose.**
-
-## References
-
-1. Google Ads Help. [Use Keyword Planner](https://support.google.com/google-ads/answer/7337243). Google. Accessed 2026-12-18.
-2. Google Trends Help. [FAQ about Google Trends data](https://support.google.com/trends/answer/4365533). Google. Accessed 2026-12-18.
-3. Google Search Console Help. [Performance report (Search results): Overview and basic setup](https://support.google.com/webmasters/answer/7576553). Google. Accessed 2026-12-18.
