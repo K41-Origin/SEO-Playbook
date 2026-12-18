@@ -5,8 +5,8 @@ const authoredChapterEnds=new Map([['domain:01','how-the-fundamentals-connect'],
 const sort=(a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true});
 const domains=()=>rows.filter(r=>r.type==='domain').sort(sort);
 export const topics=domain=>rows.filter(r=>r.type==='topic'&&r.parent===domain.route).sort(sort);
-export function siteHeader(home=false){
- return '<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-brand" href="'+esc(url(rows[0]))+'" aria-label="k41 — SEO Playbook home">k41</a>'+(home?'<form class="top-search" action="'+esc(base+'/search/')+'" role="search"><input type="search" aria-label="Search knowledge" placeholder="Search knowledge…" required><button type="submit">Search</button></form><time class="local-clock" aria-label="Local time" hidden></time>':'')+'</div></header>';
+export function siteHeader(){
+ return '<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-brand" href="'+esc(url(rows[0]))+'" aria-label="k41 — SEO Playbook home">k41</a>'+'<form class="top-search" action="'+esc(base+'/search/')+'" role="search"><input type="search" aria-label="Search knowledge" placeholder="Search knowledge…" required><button type="submit">Search</button></form><time class="local-clock" aria-label="Local time" hidden></time>'+'</div></header>';
 }
 export const footerPages=[
  {
@@ -14,17 +14,17 @@ export const footerPages=[
   "indexable": true,
   "source": "EDITORIAL-POLICY.md",
   "title": "Editorial Policy",
-  "h1": "SEO-Playbook: Editorial Policy & Research Standards | k41",
-  "documentTitle": "SEO-Playbook: Editorial Policy & Research Standards | k41",
+  "h1": "SEO Playbook: Editorial Policy & Research Standards | k41",
+  "documentTitle": "SEO Playbook: Editorial Policy & Research Standards | k41",
   "description": "Learn how SEO-Playbook by k41 researches, evaluates, writes, and maintains SEO knowledge through evidence-based editorial standards and transparent practices."
  },
  {
   "route": "about/",
   "indexable": true,
   "source": "ABOUT-K41.md",
-  "title": "About k41",
-  "h1": "SEO-Playbook: About k41 — Identity & Philosophy",
-  "documentTitle": "SEO-Playbook: About k41 — Identity & Philosophy",
+  "title": "About",
+  "h1": "SEO Playbook: About k41 — Identity & Philosophy",
+  "documentTitle": "SEO Playbook: About k41 — Identity & Philosophy",
   "description": "Discover k41, an independent digital identity exploring technology, knowledge engineering, and AI, and the philosophy behind the creation of SEO-Playbook."
  },
  {
@@ -32,8 +32,8 @@ export const footerPages=[
   "indexable": true,
   "source": "DISCLAIMER.md",
   "title": "Disclaimer",
-  "h1": "SEO-Playbook: Disclaimer & Limitations of Use | k41",
-  "documentTitle": "SEO-Playbook: Disclaimer & Limitations of Use | k41",
+  "h1": "SEO Playbook: Disclaimer & Limitations of Use | k41",
+  "documentTitle": "SEO Playbook: Disclaimer & Limitations of Use | k41",
   "description": "Understand the scope, limitations, and responsible use of SEO-Playbook by k41, including SEO advice, research findings, data, and search performance claims."
  },
  {
@@ -46,8 +46,8 @@ export const footerPages=[
   "route": "privacy-policy/",
   "source": "PRIVACY-POLICY.md",
   "title": "Privacy Policy",
-  "h1": "SEO-Playbook: Privacy Policy & Cookie Usage | k41",
-  "documentTitle": "SEO-Playbook: Privacy Policy & Cookie Usage | k41",
+  "h1": "SEO Playbook: Privacy Policy & Cookie Usage | k41",
+  "documentTitle": "SEO Playbook: Privacy Policy & Cookie Usage | k41",
   "description": "Learn how SEO-Playbook by k41 uses cookies, Google Tag Manager, and Google Analytics, processes website usage data, and respects your privacy choices."
  }
 ];
@@ -149,7 +149,7 @@ export function presentContent(r,$,groups){
  if(body.html()!==source)throw Error('Presentation altered authored document: '+r.id);
  return '<div class="knowledge-content">'+rendered+'</div>';
 }
-export function utilityBody(content){return siteHeader()+'<div class="utility-frame"><main id="main" tabindex="-1">'+content+'</main></div>'+siteFooter()}
+export function utilityBody(content){return siteHeader()+'<div class="utility-frame"><main id="main" tabindex="-1">'+content+'</main></div>'+siteFooter()+'<script src="'+esc(base+'/assets/presentation.js')+'" defer></script>'}
 
 // Supporting resources remain outside the knowledge inventory.
 export const indexableSupportingPages=(origin)=>footerPages.filter(p=>p.indexable===true).map(p=>({...p,id:'support:'+p.route.slice(0,-1),type:'support',canonical:origin+base+'/'+p.route,sitemap:true}));

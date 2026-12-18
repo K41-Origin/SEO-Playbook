@@ -1,4 +1,4 @@
-# SEO-Playbook: Privacy Policy & Cookie Usage | k41
+# SEO Playbook: Privacy Policy & Cookie Usage | k41
 
 SEO-Playbook by k41 uses optional website measurement to understand how readers discover and navigate its knowledge resources. This policy describes the intended privacy configuration of the website and the choices available to visitors. Provider settings and deployment must be verified before this policy is treated as a final description of live processing.
 
@@ -28,7 +28,7 @@ Google Analytics processes website usage information for measurement and reporti
 
 ## Consent & Privacy Preferences
 
-You may accept or reject optional analytics without losing access to content. Where the consent interface is enabled, Cookie settings allows you to change your choice. Withdrawal stops future custom measurement and requests a denied consent state; existing provider data is not automatically erased. Cookie removal depends on actual cookie scope.
+You may accept or reject optional analytics without losing access to content. Where the consent interface is enabled, use the privacy preferences link on this page to change your choice. Withdrawal stops future custom measurement and requests a denied consent state; existing provider data is not automatically erased. Cookie removal depends on actual cookie scope.
 
 ## Third-Party Services & Data Processing
 

@@ -20,7 +20,7 @@ for(const r of rows){
  if(JSON.stringify([...discovery].sort())!==JSON.stringify([...expected].sort()))add(r.id,'discovery-coverage',discovery);
  if(r.type==='topic'){
   const domain=rows.find(t=>t.type==='domain'&&t.route===r.parent),nav=$('nav.domain-sidebar');
-  const siblingLinks=nav.find('li a').map((_,e)=>$(e).attr('href')).get();
+  const siblingLinks=nav.find('#sidebar-chapters li a').map((_,e)=>$(e).attr('href')).get();
   if(JSON.stringify([...siblingLinks].sort())!==JSON.stringify(topics(domain).map(url).sort())||nav.find('[aria-current=page]').attr('href')!==url(r))add(r.id,'domain-navigation',siblingLinks);
  }
  restoreAuthoredContent($,main);
@@ -48,6 +48,7 @@ try{
    if(geo.overflow||!geo.h1Visible||geo.mainWidth<=0||geo.contentWidth<=0)add(r.id,'viewport-geometry',{width,...geo});
    if(r.type!=='root'&&geo.sidebar!==(width>=960))add(r.id,'responsive-sidebar',{width,...geo});
    if(geo.toc!==null&&geo.toc!==(width>=1200))add(r.id,'responsive-toc',{width,...geo});
+   if(!await p.locator('.top-search').isVisible()||!await p.locator('.local-clock').isVisible())add(r.id,'global-header-visible',width);
    const axe=await new AxeBuilder({page:p}).analyze(),blocking=axe.violations.filter(v=>['critical','serious'].includes(v.impact)).map(v=>v.id);
    if(blocking.length)add(r.id,'accessibility',{width,blocking});
    if([1440,390].includes(width)){
@@ -82,7 +83,7 @@ try{
   await nojs.close();
  }
  for(const route of ['search/',...footerPages.map(p=>p.route),'404.html']){
-  const p=await browser.newPage({viewport:{width:390,height:844}});await p.goto(origin+base+'/'+route);if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))add(route,'utility-overflow',390);await p.screenshot({path:'evidence/presentation/'+route.replace('/','').replace('.html','')+'-390.png',animations:'disabled'});await p.close();
+  const p=await browser.newPage({viewport:{width:390,height:844}});await p.goto(origin+base+'/'+route);if(!await p.locator('.top-search').isVisible()||!await p.locator('.local-clock').isVisible())add(route,'global-header-visible',390);if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))add(route,'utility-overflow',390);await p.screenshot({path:'evidence/presentation/'+route.replace('/','').replace('.html','')+'-390.png',animations:'disabled'});await p.close();
  }
 }finally{await browser?.close();server.close()}
 const report={scope:'generated authored-document fidelity and representative presentation/browser checks; no manual design certification',resources:records.length,preserved:records.filter(r=>r.preserved).length,groupedDomains:[...groupMap].filter(([,g])=>g[0]?.label).map(([id])=>id),screens,records,issues};

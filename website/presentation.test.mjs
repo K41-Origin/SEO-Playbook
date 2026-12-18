@@ -6,7 +6,7 @@ import {renderContent} from './lib/content.mjs';
 import {page} from './lib/template.mjs';
 import {loadMetadata} from './lib/metadata.mjs';
 import {observePageElements} from './lib/page-element-evidence.mjs';
-import {groupTopics,topics,presentContent,restoreAuthoredContent,footerPages} from './lib/presentation.mjs';
+import {groupTopics,topics,presentContent,restoreAuthoredContent,footerPages,utilityBody} from './lib/presentation.mjs';
 const domain=rows.find(r=>r.id==='domain:07'),children=topics(domain);
 test('Arc 02 navigation labels remain stable when Chapter editorial H1s change',async()=>{
  const arc=rows.find(r=>r.id==='domain:02'),chapters=topics(arc);
@@ -66,8 +66,8 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
   assert.equal($('header .site-brand').attr('aria-label'),'k41 — SEO Playbook home');
   assert.equal($('header a').length,1);
   assert.equal($('[data-generated-search-link] a').length,0);
-  assert.equal($('header .top-search').length,r.type==='root'?1:0);
-  assert.equal($('header .local-clock').length,r.type==='root'?1:0);
+  assert.equal($('header .top-search').length,1);
+  assert.equal($('header .local-clock').length,1);
   assert.equal($('nav.domain-sidebar').length,r.type==='root'?0:1);
   if(r.type!=='root')assert.equal($('.sidebar-content .nav-home a').attr('href'),url(rows[0]));
   if(r.type==='topic'){
@@ -179,3 +179,5 @@ test('contextual chapter links outside discovery preserve authored content witho
  duplicate('h3 a[href="'+href+'"]').parent().after('<p><a href="'+href+'">Duplicate discovery link</a></p>');
  assert.throws(()=>presentContent(r,duplicate,new Map()),/inventory mismatch/);
 });
+
+test('utility pages share the global header and footer',()=>{const $=load(utilityBody('<h1>Example</h1>'));assert.equal($('header .top-search').attr('action'),url(rows[0])+'search/');assert.equal($('header .local-clock').length,1);assert.equal($('footer a[href="'+url(rows[0])+'about/"]').text(),'About');assert.equal($('script[src="'+url(rows[0])+'assets/presentation.js"]').length,1);});

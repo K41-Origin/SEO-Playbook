@@ -1,4 +1,4 @@
-# SEO-Playbook: Disclaimer & Limitations of Use | k41
+# SEO Playbook: Disclaimer & Limitations of Use | k41
 
 SEO Playbook by k41 is an educational and research-oriented knowledge base for search engine optimization, search engines, information retrieval, and AI-powered search.
 

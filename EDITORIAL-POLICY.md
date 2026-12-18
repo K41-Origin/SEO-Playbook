@@ -1,4 +1,4 @@
-# SEO-Playbook: Editorial Policy & Research Standards | k41
+# SEO Playbook: Editorial Policy & Research Standards | k41
 
 SEO Playbook by k41 is built around a simple principle: understand how search works before making claims about how to optimize for it.
 

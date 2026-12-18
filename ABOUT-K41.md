@@ -1,4 +1,4 @@
-# SEO-Playbook: About k41 — Identity & Philosophy
+# SEO Playbook: About k41 — Identity & Philosophy
 
 k41 is an independent digital identity representing an individual who explores, engineers, and builds technology-driven systems, knowledge resources, and interconnected digital projects.
 
