@@ -188,44 +188,44 @@
     "description": "Learn how to calculate and interpret information retrieval metrics, including precision, recall, F1, MAP, MRR, and nDCG, with worked examples and limitations."
   },
   "domain:05": {
-    "title": "Keyword & Search Intent | SEO-Playbook",
-    "description": "Explore evidence-led keyword research, audience language, search intent, query grouping, opportunity assessment, and keyword-to-page mapping."
+    "title": "Keyword Research & Search Intent: Beyond Search Volume | k41",
+    "description": "Explore keyword research and search intent, from discovering audience queries and interpreting keyword data to clustering, prioritization, and page mapping."
   },
   "topic:05.1": {
-    "title": "Introduction to Keyword Research | SEO-Playbook",
-    "description": "Understand keyword research objectives, workflows, outputs, and the distinction between queries, topics, and information needs."
+    "title": "What Is Keyword Research? Beyond Keyword Lists | k41",
+    "description": "Learn what keyword research is, why it matters for SEO, and how to connect search queries, audience needs, and research evidence to meaningful decisions."
   },
   "topic:05.2": {
-    "title": "Seed Keyword & Audience-Language Discovery | SEO-Playbook",
-    "description": "Discover seed keywords using audience needs, customer language, and first-party evidence while preserving source context."
+    "title": "Seed Keywords: Discover How Your Audience Searches | k41",
+    "description": "Learn how to find seed keywords using audience language, customer research, first-party data, and real search behavior as evidence for keyword discovery."
   },
   "topic:05.3": {
-    "title": "Keyword Expansion & Query Variations | SEO-Playbook",
-    "description": "Expand seed keywords into meaningful query variants, questions, attributes, and locale-specific formulations."
+    "title": "Keyword Expansion: Finding Meaningful Query Variations | k41",
+    "description": "Expand seed keywords into meaningful search query variations using modifiers, questions, comparisons, and discovery tools without losing context."
   },
   "topic:05.4": {
-    "title": "Keyword Data Sources & Metrics | SEO-Playbook",
-    "description": "Compare keyword data sources and interpret search volume, impressions, CTR, CPC, difficulty, and their limitations."
+    "title": "Keyword Metrics: Search Volume, Difficulty & CPC | k41",
+    "description": "Understand search volume, keyword difficulty, CPC, and other keyword metrics using Google Keyword Planner, Search Console, Trends, and third-party data."
   },
   "topic:05.5": {
-    "title": "Search Intent Concepts & Taxonomies | SEO-Playbook",
-    "description": "Understand search intent taxonomies, mixed and ambiguous intent, and confidence-based classification."
+    "title": "What Is Search Intent? Beyond the Four Types | k41",
+    "description": "Understand informational, navigational, transactional, and commercial search intent, including mixed intent, ambiguity, and the limits of classification."
   },
   "topic:05.6": {
-    "title": "SERP-Based Intent Analysis & Validation | SEO-Playbook",
-    "description": "Learn to validate search intent hypotheses through SERP observation, result types, page formats, and context."
+    "title": "SERP Analysis: How to Validate Search Intent | k41",
+    "description": "Learn how to analyze SERPs, result types, page formats, and search context to validate search intent hypotheses without treating rankings as absolute truth."
   },
   "topic:05.7": {
-    "title": "Keyword Clustering & Query Grouping | SEO-Playbook",
-    "description": "Explore query grouping using intent, SERP overlap, lexical similarity, and meaningful cluster boundaries."
+    "title": "Keyword Clustering: Group Queries, Not Just Words | k41",
+    "description": "Learn how to group keywords using search intent, SERP overlap, semantic similarity, and shared user tasks, and when to merge or split keyword clusters."
   },
   "topic:05.8": {
-    "title": "Keyword Opportunity & Prioritization | SEO-Playbook",
-    "description": "Assess keyword opportunities using strategic relevance, demand evidence, feasibility, effort, and uncertainty."
+    "title": "Keyword Prioritization: What Is Actually Worth Targeting? | k41",
+    "description": "Evaluate keyword opportunities using search demand, audience relevance, business value, competition, feasibility, effort, and uncertainty—not volume alone."
   },
   "topic:05.9": {
-    "title": "Keyword-to-Page Mapping & Research Deliverables | SEO-Playbook",
-    "description": "Map query clusters to suitable pages, resolve mapping conflicts, and prepare evidence-backed research deliverables."
+    "title": "Keyword Mapping: Match Search Intent to the Right Page | k41",
+    "description": "Learn how to map keyword clusters to existing or new pages, investigate keyword cannibalization, resolve mapping conflicts, and prepare research deliverables."
   },
   "domain:06": {
     "title": "SERP & Search Features | SEO-Playbook",
