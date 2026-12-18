@@ -3,6 +3,8 @@
  const media=matchMedia(d.dataset.desktopOpen==='toc'?'(min-width: 1200px)':'(min-width: 960px)');
  const update=()=>{d.open=media.matches};update();media.addEventListener('change',update);
  }
+ const toggle=document.querySelector('[data-sidebar-toggle]');
+ if(toggle){const chapters=document.getElementById('sidebar-chapters'),arcs=document.getElementById('sidebar-arcs'),summary=toggle.closest('details').querySelector('summary');toggle.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;event.preventDefault();const show=arcs.hidden;arcs.hidden=!show;chapters.hidden=show;toggle.textContent=show?'Browse this arc':'All arcs';toggle.setAttribute('aria-expanded',String(show));summary.textContent=show?'Browse arcs':'Browse this arc'})}
  const search=document.querySelector('.top-search');
  if(search)search.addEventListener('submit',event=>{event.preventDefault();const query=search.querySelector('input').value.trim();if(query)location.assign(search.action+'#q='+encodeURIComponent(query))});
  const clock=document.querySelector('.local-clock');

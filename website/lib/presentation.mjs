@@ -70,7 +70,10 @@ export function sideNavigation(r,groups){
  if(r.type==='root')return '';
  const parent=r.type==='topic'?rows.find(t=>t.type==='domain'&&t.route===r.parent):r;
  const label=r.type==='topic'?'Browse this arc':'Browse arcs';
- const body=r.type==='topic'?'<p class="nav-back"><a href="'+esc(url(rows[0])+'#knowledge-discovery')+'">All arcs</a></p><p class="nav-parent">'+link(parent)+'</p>'+groupList(groups.get(parent.id)||[{label:null,items:topics(parent)}],r):groupList([{label:null,items:domains()}],r);
+ const home='<p class="nav-home"><a href="'+esc(url(rows[0]))+'">Homepage</a></p>';
+ const arcs=groupList([{label:null,items:domains()}],r.type==='topic'?parent:r);
+ const chapters=r.type==='topic'?'<p class="nav-parent">'+link(parent)+'</p>'+groupList(groups.get(parent.id)||[{label:null,items:topics(parent)}],r):'';
+ const body=r.type==='topic'?home+'<p class="nav-back"><a href="'+esc(url(rows[0])+'#knowledge-discovery')+'" data-sidebar-toggle aria-controls="sidebar-chapters sidebar-arcs" aria-expanded="false">All arcs</a></p><div id="sidebar-chapters">'+chapters+'</div><div id="sidebar-arcs" hidden>'+arcs.replace(/ aria-current="page"/g,'')+'</div>':home+arcs;
  return '<nav class="domain-sidebar" aria-label="Arc navigation"><details data-desktop-open="domain"><summary>'+label+'</summary><div class="sidebar-content">'+body+'</div></details></nav>';
 }
 // Remove only generated card decoration and navigation wrappers for authored-fidelity checks.

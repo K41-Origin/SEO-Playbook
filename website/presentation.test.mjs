@@ -69,7 +69,13 @@ test('all three page roles preserve actual rendered authored nodes, anchors and 
   assert.equal($('header .top-search').length,r.type==='root'?1:0);
   assert.equal($('header .local-clock').length,r.type==='root'?1:0);
   assert.equal($('nav.domain-sidebar').length,r.type==='root'?0:1);
-  if(r.type==='topic')assert.equal($('nav.domain-sidebar a[aria-current=page]').attr('href'),url(r));
+  if(r.type!=='root')assert.equal($('.sidebar-content .nav-home a').attr('href'),url(rows[0]));
+  if(r.type==='topic'){
+   assert.equal($('nav.domain-sidebar a[aria-current=page]').attr('href'),url(r));
+   assert.equal($('[data-sidebar-toggle]').text(),'All arcs');
+   assert.equal($('#sidebar-arcs[hidden]').length,1);
+   assert.equal($('#sidebar-chapters').length,1);
+  }
   assert.deepEqual($('footer a[href]').map((_,e)=>$(e).text()).get(),footerPages.map(p=>p.title));
   assert.deepEqual($('footer a[href]').map((_,e)=>$(e).attr('href')).get(),footerPages.map(p=>url(rows[0])+p.route));
   const authored=$('.knowledge-content [data-authored-navigation="1"]');
