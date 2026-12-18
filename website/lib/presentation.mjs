@@ -26,9 +26,12 @@ export const footerPages=[
  },
  {
   "route": "disclaimer/",
+  "indexable": true,
   "source": "DISCLAIMER.md",
   "title": "Disclaimer",
-  "description": "The scope and limitations of the information published in SEO Playbook by k41."
+  "h1": "SEO-Playbook: Disclaimer & Limitations of Use | k41",
+  "documentTitle": "SEO-Playbook: Disclaimer & Limitations of Use | k41",
+  "description": "Understand the scope, limitations, and responsible use of SEO-Playbook by k41, including SEO advice, research findings, data, and search performance claims."
  },
  {
   "route": "faq/",

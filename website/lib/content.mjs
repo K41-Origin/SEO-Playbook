@@ -9,12 +9,12 @@ import slugger from 'rehype-slug';
 import stringify from 'rehype-stringify';
 import {visit} from 'unist-util-visit';
 import {load} from 'cheerio';
-import {map,url} from './inventory.mjs';
+import {map,url,base} from './inventory.mjs';
 const processor=unified().use(parse).use(gfm).use(math).use(rehype).use(katex).use(slugger).use(stringify);
 export async function renderContent(r){
  let fence=null;const source=r.body.split('\n').map(line=>{const m=line.match(/^\s*(\x60{3,}|~{3,})/);if(m){if(!fence)fence=m[1][0];else if(fence===m[1][0])fence=null;return line}return !fence&&/^\s*\\[\[\]]\s*$/.test(line)?'$$':line}).join('\n');
  const tree=processor.parse(source);const h=tree.children.findIndex(n=>n.type==='heading'&&n.depth===1);if(h>=0)tree.children.splice(h,1);
- visit(tree,['link','definition'],n=>{const [d,a]=n.url.split('#');if(!d.endsWith('.md'))return;const t=map.get(path.posix.normalize(path.posix.join(path.posix.dirname(r.f),d)));if(t)n.url=url(t)+(a?'#'+(t.type==='root'&&a==='domain-structure'?'knowledge-architecture':a):'')});
+ visit(tree,['link','definition'],n=>{const [d,a]=n.url.split('#');if(!d.endsWith('.md'))return;const t=map.get(path.posix.normalize(path.posix.join(path.posix.dirname(r.f),d)));if(t)n.url=url(t)+(a?'#'+(t.type==='root'&&a==='domain-structure'?'knowledge-architecture':a):'');else if(r.type==='utility'&&path.posix.normalize(path.posix.join(path.posix.dirname(r.f),d))==='EDITORIAL-POLICY.md')n.url=base+'/editorial-policy/'+(a?'#'+a:'')});
  visit(tree,'listItem',n=>{if(typeof n.checked==='boolean'){const p=n.children.find(x=>x.type==='paragraph');if(p)p.children.unshift({type:'text',value:n.checked?'[Checked] ':'[Unchecked] '});n.checked=null}});
  const $=load(processor.stringify(await processor.run(tree)),null,false);
  $('table').each((i,e)=>{
@@ -325,6 +325,11 @@ if(r.id==='topic:05.5'){
   if(heading.length!==1||$('[id="'+legacy+'"]').length)throw Error('Chapter 05.5 compatibility anchor mismatch: '+legacy);
   heading.before('<span id="'+legacy+'" data-legacy-anchor="1"></span>');
  }
+}
+if(r.f==='DISCLAIMER.md'){
+ const heading=$('h2[id="responsible-use-of-information"]');
+ if(heading.length!==1||$('[id="use-of-information"]').length)throw Error('Disclaimer compatibility anchor mismatch');
+ heading.before('<span id="use-of-information" data-legacy-anchor="1"></span>');
 }
 return $;
 }
