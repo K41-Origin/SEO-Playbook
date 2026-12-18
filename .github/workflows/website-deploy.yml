@@ -63,7 +63,7 @@ jobs:
         run: |
           export RELEASE_BROWSER="$(node --input-type=module -e 'import {chromium} from "playwright";const b=await chromium.launch();console.log(b.version());await b.close()')"
           node lib/release-contract.mjs create
-          tar -cf release-candidate.tar dist inventory.json release-manifest.json source-evidence.json sitemap-evidence.json sitemap-provenance-evidence.json toolchain-evidence.json
+          tar -cf release-candidate.tar dist inventory.json sitemap-inventory.json release-manifest.json source-evidence.json sitemap-evidence.json sitemap-provenance-evidence.json toolchain-evidence.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-candidate
@@ -153,6 +153,7 @@ jobs:
             website/release-manifest.json
             website/source-evidence.json
             website/inventory.json
+            website/sitemap-inventory.json
             website/sitemap-evidence.json
             website/sitemap-provenance-evidence.json
             website/toolchain-evidence.json
@@ -194,7 +195,11 @@ jobs:
           assert site == 'https://k41x0.github.io/SEO-Playbook/'
           manifest = json.loads(Path('release-evidence/release-manifest.json').read_text())
           evidence = json.loads(Path('release-evidence/sitemap-evidence.json').read_text())
-          inventory = json.loads(Path('release-evidence/inventory.json').read_text())
+          sitemap_bytes = Path('release-evidence/sitemap-inventory.json').read_bytes()
+          evidence_bytes = Path('release-evidence/sitemap-evidence.json').read_bytes()
+          assert hashlib.sha256(sitemap_bytes).hexdigest() == manifest['environment']['sitemapInventorySha256']
+          assert hashlib.sha256(evidence_bytes).hexdigest() == manifest['environment']['sitemapEvidenceSha256']
+          inventory = json.loads(sitemap_bytes)
           assert manifest['revision'] == os.environ['GITHUB_SHA']
           hashes = {f['path']: f['sha256'] for f in manifest['files']}
           transient = {429, 500, 502, 503, 504}
@@ -255,9 +260,12 @@ jobs:
               urls = [n.findtext(ns+'loc') for n in child]
               assert urls and len(urls)==len(set(urls)) and not seen.intersection(urls)
               assert all(u.startswith(site) for u in urls)
+              assert len(urls) == evidence['partitions'][name]['count'], name
               seen.update(urls)
               print(loc, len(urls), flush=True)
-          assert seen == expected and observed_partitions == set(evidence['partitions'])
+          assert seen == expected, {'missing': sorted(expected-seen), 'unexpected': sorted(seen-expected)}
+          assert observed_partitions == set(evidence['partitions']), {'missing_partitions': sorted(set(evidence['partitions'])-observed_partitions), 'unexpected_partitions': sorted(observed_partitions-set(evidence['partitions']))}
+          assert len(seen) == evidence['count']
           print('Live sitemap exact inventory and hashes verified:', len(seen), flush=True)
 
           fetch(site+'__missing_foundation_probe__/', expected_status=404)

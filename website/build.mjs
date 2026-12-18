@@ -62,8 +62,10 @@ const assessments=assess(rows.map(r=>({...r,fingerprint:fingerprints.get(r.id)})
 const byId=new Map(assessments.map(a=>[a.id,a]));
 fs.writeFileSync('sitemap-provenance-evidence.json',JSON.stringify(assessments,null,2));
 const inventory=rows.map(({f,route,parent,title,h1,type,id})=>({f,route,parent,title,...(h1?{h1}:{}),type,id,descriptionRequired:true,documentTitle:metadata[id]?.title||title+' | SEO-Playbook',canonical:origin+base+'/'+route,language:'en',indexable:true,sitemap:true,output:route+'index.html',fingerprint:fingerprints.get(id),...(byId.get(id).status==='certified'?{lastmod:byId.get(id).lastmod}:{})}));
-const docs=plan([...inventory,...supporting],origin+base+'/');for(const [name,xml] of docs)put(name,xml);
-fs.writeFileSync('sitemap-evidence.json',JSON.stringify(verify(docs,[...inventory,...supporting],origin+base+'/'),null,2));
+const sitemapInventory=[...inventory,...supporting].filter(r=>r.indexable===true&&r.sitemap===true).map(({canonical,type,parent,lastmod})=>({canonical,type,parent,indexable:true,sitemap:true,...(lastmod?{lastmod}:{})}));
+fs.writeFileSync('sitemap-inventory.json',JSON.stringify(sitemapInventory,null,2));
+const docs=plan(sitemapInventory,origin+base+'/');for(const [name,xml] of docs)put(name,xml);
+fs.writeFileSync('sitemap-evidence.json',JSON.stringify(verify(docs,sitemapInventory,origin+base+'/'),null,2));
 fs.writeFileSync('inventory.json',JSON.stringify(inventory,null,2));
 const after=sourceDigest();if(before!==after||[...supportingSources].some(([f,body])=>fs.readFileSync(root+'/'+f,'utf8')!==body))throw Error('Source mutation');
 fs.writeFileSync('source-evidence.json',JSON.stringify({before,after,resources:rows.length,metadataPending:[]},null,2));
