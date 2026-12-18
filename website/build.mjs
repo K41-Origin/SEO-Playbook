@@ -5,8 +5,9 @@ import {loadMetadata} from './lib/metadata.mjs';
 import {rows,root,base,origin,esc,url,link,put,sourceDigest} from './lib/inventory.mjs';
 import {renderContent} from './lib/content.mjs';
 import {page} from './lib/template.mjs';
-import {groupTopics,topics,utilityBody,footerPages} from './lib/presentation.mjs';
+import {groupTopics,topics,utilityBody,footerPages,indexableSupportingPages,supportingMetadata,supportingGraph} from './lib/presentation.mjs';
 import {search} from './lib/features.mjs';
+import {socialModel,renderSocialHead} from './lib/social-head.mjs';
 import {renderSocialCards} from './lib/social-card-renderer.mjs';
 const referenceDomains=new Set();
 const production=process.env.O4_PRODUCTION==='1';
@@ -28,14 +29,16 @@ for(const r of rows){
  fingerprints.set(r.id,fingerprint);
  put(r.route+'index.html',html);
 }
-const supportingSources=new Map();
+const supportingSources=new Map(),supporting=indexableSupportingPages(origin);
 for(const p of footerPages){
  const body=fs.readFileSync(root+'/'+p.source,'utf8');supportingSources.set(p.source,body);
  if(!body.startsWith('# '+(p.h1??p.title)+'\n'))throw Error('Supporting page source identity mismatch: '+p.source);
  const content=await renderContent({f:p.source,body,type:'utility',route:p.route});
- put(p.route+'index.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>'+esc(p.documentTitle??(p.title+' | SEO-Playbook'))+'</title><meta name="description" content="'+esc(p.description)+'"><link rel="stylesheet" href="'+base+'/assets/site.css"></head><body class="page-utility">'+utilityBody('<h1>'+esc(p.h1??p.title)+'</h1><div class="knowledge-content">'+content.html()+'</div>')+'</body></html>');
+ const indexed=supporting.find(r=>r.route===p.route);
+ const head=indexed?'<link rel="canonical" href="'+esc(indexed.canonical)+'">'+renderSocialHead(socialModel(indexed,supportingMetadata(indexed),origin,base))+'<script type="application/ld+json">'+JSON.stringify(supportingGraph(indexed,origin)).replace(/</g,'\\u003c')+'</script>':'<meta name="robots" content="noindex">';
+ put(p.route+'index.html','<!doctype html><html lang="en"'+(indexed?' prefix="og: https://ogp.me/ns#"':'')+'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+head+'<title>'+esc(p.documentTitle??(p.title+' | SEO-Playbook'))+'</title><meta name="description" content="'+esc(p.description)+'"><link rel="stylesheet" href="'+base+'/assets/site.css"></head><body class="page-utility">'+utilityBody('<h1>'+esc(p.h1??p.title)+'</h1><div class="knowledge-content">'+content.html()+'</div>')+'</body></html>');
 }
-await renderSocialCards(rows,metadata,origin,base,put);
+await renderSocialCards([...rows,...supporting],{...metadata,...Object.fromEntries(supporting.map(p=>[p.id,supportingMetadata(p)]))},origin,base,put);
 search(records);
 if((production||process.env.O4_CANDIDATE==='1')&&origin==='https://k41x0.github.io'&&base==='/SEO-Playbook'){
  put('assets/measurement-config.json',JSON.stringify({inventory:rows.map(({route,type})=>({route,type})),referenceDomains:[...referenceDomains].sort()}));
@@ -57,8 +60,8 @@ const assessments=assess(rows.map(r=>({...r,fingerprint:fingerprints.get(r.id)})
 const byId=new Map(assessments.map(a=>[a.id,a]));
 fs.writeFileSync('sitemap-provenance-evidence.json',JSON.stringify(assessments,null,2));
 const inventory=rows.map(({f,route,parent,title,h1,type,id})=>({f,route,parent,title,...(h1?{h1}:{}),type,id,descriptionRequired:true,documentTitle:metadata[id]?.title||title+' | SEO-Playbook',canonical:origin+base+'/'+route,language:'en',indexable:true,sitemap:true,output:route+'index.html',fingerprint:fingerprints.get(id),...(byId.get(id).status==='certified'?{lastmod:byId.get(id).lastmod}:{})}));
-const docs=plan(inventory,origin+base+'/');for(const [name,xml] of docs)put(name,xml);
-fs.writeFileSync('sitemap-evidence.json',JSON.stringify(verify(docs,inventory,origin+base+'/'),null,2));
+const docs=plan([...inventory,...supporting],origin+base+'/');for(const [name,xml] of docs)put(name,xml);
+fs.writeFileSync('sitemap-evidence.json',JSON.stringify(verify(docs,[...inventory,...supporting],origin+base+'/'),null,2));
 fs.writeFileSync('inventory.json',JSON.stringify(inventory,null,2));
 const after=sourceDigest();if(before!==after||[...supportingSources].some(([f,body])=>fs.readFileSync(root+'/'+f,'utf8')!==body))throw Error('Source mutation');
 fs.writeFileSync('source-evidence.json',JSON.stringify({before,after,resources:rows.length,metadataPending:[]},null,2));

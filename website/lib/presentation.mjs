@@ -11,6 +11,7 @@ export function siteHeader(){
 export const footerPages=[
  {
   "route": "editorial-policy/",
+  "indexable": true,
   "source": "EDITORIAL-POLICY.md",
   "title": "Editorial Policy",
   "h1": "SEO-Playbook: Editorial Policy & Research Standards | k41",
@@ -140,3 +141,8 @@ export function presentContent(r,$,groups){
  return '<div class="knowledge-content">'+rendered+'</div>';
 }
 export function utilityBody(content){return siteHeader()+'<div class="utility-frame"><main id="main" tabindex="-1">'+content+'</main></div>'+siteFooter()}
+
+// Supporting resources remain outside the knowledge inventory.
+export const indexableSupportingPages=(origin)=>footerPages.filter(p=>p.indexable===true).map(p=>({...p,id:'support:'+p.route.slice(0,-1),type:'support',canonical:origin+base+'/'+p.route,sitemap:true}));
+export const supportingMetadata=p=>({title:p.documentTitle??(p.title+' | SEO-Playbook'),description:p.description});
+export const supportingGraph=(p,origin)=>({'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':origin+base+'/#website',url:origin+base+'/',name:'SEO-Playbook',inLanguage:'en'},{'@type':'WebPage','@id':p.canonical+'#page',url:p.canonical,name:p.h1??p.title,description:p.description,inLanguage:'en',isPartOf:{'@id':origin+base+'/#website'}}]});

@@ -12,7 +12,7 @@ export function document(entries,index=false){
 }
 export function plan(rows,site){
  const groups=new Map();
- for(const r of rows){if(r.indexable!==true||r.sitemap!==true)continue;if(!r.canonical.startsWith(site)||!['root','domain','topic'].includes(r.type))throw Error('Invalid eligibility');const name=r.type==='topic'?'sitemap-'+r.parent.replace(/\/$/,'')+'.xml':'sitemap-core.xml';if(!/^sitemap-[a-z0-9-]+\.xml$/.test(name))throw Error('Invalid partition');if(!groups.has(name))groups.set(name,[]);groups.get(name).push({loc:r.canonical,...(r.lastmod?{lastmod:r.lastmod}:{})});}
+ for(const r of rows){if(r.indexable!==true||r.sitemap!==true)continue;if(!r.canonical.startsWith(site)||!['root','domain','topic','support'].includes(r.type))throw Error('Invalid eligibility');const name=r.type==='topic'?'sitemap-'+r.parent.replace(/\/$/,'')+'.xml':r.type==='support'?'sitemap-supporting.xml':'sitemap-core.xml';if(!/^sitemap-[a-z0-9-]+\.xml$/.test(name))throw Error('Invalid partition');if(!groups.has(name))groups.set(name,[]);groups.get(name).push({loc:r.canonical,...(r.lastmod?{lastmod:r.lastmod}:{})});}
  const docs=new Map([...groups].sort(([a],[b])=>a.localeCompare(b)).map(([n,e])=>[n,document(e)]));
  docs.set('sitemap.xml',document([...docs.keys()].map(n=>({loc:site+n})),true));return docs;
 }

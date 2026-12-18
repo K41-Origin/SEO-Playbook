@@ -3,7 +3,7 @@ export const CARD_WIDTH=1200,CARD_HEIGHT=630;
 const site='SEO-Playbook';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function cardPath(r){
- if(!/^(root|domain:\d{2}|topic:\d{2}\.\d+)$/.test(r.id))throw Error('Invalid public card identity');
+ if(!/^(root|domain:\d{2}|topic:\d{2}\.\d+|support:[a-z0-9-]+)$/.test(r.id))throw Error('Invalid public card identity');
  return 'assets/social/'+r.id.replace(':','-')+'.png';
 }
 export function socialModel(r,metadata,origin,base){

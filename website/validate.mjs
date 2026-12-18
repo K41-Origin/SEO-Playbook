@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import {footerPages} from './lib/presentation.mjs';
+import {footerPages,indexableSupportingPages,supportingMetadata,supportingGraph} from './lib/presentation.mjs';
 import {documentContract,utilityContract,graphEvidence} from './lib/document-contract.mjs';
 import {verify} from './lib/sitemap.mjs';
 import {loadMetadata} from './lib/metadata.mjs';
@@ -20,7 +20,8 @@ const issues=[], checks={}, pages=new Map(), linkRecords=[], elementRecords=[], 
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(path.join(d,x.name)):[path.join(d,x.name)]);
 const files=walk('dist');
 const footerContract=$=>JSON.stringify($('footer a[href]').map((_,e)=>[$(e).attr('href'),$(e).text()]).get())===JSON.stringify(footerPages.map(p=>[base+'/'+p.route,p.title]).flat());
-const allowed=new Set([...rows.map(r=>'dist/'+r.route+'index.html'),'dist/search/index.html',...footerPages.map(p=>'dist/'+p.route+'index.html'),'dist/assets/search.js','dist/assets/presentation.js','dist/assets/search-index.json','dist/assets/search-index.bin',...rows.map(r=>'dist/'+cardPath(r))]);if((process.env.O4_PRODUCTION==='1'||process.env.O4_CANDIDATE==='1')&&origin==='https://k41x0.github.io'&&base==='/SEO-Playbook')for(const name of ['measurement-config.json','measurement-contract.mjs','measurement-browser.mjs','measurement-entry.mjs'])allowed.add('dist/assets/'+name);
+const supporting=indexableSupportingPages(origin);
+const allowed=new Set([...rows.map(r=>'dist/'+r.route+'index.html'),'dist/search/index.html',...footerPages.map(p=>'dist/'+p.route+'index.html'),'dist/assets/search.js','dist/assets/presentation.js','dist/assets/search-index.json','dist/assets/search-index.bin',...[...rows,...supporting].map(r=>'dist/'+cardPath(r))]);if((process.env.O4_PRODUCTION==='1'||process.env.O4_CANDIDATE==='1')&&origin==='https://k41x0.github.io'&&base==='/SEO-Playbook')for(const name of ['measurement-config.json','measurement-contract.mjs','measurement-browser.mjs','measurement-entry.mjs'])allowed.add('dist/assets/'+name);
 for(const f of files)if(!allowed.has(f)&&!/^dist\/(?:assets\/(?:site\.css|katex\/(?:katex\.min\.css|fonts\/[\w.-]+\.woff2))|sitemap(?:-[a-z0-9-]+)?\.xml|404\.html|\.nojekyll|robots\.txt)$/.test(f))add('publication-allowlist',f);
 for(const [url,r] of urls){
  const f=path.join('dist',r.route,'index.html');
@@ -71,10 +72,14 @@ for(const p of footerPages){
  const file='dist/'+p.route+'index.html';
  if(!fs.existsSync(file)){add('missing-supporting-page',file);continue}
  const $=load(fs.readFileSync(file,'utf8'));
- if(!utilityContract($)||$('html').attr('lang')!=='en'||$('main h1').length!==1||$('main h1').text()!==p.title||$('title').text()!==p.title+' | SEO-Playbook'||$('head meta[name=description]').attr('content')!==p.description||!$('main .knowledge-content').text().trim())add('supporting-page-contract',file);
+ const indexed=supporting.find(r=>r.route===p.route);
+ const model=indexed?socialModel(indexed,supportingMetadata(indexed),origin,base):null;
+ const policyOk=indexed?(!$('meta[name=robots]').length&&$('head link[rel=canonical]').length===1&&$('head link[rel=canonical]').attr('href')===indexed.canonical&&$('script[type="application/ld+json"]').length===1&&$('head script[type="application/ld+json"]').text()===JSON.stringify(supportingGraph(indexed,origin))):utilityContract($);
+ if(indexed){try{inspectCard(fs.readFileSync('dist/'+model.cardPath))}catch(e){add('supporting-social-card',file,String(e))}}
+ if(!policyOk||$('html').attr('lang')!=='en'||$('main h1').length!==1||$('main h1').text()!==(p.h1??p.title)||$('title').text()!==supportingMetadata(p).title||$('head meta[name=description]').attr('content')!==p.description||!$('main .knowledge-content').text().trim())add('supporting-page-contract',file);
  if(!footerContract($)||!$('header a[href="'+base+'/"]').length)add('supporting-page-navigation',file);
  if(p.route==='editorial-policy/'&&$('main h2').map((_,e)=>$(e).text()).get().join('|')!=='The Rules: Evidence Before Ego|How Knowledge Gets Documented')add('editorial-policy-contract',file);
- for(const issue of inspectHead($).failures)add(issue,file);
+ for(const issue of inspectHead($,model).failures)add(issue,file);
 }
 const rawIndex=fs.readFileSync('dist/assets/search-index.json'),compressedIndex=fs.readFileSync('dist/assets/search-index.bin');
 try{if(!gunzipSync(compressedIndex).equals(rawIndex)||compressedIndex.length>=rawIndex.length)add('search-compressed-index','search')}catch(e){add('search-compressed-index','search',String(e))}
@@ -104,7 +109,7 @@ for(const duplicate of checks.pageElements.summary.duplicateTitles)add('normaliz
 for(const duplicate of checks.pageElements.summary.duplicateDescriptions)add('normalized-duplicate-description',duplicate.ids.join(','),duplicate.value);
 const titles=new Map();for(const [url,p] of pages){if(titles.has(p.title))add('duplicate-title',url,titles.get(p.title));titles.set(p.title,url)}
 const sitemap=files.filter(f=>/^dist\/sitemap(?:-[a-z0-9-]+)?\.xml$/.test(f));
-try{checks.sitemapDocument=verify(new Map(sitemap.map(f=>[path.basename(f),fs.readFileSync(f,'utf8')])),rows,origin+base+'/');}catch(e){add('sitemap-document','sitemap.xml',String(e));}
+try{checks.sitemapDocument=verify(new Map(sitemap.map(f=>[path.basename(f),fs.readFileSync(f,'utf8')])),[...rows,...supporting],origin+base+'/');}catch(e){add('sitemap-document','sitemap.xml',String(e));}
 if(!fs.existsSync('dist/404.html'))add('missing-404',mode);
 if(urls.size!==rows.length||pages.size!==rows.length)add('inventory-count',mode,rows.length);
 checks.inventory=pages.size;checks.reachable=depth.size;checks.maxDepth=Math.max(...depth.values());checks.sitemap=checks.sitemapDocument?.count??0;checks.has404=fs.existsSync('dist/404.html');

@@ -1,3 +1,4 @@
+import {indexableSupportingPages} from './lib/presentation.mjs';
 import fs from 'node:fs';
 import {observe,reconcile} from './lib/live-observation.mjs';
 const release=process.env.RELEASE_EVIDENCE?JSON.parse(fs.readFileSync(process.env.RELEASE_EVIDENCE,'utf8')):null;
@@ -19,7 +20,7 @@ let sitemap={};try{
  if(index.root==='urlset')locs.push(...index.locs);
  else if(index.root==='sitemapindex'){for(const address of index.locs){if(index.locs.length>100||!address.startsWith(site)||!/^sitemap-[a-z0-9-]+\.xml$/.test(address.slice(site.length))||Object.hasOwn(partitions,address))throw Error('Invalid child');const child=await readXml(address);if(child.root!=='urlset')throw Error('Invalid child root');partitions[address]={count:child.locs.length,mediaType:child.mediaType,sha256:child.sha256,reconciliation:reconcile(child,release?.partitions?.[address.slice(site.length)]?.sha256)};locs.push(...child.locs);}}
  else throw Error('Invalid root');
- sitemap={status:200,sha256:index.sha256,reconciliation:reconcile(index,release?.indexSha256),root:index.root,mediaType:index.mediaType,count:locs.length,duplicates:locs.length-new Set(locs).size,partitions,missing:rows.map(r=>origin+url(r)).filter(u=>!locs.includes(u)),extra:locs.filter(u=>!rows.some(r=>origin+url(r)===u))};
+ sitemap={status:200,sha256:index.sha256,reconciliation:reconcile(index,release?.indexSha256),root:index.root,mediaType:index.mediaType,count:locs.length,duplicates:locs.length-new Set(locs).size,partitions,missing:[...rows.map(r=>origin+url(r)),...indexableSupportingPages(origin).map(p=>p.canonical)].filter(u=>!locs.includes(u)),extra:locs.filter(u=>!rows.some(r=>origin+url(r)===u)&&!indexableSupportingPages(origin).some(p=>p.canonical===u))};
 }catch(e){sitemap={error:String(e)}}
 const discrepancies=results.filter(r=>r.error||r.status!==200||r.finalUrl!==r.url||r.canonical!==r.url||r.h1!==1||!r.title||r.canonicalCount!==1||!r.canonicalInHead||r.hops?.length!==1||!/^text\/html(?:;|$)/i.test(r.headers?.['content-type']||'')||r.directives?.length||r.headers?.['x-robots-tag']||r.headers?.link?.toLowerCase().includes('canonical'));
 let robots={};try{const {evidence}=await read(origin+'/robots.txt');robots=evidence;}catch(e){robots={error:String(e)};}
