@@ -77,6 +77,67 @@ if(r.id==='domain:05'){
  }
 }
 
+// Preserve pre-SP-026 Chapter 05.8 H2/H3 inbound fragments after the editorial rewrite.
+// Markdown raw HTML anchors are discarded by the current renderer; inject aliases in generated HTML.
+if(r.id==='topic:05.8'){
+ const aliases={
+   "1-what-is-keyword-opportunity-assessment": "1. What Is Keyword Prioritization?",
+   "2-where-058-fits-in-the-keyword-research-workflow": "2.2 From Keyword Research to Strategic Decisions",
+   "3-the-dimensions-of-a-keyword-opportunity": "3. How to Evaluate Keyword Opportunities",
+   "31-business-and-strategic-relevance": "3.1 Strategic Relevance and Business Value",
+   "34-intent-and-outcome-fit": "3.4 Search Intent and Outcome Fit",
+   "36-competitive-context-and-feasibility": "3.6 Competition and Ranking Feasibility",
+   "37-effort-resources-and-opportunity-cost": "3.7 Effort and Resource Requirements",
+   "38-risk-uncertainty-and-confidence": "3.8 Risk, Uncertainty, and Evidence Confidence",
+   "4-separate-potential-feasibility-and-priority": "4. Potential, Feasibility, and Priority",
+   "5-building-a-practical-assessment-model": "5. Building a Keyword Prioritization Framework",
+   "51-define-the-decision-before-scoring": "5.1 Define the Decision Context",
+   "52-choose-a-small-non-redundant-set-of-criteria": "5.3 Choose Non-Redundant Assessment Criteria",
+   "53-use-qualitative-ratings-first": "5.4 Qualitative Keyword Assessment",
+   "54-optional-weighted-scoring": "5.5 Optional Weighted Keyword Scoring",
+   "55-normalization-and-scaling": "5.6 Normalization and Scaling",
+   "56-avoid-false-precision-and-double-counting": "9.4 Double-Counting Metrics",
+   "57-sensitivity-and-robustness-checks": "5.7 Sensitivity and Robustness Analysis",
+   "6-practical-prioritization-approaches": "6. Keyword Prioritization Methods",
+   "62-impact-and-effort-matrix": "6.2 Impact–Effort Matrix",
+   "63-opportunity-and-confidence-matrix": "6.3 Opportunity–Confidence Matrix",
+   "64-portfolio-prioritization": "6.4 Keyword Opportunity Portfolio",
+   "7-a-repeatable-keyword-opportunity-workflow": "7. A Practical Keyword Prioritization Workflow",
+   "step-1--define-the-decision-context": "7.1 Define Context and Review Clusters",
+   "step-2--start-with-validated-clusters": "7.1 Define Context and Review Clusters",
+   "step-3--assemble-evidence": "7.2 Collect and Evaluate Evidence",
+   "step-4--apply-hard-constraints": "7.3 Apply Constraints and Compare Opportunities",
+   "step-5--assess-potential-feasibility-effort-risk-and-confidence": "7.3 Apply Constraints and Compare Opportunities",
+   "step-6--compare-candidates": "7.3 Apply Constraints and Compare Opportunities",
+   "step-7--test-the-decision": "7.4 Challenge Assumptions and Assign Decisions",
+   "step-8--assign-a-decision-and-rationale": "7.4 Challenge Assumptions and Assign Decisions",
+   "step-9--preserve-the-decision-record": "7.5 Document the Decision and Prepare the Handoff",
+   "step-10--hand-selected-opportunities-to-059": "7.5 Document the Decision and Prepare the Handoff",
+   "8-worked-example-prioritizing-home-espresso-grinder-clusters": "8. Worked Example: Prioritizing Espresso Grinder Keywords",
+   "assessment": "8.2 Keyword Opportunity Assessment",
+   "decision": "8.5 Final Priority Decisions",
+   "9-common-prioritization-mistakes": "9. Common Keyword Prioritization Mistakes",
+   "91-volume-worship": "9.1 Search Volume Worship",
+   "92-tool-score-worship": "9.2 Keyword Difficulty Worship",
+   "93-treating-intent-as-conversion-probability": "9.3 Confusing Intent With Conversion Probability",
+   "94-confusing-existing-visibility-with-future-potential": "3.5 Existing Visibility and Website Position",
+   "95-ignoring-the-sites-ability-to-help": "3.2 Audience Need and Usefulness",
+   "96-scoring-everything-as-high": "9.7 Prioritizing Everything",
+   "97-hiding-unknowns": "9.6 Treating Uncertainty as Certainty",
+   "98-letting-scores-override-hard-constraints": "5.2 Apply Hard Constraints",
+   "99-turning-every-cluster-into-a-page": "11. What Keyword Prioritization Does Not Decide",
+   "10-opportunity-assessment-output": "10. Keyword Prioritization Deliverables",
+   "11-what-058-does-not-decide": "11. What Keyword Prioritization Does Not Decide",
+   "key-takeaways": "Summary",
+   "related-topics": "Related Chapters"
+ };
+ for(const [legacy,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+legacy+'"]').length)throw Error('Chapter 05.8 compatibility anchor mismatch: '+legacy);
+  heading.before('<span id="'+legacy+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve Chapter 05.7 historic closing-section fragment IDs after SP-026 rewrite.
 if(r.id==='topic:05.7'){
  const aliases={'key-takeaways':'summary','related-topics':'related-chapters'};
