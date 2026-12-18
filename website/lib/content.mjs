@@ -155,5 +155,56 @@ if(r.id==='topic:02.12'){
  if(heading.length!==1||$('[id="related-topics"]').length)throw Error('Chapter 02.12 compatibility anchor mismatch');
  heading.before('<span id="related-topics" data-legacy-anchor="1"></span>');
 }
+
+if(r.id==='topic:05.5'){
+ // Preserve pre-SP-026 Chapter 05.5 H2/H3 fragments after the editorial rewrite.
+ // Target matching uses visible headings; source Markdown HTML is not rendered.
+ const aliases={
+  "1-what-is-search-intent": "1. What Is Search Intent in SEO?",
+  "2-intent-information-need-query-and-task": "1.2 Search Intent vs. Information Need, Query, and Task",
+  "21-query-level-labels-are-not-user-level-truth": "1.3 Intent Classification Is an Inference",
+  "3-the-core-web-search-intent-taxonomy": "3. Search Intent Taxonomies: Where the Four Types Come From",
+  "31-informational-intent": "2.1 Informational Search Intent",
+  "32-navigational-intent": "2.2 Navigational Search Intent",
+  "33-transactional-intent": "2.3 Transactional Search Intent",
+  "34-commercial-investigation": "2.4 Commercial Investigation Intent",
+  "4-useful-subtypes-and-goal-patterns": "4.1 Common Search Goal Patterns",
+  "5-mixed-layered-and-ambiguous-intent": "4. Search Intent Beyond the Four Categories",
+  "51-mixed-intent": "4.2 Mixed Search Intent",
+  "52-layered-intent": "4.3 Layered Search Intent",
+  "53-ambiguous-intent": "4.4 Ambiguous Search Intent",
+  "54-intent-can-change": "5. Why Search Intent Changes",
+  "6-inferring-intent-from-query-evidence": "6. How to Identify Search Intent",
+  "61-read-the-whole-query": "6.1 Interpret the Complete Query",
+  "62-interpret-modifiers-as-clues-not-rules": "6.2 Use Query Modifiers as Evidence",
+  "63-use-audience-and-offering-context": "6.3 Incorporate Audience and Market Context",
+  "64-keep-the-inference-traceable": "7.5 Document Evidence and Uncertainty",
+  "7-a-practical-intent-classification-framework": "7. A Practical Search Intent Classification Framework",
+  "step-1--define-the-classification-unit": "7.1 Define the Classification Unit",
+  "step-2--identify-the-immediate-goal": "7.2 Identify the Immediate Search Goal",
+  "step-3--assign-a-primary-working-category": "7.3 Assign Primary and Secondary Intent",
+  "step-4--record-secondary-or-mixed-goals": "7.3 Assign Primary and Secondary Intent",
+  "step-5--set-confidence": "7.4 Assess Classification Confidence",
+  "step-6--write-the-rationale": "7.5 Document Evidence and Uncertainty",
+  "step-7--hand-off-for-serp-validation": "10. Search Intent Research Output and Handoff",
+  "8-worked-example-home-coffee-equipment": "8. Worked Example: Classifying Search Intent",
+  "9-common-intent-classification-mistakes": "9. Common Search Intent Mistakes",
+  "92-assuming-one-query-has-one-permanent-intent": "9.2 Assuming Every Query Has One Permanent Intent",
+  "93-using-modifiers-as-deterministic-rules": "9.3 Treating Modifiers as Classification Rules",
+  "94-confusing-commercial-investigation-with-immediate-purchase": "9.4 Confusing Commercial Research With an Immediate Purchase",
+  "95-treating-the-whole-user-journey-as-the-current-querys-intent": "9.5 Turning a Hypothetical Journey Into the Current Goal",
+  "96-ignoring-ambiguity-to-make-the-spreadsheet-look-clean": "9.6 Hiding Uncertainty to Make a Dataset Look Clean",
+  "97-treating-search-intent-as-a-ranking-factor-formula": "9.7 Claiming Intent Labels Are a Ranking Formula",
+  "98-writing-for-a-label-instead-of-the-person": "9.8 Optimizing for a Label Instead of the Reader",
+  "10-output-and-handoff": "10. Search Intent Research Output and Handoff",
+  "key-takeaways": "Summary",
+  "related-topics": "Related Chapters"
+ };
+ for(const [legacy,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+legacy+'"]').length)throw Error('Chapter 05.5 compatibility anchor mismatch: '+legacy);
+  heading.before('<span id="'+legacy+'" data-legacy-anchor="1"></span>');
+ }
+}
 return $;
 }
