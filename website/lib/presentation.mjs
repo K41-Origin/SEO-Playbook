@@ -20,9 +20,12 @@ export const footerPages=[
  },
  {
   "route": "about-k41/",
+  "indexable": true,
   "source": "ABOUT-K41.md",
   "title": "About k41",
-  "description": "An introduction to k41 and the purpose behind the SEO Playbook."
+  "h1": "SEO-Playbook: About k41 — Identity & Philosophy",
+  "documentTitle": "SEO-Playbook: About k41 — Identity & Philosophy",
+  "description": "Discover k41, an independent digital identity exploring technology, knowledge engineering, and AI, and the philosophy behind the creation of SEO-Playbook."
  },
  {
   "route": "disclaimer/",
@@ -148,4 +151,15 @@ export function utilityBody(content){return siteHeader()+'<div class="utility-fr
 // Supporting resources remain outside the knowledge inventory.
 export const indexableSupportingPages=(origin)=>footerPages.filter(p=>p.indexable===true).map(p=>({...p,id:'support:'+p.route.slice(0,-1),type:'support',canonical:origin+base+'/'+p.route,sitemap:true}));
 export const supportingMetadata=p=>({title:p.documentTitle??(p.title+' | SEO-Playbook'),description:p.description});
-export const supportingGraph=(p,origin)=>({'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':origin+base+'/#website',url:origin+base+'/',name:'SEO-Playbook',inLanguage:'en'},{'@type':'WebPage','@id':p.canonical+'#page',url:p.canonical,name:p.h1??p.title,description:p.description,inLanguage:'en',isPartOf:{'@id':origin+base+'/#website'}}]});
+const genericSupportingGraph=(p,origin)=>({'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':origin+base+'/#website',url:origin+base+'/',name:'SEO-Playbook',inLanguage:'en'},{'@type':'WebPage','@id':p.canonical+'#page',url:p.canonical,name:p.h1??p.title,description:p.description,inLanguage:'en',isPartOf:{'@id':origin+base+'/#website'}}]});
+
+export const supportingGraph=(p,origin)=>{
+ const graph=genericSupportingGraph(p,origin);
+ if(p.route==='about-k41/'){
+  const personId=p.canonical+'#person';
+  graph['@graph'][1]['@type']='AboutPage';
+  graph['@graph'][1].mainEntity={'@id':personId};
+  graph['@graph'].push({'@type':'Person','@id':personId,name:'k41',description:"An independent digital identity representing an individual who explores, engineers, and builds technology-driven systems, knowledge resources, and interconnected digital projects."});
+ }
+ return graph;
+};

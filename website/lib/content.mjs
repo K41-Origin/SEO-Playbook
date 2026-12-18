@@ -326,6 +326,13 @@ if(r.id==='topic:05.5'){
   heading.before('<span id="'+legacy+'" data-legacy-anchor="1"></span>');
  }
 }
+if(r.f==='ABOUT-K41.md'){
+ for(const [legacy,target] of [['purpose-and-approach','The Meaning & Philosophy of k41'],['seo-playbook-by-k41','Projects & Knowledge Initiatives']]){
+  const heading=$('h2').filter((_,el)=>$(el).text().trim()===target);
+  if(heading.length!==1||$('[id="'+legacy+'"]').length)throw Error('About compatibility anchor mismatch: '+legacy);
+  heading.before('<span id="'+legacy+'" data-legacy-anchor="1"></span>');
+ }
+}
 if(r.f==='DISCLAIMER.md'){
  const heading=$('h2[id="responsible-use-of-information"]');
  if(heading.length!==1||$('[id="use-of-information"]').length)throw Error('Disclaimer compatibility anchor mismatch');
