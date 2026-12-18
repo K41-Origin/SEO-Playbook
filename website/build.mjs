@@ -23,7 +23,8 @@ for(const r of rows){
  const $=await renderContent(r);
  for(const a of $('a[href]').toArray()){try{const u=new URL($(a).attr('href'),origin+url(r));if(['http:','https:'].includes(u.protocol)&&u.origin!==origin)referenceDomains.add(u.hostname)}catch{}}
  const description=metadata[r.id].description;
- records.push({title:r.h1??r.title,url:url(r),text:$.text()});
+ const searchable=$.root().clone();searchable.find('nav,script,style').remove();
+ records.push({id:r.id,type:r.type,arc:r.id.match(/^(?:domain|topic):(\d{2})/)?.[1]??'',label:r.title,title:metadata[r.id]?.title??r.h1??r.title,description,headings:searchable.find('h2,h3').map((_,e)=>$(e).text()).get().join(' '),url:url(r),text:searchable.text()});
  const html=page(r,$,description,metadata[r.id]?.title,groups);
  const fingerprint=semanticFingerprint(r.body,metadata[r.id]?.title||r.title,description);
  fingerprints.set(r.id,fingerprint);
@@ -46,6 +47,7 @@ if((production||process.env.O4_CANDIDATE==='1')&&origin==='https://k41x0.github.
  put('assets/measurement-entry.mjs',fs.readFileSync('assets/measurement-entry.mjs'));
  for(const route of [...rows.map(r=>r.route),'search/',...(production?footerPages.map(p=>p.route):[])]){const file='dist/'+route+'index.html';fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace('</body>','<script type="module" '+(production?'data-measurement-production="1" data-measurement-provider="GTM-WGLH96J6" ':process.env.O4_PROVIDER_TEST==='1'?'data-measurement-provider="'+testId+'" ':'')+'src="'+base+'/assets/measurement-entry.mjs"></script></body>'))}
 }
+put('assets/search-engine.mjs',fs.readFileSync('assets/search-engine.mjs'));
 put('assets/search.js',fs.readFileSync('assets/search.js'));
 put('assets/presentation.js',fs.readFileSync('assets/presentation.js'));
 put('assets/site.css',fs.readFileSync('assets/site.css'));
