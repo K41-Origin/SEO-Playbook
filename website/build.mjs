@@ -31,9 +31,9 @@ for(const r of rows){
 const supportingSources=new Map();
 for(const p of footerPages){
  const body=fs.readFileSync(root+'/'+p.source,'utf8');supportingSources.set(p.source,body);
- if(!body.startsWith('# '+p.title+'\n'))throw Error('Supporting page source identity mismatch: '+p.source);
+ if(!body.startsWith('# '+(p.h1??p.title)+'\n'))throw Error('Supporting page source identity mismatch: '+p.source);
  const content=await renderContent({f:p.source,body,type:'utility',route:p.route});
- put(p.route+'index.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>'+esc(p.title+' | SEO-Playbook')+'</title><meta name="description" content="'+esc(p.description)+'"><link rel="stylesheet" href="'+base+'/assets/site.css"></head><body class="page-utility">'+utilityBody('<h1>'+esc(p.title)+'</h1><div class="knowledge-content">'+content.html()+'</div>')+'</body></html>');
+ put(p.route+'index.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>'+esc(p.documentTitle??(p.title+' | SEO-Playbook'))+'</title><meta name="description" content="'+esc(p.description)+'"><link rel="stylesheet" href="'+base+'/assets/site.css"></head><body class="page-utility">'+utilityBody('<h1>'+esc(p.h1??p.title)+'</h1><div class="knowledge-content">'+content.html()+'</div>')+'</body></html>');
 }
 await renderSocialCards(rows,metadata,origin,base,put);
 search(records);

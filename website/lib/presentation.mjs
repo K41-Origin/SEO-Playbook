@@ -13,7 +13,9 @@ export const footerPages=[
   "route": "editorial-policy/",
   "source": "EDITORIAL-POLICY.md",
   "title": "Editorial Policy",
-  "description": "Read the evidence, research, and documentation principles behind SEO Playbook by k41."
+  "h1": "SEO-Playbook: Editorial Policy & Research Standards | k41",
+  "documentTitle": "SEO-Playbook: Editorial Policy & Research Standards | k41",
+  "description": "Learn how SEO-Playbook by k41 researches, evaluates, writes, and maintains SEO knowledge through evidence-based editorial standards and transparent practices."
  },
  {
   "route": "about-k41/",

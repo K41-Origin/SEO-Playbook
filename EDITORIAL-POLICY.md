@@ -1,37 +1,74 @@
-# Editorial Policy
+# SEO-Playbook: Editorial Policy & Research Standards | k41
 
-This is the editorial standard behind SEO Playbook by k41: how we evaluate SEO claims, develop knowledge, and make uncertainty visible. Strong opinions are welcome; the evidence still gets the last word.
+SEO Playbook by k41 is built around a simple principle: understand how search works before making claims about how to optimize for it.
+
+This editorial policy defines how we research SEO, evaluate evidence, develop knowledge, and maintain the accuracy of published content. It explains our standards for sources, editorial review, AI-assisted research, corrections, and experimental ideas.
+
+Strong opinions are welcome. Unsupported certainty is not.
 
 ## The Rules: Evidence Before Ego
 
-Strong opinions are welcome. Unsupported certainty is not. Here's the standard:
+- **Accuracy over confidence.** Repetition, authority, and search rankings do not establish whether a claim is true.
+- **Evidence over repetition.** Trace substantive claims to sources that actually support them.
+- **Mechanisms over buzzwords.** Explain how systems work, how their components interact, and where an SEO practice may matter.
+- **Connections over silos.** Give each concept a clear home and connect related knowledge without repeating entire explanations.
+- **Healthy skepticism.** Challenge convenient explanations, including those from sources we usually trust.
+- **Intellectual honesty.** Make uncertainty, assumptions, and limitations visible.
 
-- **Accuracy over confidence.** A claim is not more credible just because it is repeated, delivered with authority, or published by a page that ranks well.
-- **Evidence over repetition.** Start with primary sources, official documentation, credible research, and reproducible tests. Trace claims back to their actual support.
-- **Mechanisms over buzzwords.** Explain what a system does, how its components interact, and why an SEO practice may matter under specific conditions.
-- **Connections over silos.** Follow the relationships between search systems, content, websites, users, and measurement. Give each concept a clear home rather than repeating the same explanation everywhere.
-- **Healthy skepticism.** Challenge industry myths, convenient explanations, and unsupported claims—even when they come from sources we usually trust.
-- **Intellectual honesty.** Distinguish established facts, documented observations, interpretations, hypotheses, and unknowns. Correlation is not a causal explanation.
-- **Keep evolving.** Review the knowledge when search systems, standards, evidence, or relevant policies change. Yesterday's useful advice can become tomorrow's outdated recommendation.
-- **English only.** English is the sole publication language across chapter pages, arc indexes, and repository documentation.
+## Research Methodology & Source Standards
 
-For Google Search, official Google documentation is the primary reference baseline. It establishes what Google publicly documents, not a complete view of its proprietary systems or a description of every search engine. Research and practitioner evidence can add context, but their scope and limitations matter.
+Not all sources answer the same question, and not all evidence deserves the same weight.
+
+For Google Search, [Google Search Central](https://developers.google.com/search) is our primary reference baseline. Use the most specific official documentation relevant to the claim. Official documentation establishes what a provider publicly documents, not a complete account of its proprietary systems or every search engine.
+
+Academic research, technical standards, reproducible experiments, and practitioner observations can provide additional evidence. Evaluate their methodology, context, currency, and limitations. Patents describe inventions, not proof of production deployment.
+
+References should allow readers to inspect the original evidence. Cite specific sources near the claims they support, preserve relevant publication and access information, and distinguish source findings from our interpretation.
+
+## Evidence, Claims & Uncertainty
 
 A screenshot, a traffic spike, and a confident thread do not magically add up to a ranking formula.
 
+We distinguish documented facts, observed behavior, interpretations, hypotheses, and unresolved questions. An observation under particular conditions does not establish a universal mechanism. Correlation alone does not establish causation.
+
+Our explanations of [content quality and helpfulness systems](03-Search-Engine-Algorithms/03.6-Content-Quality-Helpfulness-and-Originality-Systems.md) distinguish search-provider mechanisms from editorial practices. When evidence is insufficient, say so rather than manufacture certainty.
+
 ## How Knowledge Gets Documented
 
-Each chapter is organized around a specific question or body of knowledge. Start with the definition, explain the underlying mechanism, and connect it to practical SEO decisions where relevant. Depending on the subject, a document may cover:
+Each Chapter has a distinct explanatory responsibility within the connected knowledge architecture of [SEO Playbook by k41](README.md). Define the subject, explain its mechanisms, and connect it to practical decisions where relevant.
 
-- Definitions, terminology, and conceptual context
-- Core components, mechanisms, and system relationships
-- Research, evidence, and specific references
-- Examples, practical applications, and relevant trade-offs
-- Related concepts, prerequisites, and boundaries
-- Limitations, risks, and unresolved questions
+Depending on the subject, a Chapter may include definitions, system relationships, evidence, examples, trade-offs, prerequisites, limitations, and unresolved questions. Link to the canonical explanation when another Chapter owns a concept.
 
-The structure follows the subject, not a mandatory word count or template. A definition should not need three pages of filler, and a complex search system deserves more than a definition and five bullet points.
+The structure follows the subject, not a mandatory word count. A definition does not need three pages of filler, and a complex search system deserves more than a definition and five bullet points.
 
-Substantive claims must be traceable to sources that actually support them. Prefer primary evidence and distinguish what a source establishes from what we infer. References are there so you can check the explanation, challenge it, and learn beyond it—not to make the page look academic.
+## Editorial Review & Fact-Checking
 
-When evidence is insufficient, the documentation should say so. A useful answer can include a clear explanation of what remains unknown.
+Review substantive claims against relevant sources, check technical distinctions and examples, and assess whether the explanation fulfills its intended purpose. Check citations for actual support, not merely topical similarity. Review headings, links, and terminology for clarity and consistency.
+
+Our standard is informed by [editorial review and quality assurance](08-Content-SEO/08.7-Editorial-Review-Accuracy-and-Quality-Assurance.md). Review scope matters: an editorial revision or metadata change does not certify every claim, and AI-assisted review is not independent human peer review.
+
+## AI-Assisted Research & Content Development
+
+AI may assist research, organization, drafting, and editorial review. AI-generated output is not independent evidence. Verify substantive claims against relevant sources and retain uncertainty regardless of how the content was produced.
+
+The publisher remains accountable for editorial decisions. Do not invent sources, credentials, experiments, or results, or present AI assistance as independent expert certification.
+
+## Editorial Independence & Integrity
+
+Conclusions should follow evidence rather than commercial incentives, popularity, or attachment to a preferred explanation. Attribute original work and disclose material conflicts or commercial relationships where relevant. Do not present promotional claims as independent evidence.
+
+These are editorial standards, not a claim that every published resource has undergone independent review.
+
+## Corrections, Updates & Content Maintenance
+
+SEO knowledge changes as search systems, standards, policies, and evidence evolve. Review affected content when credible new evidence or a reported error warrants it. Correct inaccurate claims, reconcile affected references and related explanations, and preserve meaningful revision history.
+
+Prioritize changes according to their impact and risk. Do not change dates merely to imply freshness. A revision should improve the substance or accuracy of the resource, not just its appearance.
+
+## Publication Scope & Content Maturity
+
+English is the sole publication language across Chapters, Arc indexes, and repository documentation. Preserve original source titles, quotations, code, and identifiers where translation would damage accuracy.
+
+Distinguish researched explanations from interpretations and experimental material. Label hypotheses, experimental findings, and their limitations explicitly. Publication does not mean exhaustive verification or independent peer review.
+
+The goal is useful, inspectable knowledge that can be challenged and improved. Yesterday's useful advice can become tomorrow's outdated recommendation.
