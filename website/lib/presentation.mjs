@@ -41,6 +41,14 @@ export const footerPages=[
   "source": "ECOSYSTEM.md",
   "title": "Ecosystem",
   "description": "An introduction to the k41 digital ecosystem and the role of SEO Playbook."
+ },
+ {
+  "route": "privacy-policy/",
+  "source": "PRIVACY-POLICY.md",
+  "title": "Privacy Policy",
+  "h1": "SEO-Playbook: Privacy Policy & Cookie Usage | k41",
+  "documentTitle": "SEO-Playbook: Privacy Policy & Cookie Usage | k41",
+  "description": "Learn how SEO-Playbook by k41 uses cookies, Google Tag Manager, and Google Analytics, processes website usage data, and respects your privacy choices."
  }
 ];
 export function siteFooter(){return '<footer class="site-footer"><div class="footer-inner"><nav aria-label="Footer navigation">'+footerPages.map(p=>'<a href="'+esc(base+'/'+p.route)+'">'+esc(p.title)+'</a>').join(' ')+'</nav></div></footer>'}

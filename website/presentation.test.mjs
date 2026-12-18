@@ -160,4 +160,4 @@ test('reviewed Arc Chapter discovery fails closed for missing or reordered inven
 });
 
 // Supporting pages are deliberately scoped; FAQ is retired pending demonstrated reader need.
-test('supporting navigation excludes the retired FAQ scaffold',()=>{assert.deepEqual(footerPages.map(p=>p.route),['editorial-policy/','about/','disclaimer/','ecosystem/']);});
+test('supporting navigation excludes the retired FAQ scaffold',()=>{assert.deepEqual(footerPages.map(p=>p.route),['editorial-policy/','about/','disclaimer/','ecosystem/','privacy-policy/']);});
