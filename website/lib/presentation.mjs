@@ -19,7 +19,7 @@ export const footerPages=[
   "description": "Learn how SEO-Playbook by k41 researches, evaluates, writes, and maintains SEO knowledge through evidence-based editorial standards and transparent practices."
  },
  {
-  "route": "about-k41/",
+  "route": "about/",
   "indexable": true,
   "source": "ABOUT-K41.md",
   "title": "About k41",
@@ -155,7 +155,7 @@ const genericSupportingGraph=(p,origin)=>({'@context':'https://schema.org','@gra
 
 export const supportingGraph=(p,origin)=>{
  const graph=genericSupportingGraph(p,origin);
- if(p.route==='about-k41/'){
+ if(p.route==='about/'){
   const personId=p.canonical+'#person';
   graph['@graph'][1]['@type']='AboutPage';
   graph['@graph'][1].mainEntity={'@id':personId};
