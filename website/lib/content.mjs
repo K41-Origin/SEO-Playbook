@@ -334,9 +334,11 @@ if(r.f==='ABOUT-K41.md'){
  }
 }
 if(r.f==='DISCLAIMER.md'){
- const heading=$('h2[id="responsible-use-of-information"]');
- if(heading.length!==1||$('[id="use-of-information"]').length)throw Error('Disclaimer compatibility anchor mismatch');
- heading.before('<span id="use-of-information" data-legacy-anchor="1"></span>');
+ for(const [legacy,target] of [['use-of-information','Responsible Use of Information'],['educational-purpose','Educational Purpose & Scope'],['scope-of-information','Educational Purpose & Scope'],['accuracy-and-limitations','Accuracy, Currency & Limitations'],['corrections--content-updates','Accuracy, Currency & Limitations']]){
+  const heading=$('h2').filter((_,el)=>$(el).text().trim()===target);
+  if(heading.length!==1||$('[id="'+legacy+'"]').length)throw Error('Disclaimer compatibility anchor mismatch: '+legacy);
+  heading.before('<span id="'+legacy+'" data-legacy-anchor="1"></span>');
+ }
 }
 return $;
 }

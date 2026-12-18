@@ -57,8 +57,6 @@ The publisher remains accountable for editorial decisions. Do not invent sources
 
 Conclusions should follow evidence rather than commercial incentives, popularity, or attachment to a preferred explanation. Attribute original work and disclose material conflicts or commercial relationships where relevant. Do not present promotional claims as independent evidence.
 
-These are editorial standards, not a claim that every published resource has undergone independent review.
-
 ## Corrections, Updates & Content Maintenance
 
 SEO knowledge changes as search systems, standards, policies, and evidence evolve. Review affected content when credible new evidence or a reported error warrants it. Correct inaccurate claims, reconcile affected references and related explanations, and preserve meaningful revision history.
@@ -69,6 +67,8 @@ Prioritize changes according to their impact and risk. Do not change dates merel
 
 English is the sole publication language across Chapters, Arc indexes, and repository documentation. Preserve original source titles, quotations, code, and identifiers where translation would damage accuracy.
 
-Distinguish researched explanations from interpretations and experimental material. Label hypotheses, experimental findings, and their limitations explicitly. Publication does not mean exhaustive verification or independent peer review.
+Distinguish researched explanations from interpretations and experimental material. Label hypotheses, experimental findings, and their limitations explicitly.
 
 The goal is useful, inspectable knowledge that can be challenged and improved. Yesterday's useful advice can become tomorrow's outdated recommendation.
+
+These standards guide how knowledge is developed and maintained. For the limitations of published information and guidance on its responsible use, see our [Disclaimer](DISCLAIMER.md).
