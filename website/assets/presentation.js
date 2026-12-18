@@ -3,30 +3,10 @@
  const media=matchMedia(d.dataset.desktopOpen==='toc'?'(min-width: 1200px)':'(min-width: 960px)');
  const update=()=>{d.open=media.matches};update();media.addEventListener('change',update);
  }
- const arcNav=document.querySelector('.domain-discovery[data-authored-navigation]');
- if(arcNav){
-  const cards=[...arcNav.querySelectorAll('.arc-card')],touch=matchMedia('(hover: none), (pointer: coarse)');
-  const syncHint=()=>arcNav.classList.toggle('arc-touch-preview',touch.matches);syncHint();touch.addEventListener('change',syncHint);
-  const close=(card,dismiss=false)=>{card.removeAttribute('data-preview-open');if(dismiss)card.setAttribute('data-preview-dismissed','')};
-  for(const card of cards){
-   const link=card.querySelector('.arc-card-link');
-   card.addEventListener('pointerleave',()=>{card.removeAttribute('data-preview-dismissed')});
-   link.addEventListener('focus',()=>card.removeAttribute('data-preview-dismissed'));
-   link.addEventListener('blur',()=>{if(!card.hasAttribute('data-preview-open'))card.removeAttribute('data-preview-dismissed')});
-   link.addEventListener('click',event=>{
-    const isTouch=event.pointerType==='touch'||(touch.matches&&event.detail>0);
-    if(!isTouch||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||event.button!==0)return;
-    if(card.hasAttribute('data-preview-open'))return;
-    event.preventDefault();
-    for(const other of cards)if(other!==card)close(other,true);
-    card.removeAttribute('data-preview-dismissed');card.setAttribute('data-preview-open','');
-   });
-  }
-  document.addEventListener('pointerdown',event=>{for(const card of cards)if(!card.contains(event.target))close(card)});
-  document.addEventListener('keydown',event=>{
-   if(event.key==='Escape')for(const card of cards)close(card,true);
-  });
- }
+ const search=document.querySelector('.top-search');
+ if(search)search.addEventListener('submit',event=>{event.preventDefault();const query=search.querySelector('input').value.trim();if(query)location.assign(search.action+'#q='+encodeURIComponent(query))});
+ const clock=document.querySelector('.local-clock');
+ if(clock){const formatter=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit'});const tick=()=>{const now=new Date();clock.textContent=formatter.format(now);clock.dateTime=now.toISOString();clock.hidden=false};tick();setInterval(tick,1000)}
  const links=[...document.querySelectorAll('nav.toc a[href^="#"]')];
  const pairs=links.map(a=>[a,document.getElementById(decodeURIComponent(a.hash.slice(1)))]).filter(([,h])=>h);
  if(!pairs.length)return;

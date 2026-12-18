@@ -67,14 +67,11 @@ try{
   if(r.type==='root'){
    await p.setViewportSize({width:1280,height:800});await p.goto(origin+url(r));
    const card=p.locator('.arc-card').first(),link=card.locator('a'),preview=card.locator('.arc-preview');
-   if(await preview.isVisible())add(r.id,'arc-preview-initial',1280);
-   await link.hover();if(!await preview.isVisible())add(r.id,'arc-preview-hover',1280);
-   await p.keyboard.press('Escape');if(await preview.isVisible())add(r.id,'arc-preview-escape',1280);
-   await p.mouse.move(1,1);await link.focus();await p.keyboard.press('Tab');await p.keyboard.press('Shift+Tab');
-   if(!await preview.isVisible())add(r.id,'arc-preview-keyboard',1280);
+   if(!await preview.isVisible())add(r.id,'arc-summary-visible',1280);
+   if(!await p.locator('.local-clock').isVisible())add(r.id,'local-clock-visible',1280);
    const touch=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true}),mobile=await touch.newPage();
    await mobile.goto(origin+url(r));const tap=mobile.locator('.arc-card-link').first(),target=await tap.getAttribute('href');
-   await tap.tap();if(!await mobile.locator('.arc-preview').first().isVisible()||new URL(mobile.url()).pathname!==url(r))add(r.id,'arc-preview-touch',390);
+   if(!await mobile.locator('.arc-preview').first().isVisible())add(r.id,'arc-summary-mobile',390);
    await Promise.all([mobile.waitForURL(u=>u.pathname===target),tap.tap()]);
    await touch.close();
   }

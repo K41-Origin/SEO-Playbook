@@ -5,8 +5,8 @@ const authoredChapterEnds=new Map([['domain:01','how-the-fundamentals-connect'],
 const sort=(a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true});
 const domains=()=>rows.filter(r=>r.type==='domain').sort(sort);
 export const topics=domain=>rows.filter(r=>r.type==='topic'&&r.parent===domain.route).sort(sort);
-export function siteHeader(){
- return '<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-brand" href="'+esc(url(rows[0]))+'" aria-label="k41 — SEO Playbook home">k41</a></div></header>';
+export function siteHeader(home=false){
+ return '<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-brand" href="'+esc(url(rows[0]))+'" aria-label="k41 — SEO Playbook home">k41</a>'+(home?'<form class="top-search" action="'+esc(base+'/search/')+'" role="search"><input type="search" aria-label="Search knowledge" placeholder="Search knowledge…" required><button type="submit">Search</button></form><time class="local-clock" aria-label="Local time" hidden></time>':'')+'</div></header>';
 }
 export const footerPages=[
  {
@@ -101,7 +101,6 @@ export function presentContent(r,$,groups){
   // Wrap the exact serialized range, including inter-element whitespace, so unwrapping preserves authored fidelity.
   body=load(source.slice(0,start)+'<nav id="knowledge-discovery" class="knowledge-discovery domain-discovery" aria-label="Knowledge navigation" data-authored-navigation="1">'+source.slice(start,end)+'</nav>'+source.slice(end),null,false);
   const {metadata}=loadMetadata(rows),arcNav=body('#knowledge-discovery');
-  arcNav.before('<p data-generated-search-link="1"><a href="'+esc(base+'/search/')+'">Search the knowledge base</a></p>');
   arcNav.find('ul > li').each((i,el)=>{
    const li=body(el),a=li.children('a'),arc=domains()[i],number=arc.id.split(':')[1],label='Arc '+number;
    const title=arc.title.replace(/^(?:Domain\s+|Arc\s+)?\d{2}\s*[—–:-]\s*/i,'');
@@ -112,7 +111,6 @@ export function presentContent(r,$,groups){
     .html('<span class="arc-number">'+esc(label)+'</span> <span class="arc-title">'+esc(title)+'</span>');
    li.append('<div class="arc-preview" id="'+previewId+'" data-generated-arc-preview="1">'+esc(summary)+'</div>');
   });
-  arcNav.children('ul').before('<p class="arc-touch-hint" data-generated-arc-preview="1">Tap an Arc to preview it; tap again to open.</p>');
  }else if(authoredChapterEnds.has(r.id)){
   // Use the same authored Chapter navigation contract for reviewed Arcs 01–04.
   if(body('[id="knowledge-discovery"]').length)throw Error('Generated discovery ID conflicts with authored content: '+r.id);
