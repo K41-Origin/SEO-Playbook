@@ -1,6 +1,5 @@
 # Keyword Research & Search Intent: Beyond Search Volume | k41
 
-<a id="domain-purpose"></a>
 ## Understand What People Search For—and Why
 
 Everyone wants high-volume keywords. Not everyone stops to ask whether those keywords are worth targeting in the first place.
@@ -13,14 +12,6 @@ Search engines process queries. SEO practitioners investigate what those queries
 
 A spreadsheet full of keywords is easy to produce. Knowing what to do with them is where the actual research begins.
 
-<a id="scope-and-ownership"></a>
-<a id="what-domain-05-owns"></a>
-<a id="what-domain-05-does-not-own"></a>
-<a id="canonical-boundary-rules"></a>
-<a id="domain-structure"></a>
-<a id="group-a-keyword-research-foundations"></a>
-<a id="group-b-search-intent-serp-interpretation"></a>
-<a id="group-c-keyword-strategy-research-outputs"></a>
 ## Knowledge Architecture
 
 Explore nine connected Chapters, from gathering audience language and interpreting intent to prioritizing opportunities and deciding which pages could satisfy them.
@@ -97,7 +88,6 @@ Match prioritized clusters to suitable pages, investigate mapping conflicts, and
 
 Research mapping does not itself authorize publishing, redirects, or canonical changes.
 
-<a id="research-principles"></a>
 ## How Keyword Research Connects
 
 Keyword research is a connected set of decisions, not a rigid production pipeline. Evidence from a later step can change an earlier assumption.
@@ -112,8 +102,6 @@ Keyword research is a connected set of decisions, not a rigid production pipelin
 
 The sequence is a useful analytical model, not a mandatory chain or a description of a search provider's internal algorithms. Revisiting earlier decisions is part of rigorous research.
 
-<a id="related-domains"></a>
-<a id="development-status"></a>
 ## Beyond Keyword Research
 
 Research begins with a purpose. [SEO objectives and value](../01-SEO-Fundamentals/01.4-SEO-Objectives-and-Value.md) establish what a useful outcome might look like. [Search Engine Fundamentals](../02-Search-Engine-Fundamentals/README.md) covers query processing and the search pipeline; [Search Engine Algorithms](../03-Search-Engine-Algorithms/README.md) explains ranking responsibilities; and [Information Retrieval](../04-Information-Retrieval/README.md) develops the formal treatment of information needs and retrieval methods. Keyword intent labels do not disclose proprietary ranking decisions.

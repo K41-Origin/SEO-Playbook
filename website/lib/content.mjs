@@ -67,6 +67,15 @@ if(r.id==='domain:04'){
   heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
  }
 }
+// Retain Arc 05 inbound fragments in generated HTML; remark-rehype discards raw Markdown HTML.
+if(r.id==='domain:05'){
+ const aliases={"domain-purpose":"_opening_","scope-and-ownership":"beyond-keyword-research","what-domain-05-owns":"beyond-keyword-research","what-domain-05-does-not-own":"beyond-keyword-research","canonical-boundary-rules":"beyond-keyword-research","domain-structure":"knowledge-architecture","group-a-keyword-research-foundations":"knowledge-architecture","group-b-search-intent--serp-interpretation":"knowledge-architecture","group-b-search-intent-serp-interpretation":"knowledge-architecture","group-c-keyword-strategy--research-outputs":"knowledge-architecture","group-c-keyword-strategy-research-outputs":"knowledge-architecture","research-principles":"how-keyword-research-connects","development-status":"beyond-keyword-research","related-domains":"beyond-keyword-research"};
+ for(const [alias,target] of Object.entries(aliases)){
+  const heading=target==='_opening_'?$('h2').first():$('h2[id="'+target+'"]');
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Arc 05 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
 if(r.id==='topic:01.1'){
  const aliases={"2-what-is-the-goal-of-seo":"2-what-is-the-purpose-of-seo","3-how-does-seo-work-in-the-search-ecosystem":"3-how-does-seo-work","4-seo-and-organic-search":"5-seo-vs-paid-search","5-what-does-seo-include":"6-what-does-seo-include","seo-and-generative-ai-search":"7-is-seo-still-relevant-in-ai-powered-search","6-what-seo-is-not":"8-common-seo-misconceptions","seo-is-not-a-ranking-guarantee":"seo-guarantees-rankings","seo-is-not-just-keyword-placement":"seo-is-just-keywords-and-backlinks","seo-is-not-buying-organic-rankings":"5-seo-vs-paid-search","seo-is-not-unlimited-manipulation":"seo-is-manipulating-search-engines","seo-is-not-a-one-time-task":"seo-is-a-one-time-task","7-mental-model-seo-as-a-connection":"9-a-practical-mental-model-for-seo","related-topics":"related-chapters"};
  for(const [alias,target] of Object.entries(aliases)){
