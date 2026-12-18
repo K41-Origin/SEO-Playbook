@@ -183,69 +183,90 @@ jobs:
         env:
           SITE: ${{ steps.deployment.outputs.page_url }}
         run: |
-          curl --fail --retry 5 --retry-all-errors "${SITE%/}/" -o home.html
-          grep -F '/SEO-Playbook/assets/site.css' home.html
-          grep -F 'data-measurement-production="1" data-measurement-provider="GTM-WGLH96J6"' home.html
-          grep -F '<meta name="google-site-verification" content="Er9ANId3K6sXEe1Z2nbrJC1qiZBqE7Qknp1RS0HwSyk">' home.html
-          curl --fail --retry 5 --retry-all-errors -D sitemap-headers.txt -o sitemap.xml -w '%{http_code} %{content_type}\n' "${SITE%/}/sitemap.xml" > sitemap-response.txt
-          cat sitemap-response.txt
-          grep -Ei '^200 (application|text)/xml([;[:space:]]|$)' sitemap-response.txt
           python3 - <<'PY'
+          import hashlib, json, os, time, socket
+          import urllib.request, urllib.error
           import xml.etree.ElementTree as ET
-          import urllib.request
-          import json, hashlib
+          from concurrent.futures import ThreadPoolExecutor
           from pathlib import Path
+
+          site = os.environ['SITE'].rstrip('/') + '/'
+          assert site == 'https://k41x0.github.io/SEO-Playbook/'
+          manifest = json.loads(Path('release-evidence/release-manifest.json').read_text())
           evidence = json.loads(Path('release-evidence/sitemap-evidence.json').read_text())
           inventory = json.loads(Path('release-evidence/inventory.json').read_text())
-          assert hashlib.sha256(Path('sitemap.xml').read_bytes()).hexdigest() == evidence['indexSha256']
-          expected = {r['canonical'] for r in inventory if r['indexable'] and r['sitemap']}
-          observed_partitions = set()
+          assert manifest['revision'] == os.environ['GITHUB_SHA']
+          hashes = {f['path']: f['sha256'] for f in manifest['files']}
+          transient = {429, 500, 502, 503, 504}
+
+          def fetch(address, expected_status=200, digest=None, mime=None):
+              for attempt in range(6):
+                  try:
+                      request = urllib.request.Request(address, headers={
+                          'Accept-Encoding': 'identity', 'Cache-Control': 'no-cache'})
+                      try:
+                          response = urllib.request.urlopen(request, timeout=30)
+                      except urllib.error.HTTPError as exc:
+                          if exc.code != expected_status:
+                              raise
+                          response = exc
+                      with response:
+                          assert response.status == expected_status, (address, response.status)
+                          assert response.url == address, (address, response.url)
+                          data = response.read()
+                          if mime:
+                              assert response.headers.get_content_type() in mime, address
+                          if digest and hashlib.sha256(data).hexdigest() != digest:
+                              raise RuntimeError('release hash mismatch')
+                          return data
+                  except urllib.error.HTTPError as exc:
+                      if exc.code not in transient:
+                          raise
+                      reason = f'HTTP {exc.code}'
+                  except (urllib.error.URLError, TimeoutError, socket.timeout, RuntimeError) as exc:
+                      reason = str(exc)
+                  print(f'{address}: attempt {attempt+1}/6 failed: {reason}', flush=True)
+                  if attempt == 5:
+                      raise RuntimeError(f'Delivery verification exhausted: {address}: {reason}')
+                  time.sleep(2 ** (attempt+1))
+
+          # Wait for the exact release homepage before inspecting its dependencies.
+          home = fetch(site, digest=hashes['index.html'])
+          for marker in (
+              b'/SEO-Playbook/assets/site.css',
+              b'data-measurement-production="1" data-measurement-provider="GTM-WGLH96J6"',
+              b'<meta name="google-site-verification" content="Er9ANId3K6sXEe1Z2nbrJC1qiZBqE7Qknp1RS0HwSyk">'):
+              assert marker in home, marker
+
+          xml_mime = ('application/xml', 'text/xml')
+          root = ET.fromstring(fetch(site+'sitemap.xml', digest=evidence['indexSha256'], mime=xml_mime))
           ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
-          site = 'https://k41x0.github.io/SEO-Playbook/'
-          root = ET.parse('sitemap.xml').getroot()
-          assert root.tag == ns + 'sitemapindex'
-          seen = set()
+          assert root.tag == ns+'sitemapindex'
+          expected = {r['canonical'] for r in inventory if r['indexable'] and r['sitemap']}
+          seen, observed_partitions = set(), set()
           for entry in root:
               loc = entry.findtext(ns+'loc')
               assert loc.startswith(site+'sitemap-') and loc.endswith('.xml')
-              with urllib.request.urlopen(loc, timeout=30) as response:
-                  assert response.status == 200 and response.url == loc
-                  assert response.headers.get_content_type() in ('application/xml','text/xml')
-                  data = response.read()
-                  name = loc.removeprefix(site)
-                  assert name not in observed_partitions
-                  observed_partitions.add(name)
-                  assert hashlib.sha256(data).hexdigest() == evidence['partitions'][name]['sha256']
-                  child = ET.fromstring(data)
+              name = loc.removeprefix(site)
+              assert name not in observed_partitions
+              observed_partitions.add(name)
+              child = ET.fromstring(fetch(loc, digest=evidence['partitions'][name]['sha256'], mime=xml_mime))
               assert child.tag == ns+'urlset'
               urls = [n.findtext(ns+'loc') for n in child]
               assert urls and len(urls)==len(set(urls)) and not seen.intersection(urls)
               assert all(u.startswith(site) for u in urls)
               seen.update(urls)
-              print(loc, len(urls))
+              print(loc, len(urls), flush=True)
           assert seen == expected and observed_partitions == set(evidence['partitions'])
-          print('Live sitemap exact inventory and hashes verified:',len(seen))
-          PY
-          curl --fail "${SITE%/}/seo-fundamentals/" -o domain.html
-          curl --fail "${SITE%/}/search/" -o search.html
-          test "$(curl -s -o /dev/null -w '%{http_code}' "${SITE%/}/__missing_foundation_probe__/")" = 404
-          python3 - <<'PY'
-          import json, hashlib, urllib.request, os
-          from concurrent.futures import ThreadPoolExecutor
-          from pathlib import Path
-          manifest=json.loads(Path("release-evidence/release-manifest.json").read_text())
-          assert manifest["revision"]==os.environ["GITHUB_SHA"]
-          site=os.environ["SITE"].rstrip("/")+"/"
-          assert site=="https://k41x0.github.io/SEO-Playbook/"
-          paths={"index.html","seo-fundamentals/index.html","search/index.html","assets/site.css","assets/search.js","assets/search-index.json","assets/search-index.bin","assets/social/root.png"}
-          files=[f for f in manifest["files"] if f["path"] in paths]
-          assert len(files)==len(paths)
-          def check(f):
-              address=site+f["path"].removesuffix("index.html") if f["path"].endswith("index.html") else site+f["path"]
-              with urllib.request.urlopen(urllib.request.Request(address,headers={"Accept-Encoding":"identity"}),timeout=30) as res:
-                  data=res.read()
-                  assert res.status==200 and res.url==address and hashlib.sha256(data).hexdigest()==f["sha256"], f["path"]
-              return f["path"]
+          print('Live sitemap exact inventory and hashes verified:', len(seen), flush=True)
+
+          fetch(site+'__missing_foundation_probe__/', expected_status=404)
+          paths = {"index.html","seo-fundamentals/index.html","search/index.html","assets/site.css","assets/search.js","assets/search-index.json","assets/search-index.bin","assets/social/root.png"}
+          assert paths <= hashes.keys()
+          def check(path):
+              address = site + path.removesuffix('index.html')
+              fetch(address, digest=hashes[path])
+              return path
           with ThreadPoolExecutor(max_workers=4) as pool:
-              print("Sampled deployed release hashes:",list(pool.map(check,files)))
+              print('Sampled deployed release hashes:', list(pool.map(check, sorted(paths))), flush=True)
           PY
