@@ -39,6 +39,7 @@ jobs:
           npm ci --prefix tools/lighthouse --no-audit --no-fund
           npm audit --prefix tools/lighthouse --audit-level=low
   build:
+    needs: preflight
     if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -188,7 +189,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import hashlib, json, os, time, socket
-          import urllib.request, urllib.error
+          import urllib.request, urllib.error, http.client
           import xml.etree.ElementTree as ET
           from concurrent.futures import ThreadPoolExecutor
           from pathlib import Path
@@ -227,10 +228,10 @@ jobs:
                               raise RuntimeError('release hash mismatch')
                           return data
                   except urllib.error.HTTPError as exc:
-                      if exc.code not in transient:
+                      if exc.code not in transient and not (expected_status == 200 and exc.code == 404):
                           raise
                       reason = f'HTTP {exc.code}'
-                  except (urllib.error.URLError, TimeoutError, socket.timeout, RuntimeError) as exc:
+                  except (urllib.error.URLError, TimeoutError, socket.timeout, http.client.IncompleteRead, http.client.RemoteDisconnected, RuntimeError) as exc:
                       reason = str(exc)
                   print(f'{address}: attempt {attempt+1}/6 failed: {reason}', flush=True)
                   if attempt == 5:

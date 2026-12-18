@@ -53,9 +53,9 @@ test('public groups cover actual domain inventory exactly, ambiguous mappings fa
  const incomplete=load('<h3>Group A — Example</h3><p><a href="'+url(children[0])+'">Only one</a></p>',null,false);
  assert.equal(groupTopics(incomplete,children)[0].label,null);assert.equal(groupTopics(incomplete,children)[0].items.length,children.length);
 });
-test('all three page roles preserve actual rendered authored nodes, anchors and metadata',async()=>{
- const {metadata}=loadMetadata(rows),groups=new Map([[domain.id,groupTopics(await renderContent(domain),children)]]);
- for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='domain:02'),rows.find(t=>t.id==='domain:03'),rows.find(t=>t.id==='domain:04'),rows.find(t=>t.id==='domain:05'),rows.find(t=>t.id==='topic:01.1'),rows.find(t=>t.id==='topic:01.2'),rows.find(t=>t.id==='topic:01.3'),domain,children.find(t=>t.id==='topic:07.5')]){
+for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='domain:02'),rows.find(t=>t.id==='domain:03'),rows.find(t=>t.id==='domain:04'),rows.find(t=>t.id==='domain:05'),rows.find(t=>t.id==='topic:01.1'),rows.find(t=>t.id==='topic:01.2'),rows.find(t=>t.id==='topic:01.3'),domain,children.find(t=>t.id==='topic:07.5')]){
+ test('presentation preserves authored nodes, anchors and metadata: '+r.id,async()=>{
+  const {metadata}=loadMetadata(rows),groups=new Map([[domain.id,groupTopics(await renderContent(domain),children)]]);
   const content=await renderContent(r),original=content.html(),$=load(page(r,content,metadata[r.id].description,metadata[r.id].title,groups));
   assert.deepEqual(observePageElements($,r,metadata[r.id]).failures,[]);
   assert.equal($('main h1').text(),r.h1??r.title);assert.equal($('main').length,1);
@@ -86,7 +86,7 @@ test('all three page roles preserve actual rendered authored nodes, anchors and 
    assert.equal($('main h1').text(),'SEO Playbook: Probably Not Another SEO Guru Guide by k41');
    assert.equal($('head meta[name=description]').attr('content'),'SEO Playbook by k41 is an evidence-driven knowledge base for search engine optimization (SEO), search engines, information retrieval, and AI-powered search.');
    assert.deepEqual(authored.find('a[href]').map((_,e)=>$(e).attr('href')).get(),rows.filter(t=>t.type==='domain').map(url));
-   assert.equal($('.knowledge-content a[href="'+url(rows.find(t=>t.id==='domain:01'))+'"]').length,1);
+   assert.equal(authored.find('a[href="'+url(rows.find(t=>t.id==='domain:01'))+'"]').length,1);
    for(const arc of rows.filter(t=>t.type==='domain')){
     const number=arc.id.split(':')[1],a=authored.find('a[href="'+url(arc)+'"]');
     assert.equal(a.find('.arc-number').text(),'Arc '+number);
@@ -106,7 +106,7 @@ test('all three page roles preserve actual rendered authored nodes, anchors and 
    assert.equal(authored.find('.chapter-card').length,count);
    assert.equal($('nav.toc').length,0);
    assert.deepEqual(authored.find('h3 a').map((_,e)=>$(e).attr('href')).get(),topics(r).map(url));
-   for(const chapter of topics(r))assert.equal($('.knowledge-content a[href="'+url(chapter)+'"]').length,1);
+   for(const chapter of topics(r))assert.equal(authored.find('a[href="'+url(chapter)+'"]').length,1,r.id+': discovery link '+chapter.id);
    assert.equal(authored.find('.chapter-card p').length>=count*2,true);
    if(isArc01){
     for(const id of ['domain-purpose','approach','knowledge-structure','scope-boundaries','documentation-standards','content-navigation','relationships-between-topics'])assert.equal($('[id="'+id+'"]').length,1);
@@ -119,7 +119,7 @@ test('all three page roles preserve actual rendered authored nodes, anchors and 
     for(const card of authored.find('.chapter-card').toArray())assert.equal($(card).children('h3').length,1);
     for(const id of ['domain-purpose','scope','knowledge-structure','information-retrieval-conceptual-model','canonical-ownership-cross-domain-integration'])assert.equal($('[id="'+id+'"]').length,1);
    }else if(isArc05){
-    assert.equal($('.knowledge-content h2').map((_,e)=>$(e).text()).get().join('|'),'Understand What People Search For—and Why|Knowledge Architecture|How Keyword Research Connects|Beyond Keyword Research|References');
+    assert.equal($('.knowledge-content h2').map((_,e)=>$(e).text()).get().join('|'),'Understand What People Search For—and Why|Knowledge Architecture|How Keyword Research Connects|Beyond Keyword Research');
     for(const card of authored.find('.chapter-card').toArray())assert.equal($(card).children('h3').length,1);
     for(const id of ['domain-purpose','scope-and-ownership','domain-structure','research-principles','development-status','related-domains'])assert.equal($('[id="'+id+'"][data-legacy-anchor="1"]').length,1);
    }else{
@@ -153,8 +153,8 @@ test('all three page roles preserve actual rendered authored nodes, anchors and 
   }
   restoreAuthoredContent($,$('.knowledge-content'));
   assert.equal($('.knowledge-content').html(),original);
- }
-});
+ });
+}
 test('generated discovery ID collision fails closed',()=>{
  assert.throws(()=>presentContent(rows[0],load('<h2 id="knowledge-discovery">Existing</h2>',null,false),new Map()),/conflicts/);
 });
@@ -169,3 +169,13 @@ test('reviewed Arc Chapter discovery fails closed for missing or reordered inven
 
 // Supporting pages are deliberately scoped; FAQ is retired pending demonstrated reader need.
 test('supporting navigation excludes the retired FAQ scaffold',()=>{assert.deepEqual(footerPages.map(p=>p.route),['editorial-policy/','about/','disclaimer/','ecosystem/','privacy-policy/']);});
+
+test('contextual chapter links outside discovery preserve authored content without duplicating discovery',async()=>{
+ const r=rows.find(t=>t.id==='domain:05'),chapter=topics(r).find(t=>t.id==='topic:05.4'),href=url(chapter),source=await renderContent(r);
+ const {metadata}=loadMetadata(rows),$=load(page(r,source,metadata[r.id].description,metadata[r.id].title,new Map()));
+ assert.equal($('#knowledge-discovery a[href="'+href+'"]').length,1);
+ assert.ok($('.knowledge-content a[href="'+href+'"]').length>1);
+ const duplicate=await renderContent(r);
+ duplicate('h3 a[href="'+href+'"]').parent().after('<p><a href="'+href+'">Duplicate discovery link</a></p>');
+ assert.throws(()=>presentContent(r,duplicate,new Map()),/inventory mismatch/);
+});
