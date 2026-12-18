@@ -156,6 +156,56 @@ if(r.id==='topic:02.12'){
  heading.before('<span id="related-topics" data-legacy-anchor="1"></span>');
 }
 
+// Preserve pre-SP-026 Chapter 05.6 fragments after editorial restructuring.
+// Raw Markdown HTML is not retained in the current rendering pipeline.
+if(r.id==='topic:05.6'){
+ const aliases={
+   "1-what-is-serp-based-intent-analysis": "1. What Is SERP Analysis in SEO?",
+   "2-what-to-observe-on-a-serp": "3. What to Look for When Analyzing SERPs",
+   "21-result-type": "3.1 Search Result Types",
+   "22-destination-page-type": "3.2 Destination Page Types",
+   "23-result-level-evidence": "3.4 User Goals and Task Completion",
+   "24-serp-composition-and-result-diversity": "3.5 Result Diversity and Dominant Patterns",
+   "3-set-the-observation-context-before-searching": "5. How to Establish a SERP Observation Protocol",
+   "31-use-a-consistent-observation-protocol": "5. How to Establish a SERP Observation Protocol",
+   "32-treat-personalization-and-context-honestly": "4.4 Personalization and Search State",
+   "4-how-to-validate-an-intent-hypothesis": "6. How to Determine Search Intent From SERPs",
+   "41-match-result-patterns-to-the-proposed-intent": "6. How to Determine Search Intent From SERPs",
+   "42-inspect-more-than-the-first-result": "3.5 Result Diversity and Dominant Patterns",
+   "43-inspect-the-destination-when-the-snippet-is-ambiguous": "5.4 Capture Results and Inspect Destinations",
+   "44-record-contradictory-evidence": "6.7 Recognizing Contradictory Evidence",
+   "5-a-practical-serp-validation-workflow": "7. A Practical SERP Analysis Workflow",
+   "step-1--select-queries-that-need-validation": "Step 1 — Establish an Intent Hypothesis",
+   "step-3--capture-the-serp": "Step 3 — Collect and Document Search Results",
+   "step-4--classify-the-result-set": "Step 5 — Identify Recurring and Competing Patterns",
+   "step-5--compare-the-serp-with-the-055-hypothesis": "Step 7 — Determine the Validation Outcome",
+   "step-6--update-confidence-and-rationale": "Step 8 — Update Confidence and Record the Decision",
+   "step-7--hand-off-to-clustering": "11.3 Handoff to Keyword Clustering",
+   "6-worked-example-best-espresso-grinder": "9. Worked Example: SERP Analysis for Search Intent",
+   "initial-hypothesis-from-055": "9.1 Initial Intent Hypotheses",
+   "illustrative-serp-observation": "9.2 Hypothetical SERP Observations",
+   "validation-outcome": "9.4 Revising Intent Hypotheses",
+   "what-this-example-does-not-prove": "2. What SERPs Can and Cannot Tell You",
+   "7-common-serp-analysis-mistakes": "10. Common SERP Analysis Mistakes",
+   "71-treating-one-serp-snapshot-as-universal-truth": "10.1 Treating One SERP as Universal Truth",
+   "72-assuming-the-first-result-defines-intent": "10.2 Copying the Highest-Ranking Page",
+   "73-confusing-a-serp-feature-with-the-underlying-intent": "10.3 Confusing SERP Features With Search Intent",
+   "74-treating-titles-and-snippets-as-exact-page-descriptions": "3.3 Content Formats and Information Presentation",
+   "75-assuming-similar-keywords-must-share-intent": "10.7 Premature Keyword Clustering",
+   "76-treating-serp-composition-as-a-ranking-factor-disclosure": "2.3 Why Rankings Do Not Reveal Ranking Factors",
+   "77-ignoring-market-and-device-context": "4.2 Language and Device",
+   "78-turning-a-result-count-into-a-fake-precision-score": "10.5 Turning Result Counts Into Fake Probabilities",
+   "79-confusing-search-performance-data-with-a-live-serp-audit": "10.6 Confusing Search Console Data With SERP Observations",
+   "8-output-and-handoff": "11. SERP Analysis Deliverables and Research Handoff",
+   "key-takeaways": "Summary",
+   "related-topics": "Related Chapters"
+ };
+ for(const [legacy,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+legacy+'"]').length)throw Error('Chapter 05.6 compatibility anchor mismatch: '+legacy);
+  heading.before('<span id="'+legacy+'" data-legacy-anchor="1"></span>');
+ }
+}
 if(r.id==='topic:05.5'){
  // Preserve pre-SP-026 Chapter 05.5 H2/H3 fragments after the editorial rewrite.
  // Target matching uses visible headings; source Markdown HTML is not rendered.
