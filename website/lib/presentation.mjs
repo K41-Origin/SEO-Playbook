@@ -37,12 +37,6 @@ export const footerPages=[
   "description": "Understand the scope, limitations, and responsible use of SEO-Playbook by k41, including SEO advice, research findings, data, and search performance claims."
  },
  {
-  "route": "faq/",
-  "source": "FAQ.md",
-  "title": "FAQ",
-  "description": "Frequently asked questions about SEO Playbook by k41 and its knowledge architecture."
- },
- {
   "route": "ecosystem/",
   "source": "ECOSYSTEM.md",
   "title": "Ecosystem",
