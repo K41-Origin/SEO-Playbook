@@ -99,7 +99,7 @@ if(r.id==='domain:06'){
   heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
  }
 }
-if(r.id.startsWith('topic:06.')){
+if(r.id?.startsWith('topic:06.')){
  const aliases={
   'topic:06.1':'061--introduction-to-serps--serp-anatomy',
   'topic:06.2':'062--organic-search-result-elements--presentation',
