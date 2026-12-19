@@ -171,6 +171,47 @@ if(r.id==='topic:06.1'){
  }
 }
 
+// Preserve Chapter 06.2 historic heading fragments after its SP-026 rewrite.
+// Raw Markdown HTML is discarded by the public renderer; emit aliases in HTML.
+if(r.id==='topic:06.2'){
+ const aliases={
+  "1-scope-the-individual-result-not-the-whole-serp": "1. What Are Organic Search Results?",
+  "2-a-practical-model-of-a-standard-organic-result": "2. Anatomy of an Organic Search Result",
+  "3-source-attribution-identifying-the-publisher-and-destination": "3. Source Attribution: Site Names, Favicons, and Breadcrumbs",
+  "33-visible-url-domain-and-breadcrumb": "3.3 Visible URL and Domain",
+  "4-title-link-the-clickable-destination-label": "4. Title Links in Search Results",
+  "41-title-link-is-not-always-the-html-title": "4.1 Title Link vs. HTML Title Tag",
+  "42-why-a-title-link-may-change": "4.3 Why Google Displays a Different Title Link",
+  "5-snippet-a-query-relevant-content-preview": "5. Search Result Snippets",
+  "51-snippets-are-not-synonymous-with-meta-descriptions": "5.1 Snippet vs. Meta Description",
+  "52-snippet-length-and-truncation": "5.3 Snippet Length and Truncation",
+  "53-publisher-controls-are-not-display-guarantees": "5.4 Snippet Controls and Limitations",
+  "6-byline-date-a-search-displayed-date-estimate": "6.1 Byline Dates",
+  "7-sitelinks-additional-navigation-under-a-result": "6.2 Sitelinks",
+  "8-optional-extensions-images-and-rich-attributes": "6. Additional Organic Search Result Elements",
+  "81-text-result-image": "6.3 Text-Result Images",
+  "82-rich-attributes": "6.4 Rich Attributes",
+  "9-a-worked-example-reading-one-organic-result": "8.1 Worked Example: Reading One Organic Result",
+  "10-how-to-observe-and-record-organic-result-components": "8.2 Recording Search Result Components",
+  "11-common-misreadings": "9.3 What Search Appearance Cannot Tell You",
+  "111-the-title-link-is-the-html-title": "4.1 Title Link vs. HTML Title Tag",
+  "112-the-meta-description-is-the-snippet": "5.1 Snippet vs. Meta Description",
+  "113-a-changed-snippet-means-the-page-changed": "5.2 Query-Dependent Snippet Generation",
+  "114-the-breadcrumb-must-appear-on-every-device": "7.2 Desktop vs. Mobile",
+  "115-sitelinks-can-be-manually-assigned": "6.2 Sitelinks",
+  "116-a-favicon-or-site-name-proves-trustworthiness": "3.2 Favicon",
+  "117-every-organic-result-should-show-every-component": "2.2 Optional Search Result Elements",
+  "118-a-serp-component-reveals-the-ranking-formula": "9.3 What Search Appearance Cannot Tell You",
+  "12-ownership-boundaries-and-handoffs": "9. From Search Appearance to SEO Decisions",
+  "key-takeaways": "Summary"
+};
+ for(const [legacy,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+legacy+'"]').length)throw Error('Chapter 06.2 compatibility anchor mismatch: '+legacy);
+  heading.before('<span id="'+legacy+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve pre-SP-026 Chapter 05.8 H2/H3 inbound fragments after the editorial rewrite.
 // Markdown raw HTML anchors are discarded by the current renderer; inject aliases in generated HTML.
 if(r.id==='topic:05.8'){
