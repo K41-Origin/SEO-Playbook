@@ -286,6 +286,29 @@ if(r.id==='topic:06.4'){
  }
 }
 
+// Preserve Chapter 06.5 legacy heading fragments after its SP-026 rewrite.
+// Raw Markdown HTML anchors are discarded by the public renderer; inject aliases in HTML.
+if(r.id==='topic:06.5'){
+ const aliases={
+  "1-what-a-knowledge-panel-is": "1. What Is a Google Knowledge Panel?",
+  "2-knowledge-panels-and-entity-oriented-presentation": "2. Anatomy of a Google Knowledge Panel",
+  "3-knowledge-panels-featured-snippets-and-other-similar-displays": "4. Knowledge Panels vs. Other SERP Features",
+  "4-information-sources-and-attribution": "3.1 Where Does Knowledge Panel Information Come From?",
+  "5-how-google-generates-and-displays-knowledge-panels": "3. How Google Generates Knowledge Panels",
+  "6-claiming-verification-and-suggesting-corrections": "6. How to Claim a Google Knowledge Panel",
+  "7-knowledge-panels-versus-google-business-profiles": "4.3 Knowledge Panels vs. Google Business Profiles",
+  "8-structured-data-entities-and-common-seo-misreadings": "5.3 What Organization Structured Data Can Influence",
+  "9-observing-and-auditing-knowledge-panels": "9. How to Observe and Audit Knowledge Panels",
+  "10-canonical-ownership-boundaries": "9.3 Measure Outcomes Without Inventing Causality",
+  "key-takeaways": "Summary"
+};
+ for(const [legacy,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+legacy+'"]').length)throw Error('Chapter 06.5 compatibility anchor mismatch: '+legacy);
+  heading.before('<span id="'+legacy+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve pre-SP-026 Chapter 05.8 H2/H3 inbound fragments after the editorial rewrite.
 // Markdown raw HTML anchors are discarded by the current renderer; inject aliases in generated HTML.
 if(r.id==='topic:05.8'){
