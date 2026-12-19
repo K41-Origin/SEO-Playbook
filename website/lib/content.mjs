@@ -212,6 +212,56 @@ if(r.id==='topic:06.2'){
  }
 }
 
+// Preserve Chapter 06.3 historic heading fragments after its SP-026 rewrite.
+// Raw Markdown HTML anchors are discarded by the public renderer; emit aliases in HTML.
+if(r.id==='topic:06.3'){
+ const aliases={
+   "1-scope-markup-eligibility-and-visible-search-appearance": "1. What Are Rich Results?",
+   "2-structured-data-as-an-input-to-search-appearance": "2. How Structured Data Supports Rich Results",
+   "3-verify-the-current-google-search-feature-set": "3. Common Types of Google Rich Results",
+   "4-what-counts-as-a-rich-result": "1. What Are Rich Results?",
+   "41-rich-result-vs-standard-organic-result": "1.1 Rich Results vs. Rich Snippets",
+   "42-rich-result-vs-featured-snippet": "1.2 Rich Results vs. Other SERP Features",
+   "43-rich-result-vs-knowledge-panel": "1.2 Rich Results vs. Other SERP Features",
+   "5-the-eligibility-model-five-states-that-must-not-be-collapsed": "4. How Rich Result Eligibility Works",
+   "6-general-eligibility-conditions": "4.2 General and Feature-Specific Requirements",
+   "61-the-markup-must-describe-the-actual-page": "4.2 General and Feature-Specific Requirements",
+   "62-required-properties-must-be-present": "4.2 General and Feature-Specific Requirements",
+   "63-content-and-spam-policies-still-apply": "4.2 General and Feature-Specific Requirements",
+   "64-google-must-be-able-to-access-the-relevant-page-and-data": "4.2 General and Feature-Specific Requirements",
+   "65-use-the-most-specific-applicable-type": "4.2 General and Feature-Specific Requirements",
+   "66-feature-specific-rules-can-narrow-eligibility": "4.2 General and Feature-Specific Requirements",
+   "7-why-valid-structured-data-may-not-appear": "5. Why Valid Structured Data May Not Produce Rich Results",
+   "71-eligibility-is-not-a-display-guarantee": "5.3 Context-Dependent Result Selection",
+   "72-the-markup-does-not-match-the-main-content": "5.1 Unsupported Features and Content Mismatches",
+   "73-the-feature-has-additional-requirements": "5.1 Unsupported Features and Content Mismatches",
+   "74-google-has-not-processed-the-latest-version-yet": "5.2 Processing, Access, and Policy Limitations",
+   "75-the-feature-has-changed-or-been-retired": "7. Why Rich Result Features Change",
+   "8-interpreting-validation-and-search-appearance": "6.1 Choose the Right Validation Tool",
+   "9-feature-availability-is-not-static-documented-examples": "7. Why Rich Result Features Change",
+   "91-faq-and-how-to-rich-results": "7.1 FAQ and How-To Rich Results",
+   "92-retired-structured-data-search-appearances-in-2025": "7.2 Structured Data Feature Retirements",
+   "93-dataset-and-practice-problem-clarifications": "7.2 Structured Data Feature Retirements",
+   "10-a-practical-evaluation-framework": "6.2 A Practical Diagnostic Workflow",
+   "11-common-misreadings": "8. Rich Results, Rankings, and SEO Performance",
+   "111-schemaorg-supports-it-so-google-supports-it": "2.1 Schema.org Vocabulary vs. Google Search Support",
+   "112-valid-markup-guarantees-a-rich-result": "4.3 Eligibility vs. Actual Display",
+   "113-more-properties-mean-better-seo": "4.2 General and Feature-Specific Requirements",
+   "114-structured-data-is-a-direct-ranking-boost": "8.1 Search Appearance vs. Organic Ranking",
+   "115-a-successful-test-means-google-has-indexed-it": "6.1 Choose the Right Validation Tool",
+   "116-a-warning-means-the-markup-is-useless": "6.1 Choose the Right Validation Tool",
+   "117-retired-search-support-makes-the-schema-type-useless-everywhere": "7.3 Checking Current Feature Availability",
+   "118-every-rich-looking-serp-element-comes-from-structured-data": "1.2 Rich Results vs. Other SERP Features",
+   "12-ownership-boundaries-and-handoffs": "9. From Rich Result Eligibility to SEO Decisions",
+   "key-takeaways": "Summary"
+ };
+ for(const [legacy,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+legacy+'"]').length)throw Error('Chapter 06.3 compatibility anchor mismatch: '+legacy);
+  heading.before('<span id="'+legacy+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve pre-SP-026 Chapter 05.8 H2/H3 inbound fragments after the editorial rewrite.
 // Markdown raw HTML anchors are discarded by the current renderer; inject aliases in generated HTML.
 if(r.id==='topic:05.8'){
