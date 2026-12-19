@@ -113,9 +113,9 @@ if(r.id.startsWith('topic:06.')){
   'topic:06.10':'0610--interactive-serp--query-refinement-features',
   'topic:06.11':'0611--ai-powered-serp-features--search-experiences'
  };
- const h1=$('h1').first(),related=$('h2#related-chapters'),old=aliases[r.id];
- if(h1.length!==1||related.length!==1||!old||$('[id="'+old+'"],[id="related-topics"]').length)throw Error('Chapter 06 compatibility anchor mismatch: '+r.id);
- h1.before('<span id="'+old+'" data-legacy-anchor="1"></span>');
+ const related=$('h2#related-chapters'),old=aliases[r.id];
+ if(related.length!==1||!old||$('[id="'+old+'"],[id="related-topics"]').length)throw Error('Chapter 06 compatibility anchor mismatch: '+r.id);
+ $.root().prepend('<span id="'+old+'" data-legacy-anchor="1"></span>');
  related.before('<span id="related-topics" data-legacy-anchor="1"></span>');
  if(r.id==='topic:06.11'){
   const firstSection=$('h2').first();
