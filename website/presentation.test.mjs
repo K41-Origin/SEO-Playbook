@@ -53,7 +53,7 @@ test('public groups cover actual domain inventory exactly, ambiguous mappings fa
  const incomplete=load('<h3>Group A — Example</h3><p><a href="'+url(children[0])+'">Only one</a></p>',null,false);
  assert.equal(groupTopics(incomplete,children)[0].label,null);assert.equal(groupTopics(incomplete,children)[0].items.length,children.length);
 });
-for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='domain:02'),rows.find(t=>t.id==='domain:03'),rows.find(t=>t.id==='domain:04'),rows.find(t=>t.id==='domain:05'),rows.find(t=>t.id==='topic:01.1'),rows.find(t=>t.id==='topic:01.2'),rows.find(t=>t.id==='topic:01.3'),rows.find(t=>t.id==='topic:06.11'),domain,children.find(t=>t.id==='topic:07.5')]){
+for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='domain:02'),rows.find(t=>t.id==='domain:03'),rows.find(t=>t.id==='domain:04'),rows.find(t=>t.id==='domain:05'),rows.find(t=>t.id==='domain:06'),rows.find(t=>t.id==='topic:01.1'),rows.find(t=>t.id==='topic:01.2'),rows.find(t=>t.id==='topic:01.3'),...rows.filter(t=>t.id.startsWith('topic:06.')),domain,children.find(t=>t.id==='topic:07.5')]){
  test('presentation preserves authored nodes, anchors and metadata: '+r.id,async()=>{
   const {metadata}=loadMetadata(rows),groups=new Map([[domain.id,groupTopics(await renderContent(domain),children)]]);
   const content=await renderContent(r),original=content.html(),$=load(page(r,content,metadata[r.id].description,metadata[r.id].title,groups));
@@ -123,7 +123,7 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
     for(const card of authored.find('.chapter-card').toArray())assert.equal($(card).children('h3').length,1);
     for(const id of ['domain-purpose','scope-and-ownership','domain-structure','research-principles','development-status','related-domains'])assert.equal($('[id="'+id+'"][data-legacy-anchor="1"]').length,1);
    }else if(isArc06){
-     assert.equal($('.knowledge-content h2').map((_,e)=>$(e).text()).get().join('|'),'Understand What Search Engines Actually Show You|Knowledge Architecture|How SERP Features Connect|Beyond SERP Features|References');
+     assert.equal($('.knowledge-content h2').map((_,e)=>$(e).text()).get().join('|'),'Understand What Search Engines Actually Show You|Knowledge Architecture|How SERP Features Connect|Beyond SERP Features');
      for(const card of authored.find('.chapter-card').toArray())assert.equal($(card).children('h3').length,1);
     for(const id of ['domain-purpose','scope-and-ownership','domain-structure','documentation-and-research-principles','related-domains','development-status'])assert.equal($('[id="'+id+'"][data-legacy-anchor="1"]').length,1);
    }else{
@@ -131,6 +131,12 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
     for(const card of authored.find('.chapter-card').toArray())assert.equal($(card).children('h3').length,1);
    }
   }else if(r.type==='domain')assert.equal($('[data-generated-navigation="1"]').length,1);
+  if(r.id.startsWith('topic:06.')){
+   assert.match(r.title,/^06\.\d+ — /);
+   assert.notEqual(r.h1,r.title);
+   assert.equal($('h2#related-chapters').length,1);
+   assert.equal($('#related-topics[data-legacy-anchor="1"]').length,1);
+  }
   if(r.id==='topic:06.11'){
    for(const alias of ['0611--ai-powered-serp-features--search-experiences','related-topics','scope'])assert.equal($('[id="'+alias+'"][data-legacy-anchor="1"]').length,1);
   }
