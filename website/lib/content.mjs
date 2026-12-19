@@ -138,6 +138,73 @@ if(r.id==='topic:05.8'){
  }
 }
 
+// Preserve pre-SP-026 Chapter 05.9 H2/H3 fragments after SP-026 editorial restructuring.
+// Markdown raw HTML anchors are discarded by the current renderer; inject compatibility aliases.
+if(r.id==='topic:05.9'){
+ const aliases={
+   "1-what-is-keyword-to-page-mapping": "1. What Is Keyword Mapping?",
+   "2-where-059-fits-in-domain-05": "2. Where Keyword Mapping Fits in Keyword Research",
+   "ownership-boundaries": "13. What Keyword Mapping Does Not Decide",
+   "3-the-core-mapping-principle-match-the-need-not-just-the-keyword": "3. Match the Search Need, Not Just the Keyword",
+   "4-the-mapping-unit-and-relationship-model": "4. Keyword-to-Page Mapping Models",
+   "41-one-cluster--one-primary-page": "4.1 One Cluster, One Primary Page",
+   "42-multiple-clusters--one-page": "4.2 Multiple Clusters, One Page",
+   "43-one-broad-topic--multiple-pages": "4.3 One Broad Topic, Multiple Pages",
+   "44-one-query--multiple-plausible-destinations": "4.4 One Query, Multiple Plausible Destinations",
+   "45-no-suitable-page": "4.5 No Suitable Page",
+   "5-build-and-review-the-page-inventory": "5. How to Build a Page Inventory",
+   "51-inventory-sources": "5.1 Page Inventory Sources",
+   "52-recommended-page-inventory-fields": "5.2 Essential Page Inventory Fields",
+   "53-verify-url-and-page-state": "5.3 Page Status and Verification",
+   "6-evaluate-candidate-page-fit": "6. How to Evaluate Keyword-to-Page Fit",
+   "61-search-task-alignment": "6.1 Search-Task Alignment",
+   "62-page-purpose-and-scope": "6.2 Page Purpose and Scope",
+   "63-content-coverage-and-usefulness": "6.3 Content Coverage and Usefulness",
+   "64-serp-and-destination-page-fit": "6.4 SERP and Destination-Page Fit",
+   "65-existing-visibility-and-page-history": "6.5 Existing Visibility and Page History",
+   "66-business-and-operational-fit": "6.6 Business and Operational Fit",
+   "7-choose-the-mapping-decision": "7. Choosing the Right Keyword Mapping Decision",
+   "71-existing-page-vs-new-page": "7.2 Existing Page vs. New Page",
+   "72-consolidation-is-not-automatic-deletion": "7.3 Content Consolidation and Separation",
+   "81-types-of-mapping-conflict": "8.2 Types of Mapping Conflicts",
+   "82-how-to-investigate-overlapping-urls": "8.3 How to Investigate Overlapping URLs",
+   "83-possible-responses": "8.5 Choosing an Evidence-Based Response",
+   "84-do-not-confuse-query-overlap-with-duplicate-urls": "8.6 Keyword Mapping vs. URL Canonicalization",
+   "9-a-repeatable-keyword-to-page-mapping-workflow": "9. How to Do Keyword Mapping: A Practical Workflow",
+   "step-1--import-prioritized-clusters": "9.1 Import Prioritized Clusters",
+   "step-2--define-mapping-context": "9.2 Define the Mapping Context",
+   "step-3--build-the-page-inventory": "9.3 Build and Verify the Page Inventory",
+   "step-4--generate-candidate-matches": "9.4 Generate Candidate Matches",
+   "step-5--evaluate-candidate-fit": "9.5 Evaluate Candidate Page Fit",
+   "step-6--assign-one-mapping-decision": "9.6 Assign a Mapping Decision",
+   "step-7--check-conflicts-across-the-map": "9.7 Investigate Cross-Page Conflicts",
+   "step-8--validate-the-page-architecture": "9.8 Review Proposed Page Relationships",
+   "step-9--prepare-the-handoff": "9.9 Prepare the Research Handoff",
+   "step-10--preserve-version-and-review-history": "9.10 Preserve Decision and Review History",
+   "10-worked-example-home-espresso-grinder-clusters": "10. Worked Example: Mapping Espresso Grinder Keywords",
+   "candidate-mapping": "10.4 Final Keyword Mapping Table",
+   "what-the-example-demonstrates": "10.5 Mapping Conflicts and Uncertainty",
+   "11-research-deliverables": "11. Keyword Mapping Templates and Research Deliverables",
+   "111-keyword-to-page-mapping-table": "11.1 Keyword-to-Page Mapping Table",
+   "112-page-inventory": "11.2 Page Inventory Template",
+   "113-mapping-conflict-register": "11.3 Mapping Conflict Register",
+   "114-research-handoff-summary": "11.4 Research Handoff Summary",
+   "115-minimum-handoff-quality": "11.5 Minimum Handoff Quality",
+   "12-common-mapping-mistakes": "12. Common Keyword Mapping Mistakes",
+   "124-treating-search-volume-as-page-priority": "12.4 Confusing Demand with Page Fit",
+   "125-treating-search-console-overlap-as-proof-of-cannibalization": "12.5 Treating Query Overlap as Cannibalization",
+   "129-skipping-the-handoff": "12.9 Skipping the Research Handoff",
+   "13-what-059-does-not-own": "13. What Keyword Mapping Does Not Decide",
+   "key-takeaways": "Summary",
+   "related-topics": "Related Chapters"
+ };
+ for(const [legacy,targetTitle] of Object.entries(aliases)){
+  const target=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(target.length!==1||$('[id="'+legacy+'"]').length)throw Error('Chapter 05.9 compatibility anchor mismatch: '+legacy);
+  target.before('<span id="'+legacy+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve Chapter 05.7 historic closing-section fragment IDs after SP-026 rewrite.
 if(r.id==='topic:05.7'){
  const aliases={'key-takeaways':'summary','related-topics':'related-chapters'};
