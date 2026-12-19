@@ -262,6 +262,30 @@ if(r.id==='topic:06.3'){
  }
 }
 
+// Preserve Chapter 06.4 historic heading fragments after its SP-026 substantive rewrite.
+// Raw Markdown HTML anchors are discarded by the public renderer; emit compatibility IDs in HTML.
+if(r.id==='topic:06.4'){
+ const aliases={
+  "1-what-a-featured-snippet-is":"1. What Are Featured Snippets?",
+  "2-featured-snippets-direct-answers-and-other-serp-features":"3. Featured Snippets vs. Other Direct Answers",
+  "3-where-featured-snippets-appear":"1.3 Where Google Displays Featured Snippets",
+  "4-visible-structure-and-source-attribution":"2.4 Source Attribution and Destination Behavior",
+  "5-how-google-selects-featured-snippets":"4. How Google Selects Featured Snippets",
+  "6-eligibility-is-not-display":"4.2 Search Availability vs. Feature Selection",
+  "7-snippet-controls-and-publisher-limitations":"6. How to Control or Remove Featured Snippets",
+  "8-featured-snippet-policies-and-reliability":"7. Featured Snippet Accuracy, Policies, and Limitations",
+  "9-serp-observation-and-documentation":"8.3 SERP Observation and Measurement Limits",
+  "10-common-misreadings":"7.3 Common Featured Snippet Myths",
+  "11-canonical-ownership-boundaries":"9. From Featured Snippet Optimization to SEO Decisions",
+  "key-takeaways":"Summary"
+ };
+ for(const [legacy,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+legacy+'"]').length)throw Error('Chapter 06.4 compatibility anchor mismatch: '+legacy);
+  heading.before('<span id="'+legacy+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve pre-SP-026 Chapter 05.8 H2/H3 inbound fragments after the editorial rewrite.
 // Markdown raw HTML anchors are discarded by the current renderer; inject aliases in generated HTML.
 if(r.id==='topic:05.8'){
