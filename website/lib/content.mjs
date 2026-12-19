@@ -124,6 +124,53 @@ if(r.id.startsWith('topic:06.')){
  }
 }
 
+// Preserve Chapter 06.1 pre-rewrite H2/H3 fragments through descriptive restructuring.
+// Raw Markdown anchors are not emitted by remark-rehype; keep them in generated HTML.
+if(r.id==='topic:06.1'){
+ const aliases={
+  "1-what-is-a-search-engine-results-page": "1. What Is a SERP and Why Does It Matter?",
+  "2-why-serp-anatomy-matters": "1.3 Why SERP Anatomy Matters for SEO",
+  "3-a-practical-structural-model-of-a-serp": "2. The Anatomy of a Search Engine Results Page",
+  "4-major-serp-regions-and-components": "2. The Anatomy of a Search Engine Results Page",
+  "41-search-and-navigation-area": "2.1 Search Controls and Navigation",
+  "42-main-results-area": "2.2 Main and Supplementary Result Regions",
+  "43-supplementary-and-side-regions": "2.2 Main and Supplementary Result Regions",
+  "44-continuation-and-refinement-area": "2.5 Continuation and Refinement Controls",
+  "5-what-counts-as-a-result": "3. Organic Results, Paid Ads, and SERP Features",
+  "51-organic-search-results": "3.1 Organic Search Results",
+  "52-paid-search-advertisements": "3.2 Paid Search Advertisements",
+  "53-specialized-result-types-and-modules": "3.3 Specialized Search Features",
+  "54-direct-answers-and-information-panels": "4. Common Types of SERP Features",
+  "6-serp-composition-is-query-dependent": "5.1 Query-Dependent Composition",
+  "7-serp-layout-is-not-a-fixed-template": "5.3 Product Evolution and Feature Availability",
+  "8-serp-anatomy-across-search-engines": "5.4 Google vs. Bing: Shared Functions, Different Interfaces",
+  "9-a-practical-method-for-reading-a-serp": "6. How to Read and Document a SERP",
+  "step-1--record-the-observation-context": "6.1 Establish the Observation Context",
+  "step-2--map-the-major-page-regions": "6.2 Identify Regions, Modules, and Results",
+  "step-3--classify-visible-result-groups": "6.3 Classify Visible Placements",
+  "step-4--record-module-order-and-structure": "6.4 Preserve Evidence and Record Uncertainty",
+  "step-5--distinguish-group-level-modules-from-individual-results": "6.2 Identify Regions, Modules, and Results",
+  "step-6--preserve-evidence": "6.4 Preserve Evidence and Record Uncertainty",
+  "step-7--link-to-the-correct-specialist-topic": "8. From SERP Anatomy to SEO Decisions",
+  "10-common-misreadings": "7. What a SERP Can and Cannot Tell You",
+  "101-treating-every-visible-item-as-an-organic-result": "3. Organic Results, Paid Ads, and SERP Features",
+  "102-assuming-the-serp-always-contains-ten-blue-links": "1. What Is a SERP and Why Does It Matter?",
+  "103-treating-a-feature-as-a-ranking-signal": "7.3 Search Features vs. Ranking Signals",
+  "104-confusing-a-result-type-with-a-visual-component": "2.4 Individual Results and Visual Elements",
+  "105-treating-ads-as-organic-competitors": "3.2 Paid Search Advertisements",
+  "106-assuming-every-query-has-every-feature": "5.3 Product Evolution and Feature Availability",
+  "107-treating-one-screenshot-as-a-permanent-specification": "5.3 Product Evolution and Feature Availability",
+  "108-inferring-user-intent-directly-from-layout": "7.1 Observation vs. Inference",
+  "11-what-061-does-not-own": "8. From SERP Anatomy to SEO Decisions",
+  "key-takeaways": "Summary"
+ };
+ for(const [legacy,targetTitle] of Object.entries(aliases)){
+  const target=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(target.length!==1||$('[id="'+legacy+'"]').length)throw Error('Chapter 06.1 compatibility anchor mismatch: '+legacy);
+  target.before('<span id="'+legacy+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve pre-SP-026 Chapter 05.8 H2/H3 inbound fragments after the editorial rewrite.
 // Markdown raw HTML anchors are discarded by the current renderer; inject aliases in generated HTML.
 if(r.id==='topic:05.8'){
