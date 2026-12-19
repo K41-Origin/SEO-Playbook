@@ -4,9 +4,9 @@
 
 If your understanding of search begins and ends with ten blue links, you are missing a considerable part of the interface.
 
-**A search engine results page (SERP) is the user-facing interface through which a search engine presents results, information, and possible next actions in response to a query.** Organic results can appear alongside advertisements, answer presentations, local packs, product modules, and query-dependent search features. [1]
+**A search engine results page (SERP) is the user-facing interface through which a search engine presents results, information, and possible next actions in response to a query.** Organic results can appear alongside advertisements, answer presentations, local packs, product modules, and query-dependent search features, as illustrated in Google's [visual elements gallery](https://developers.google.com/search/docs/appearance/visual-elements-gallery).
 
-What people see matters. But the visible interface is not a diagram of the ranking system. Nor does a page's structured-data validity guarantee a particular rich-result appearance. [1][2]
+What people see matters. But the visible interface is not a diagram of the ranking system. Nor does a page's structured-data validity guarantee a particular rich-result appearance; see Google's [supported structured data formats](https://developers.google.com/search/docs/appearance/structured-data/search-gallery).
 
 This Arc connects the anatomy of search results with standard organic components, specialized formats, query refinement, and AI-powered search experiences. Google Search is the primary documented example. Features vary across providers, devices, markets, and time; one screenshot is an observation, not a universal specification.
 
@@ -115,7 +115,7 @@ A supporting link is not a certificate of accuracy.
 
 **Distinguish the features.** [Rich results](06.3-Rich-Results-and-Structured-Data-Search-Appearance.md) are not the same as [featured snippets](06.4-Featured-Snippets-and-Direct-Answers.md), [Knowledge Panels](06.5-Knowledge-Panels-and-Entity-Based-Search-Features.md), or AI-generated answers. Local, news, image, video, and shopping results each add distinct presentation conventions and availability conditions.
 
-**Follow the interaction.** [Search refinement](06.10-Interactive-SERP-and-Query-Refinement-Features.md) helps users continue or narrow a query. [AI-powered search](06.11-AI-Powered-SERP-Features-and-Search-Experiences.md) may present generated answers, links, and conversational follow-ups; Google's guidance distinguishes ordinary Search eligibility from any guarantee of a particular AI appearance. [3]
+**Follow the interaction.** [Search refinement](06.10-Interactive-SERP-and-Query-Refinement-Features.md) helps users continue or narrow a query. [AI-powered search](06.11-AI-Powered-SERP-Features-and-Search-Experiences.md) may present generated answers, links, and conversational follow-ups; Google's [guidance on generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) distinguishes ordinary Search eligibility from any guarantee of a particular AI appearance.
 
 **SERP anatomy → Organic and specialized result formats → Refinement and AI-powered experiences**
 
@@ -134,9 +134,3 @@ Visible search results connect to other responsibilities. [Search Engine Fundame
 A search feature is not a ranking guarantee. It is a format people can observe and interact with.
 
 **Understand the results. Question the assumptions. See beyond the rankings.**
-
-## References
-
-1. Google Search Central. [Visual Elements Gallery of Google Search](https://developers.google.com/search/docs/appearance/visual-elements-gallery). Google for Developers. Accessed 2026-11-19.
-2. Google Search Central. [Structured Data Markup that Google Search Supports](https://developers.google.com/search/docs/appearance/structured-data/search-gallery). Google for Developers. Last updated 2026-10-16. Accessed 2026-12-19.
-3. Google Search Central. [Google's Guide to Optimizing for Generative AI Features on Google Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide). Google for Developers. Last updated 2026-12-02. Accessed 2026-12-19.
