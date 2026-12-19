@@ -77,6 +77,53 @@ if(r.id==='domain:05'){
  }
 }
 
+// Preserve pre-SP-026 Arc 06 and Chapter 06 fragments in rendered HTML.
+// Raw Markdown anchor tags are not emitted by remark-rehype.
+if(r.id==='domain:06'){
+ const aliases={
+  'domain-purpose':'_opening_','scope-and-ownership':'_opening_',
+  'what-domain-06-owns':'beyond-serp-features',
+  'what-domain-06-does-not-own':'beyond-serp-features',
+  'canonical-boundary-rules':'how-serp-features-connect',
+  'domain-structure':'knowledge-architecture',
+  'group-a--serp-foundations--organic-result-presentation':'knowledge-architecture',
+  'group-b--search-features--enhanced-results':'knowledge-architecture',
+  'group-c--interactive--ai-powered-search-experiences':'knowledge-architecture',
+  'documentation-and-research-principles':'how-serp-features-connect',
+  'development-status':'beyond-serp-features',
+  'related-domains':'beyond-serp-features'
+ };
+ for(const [alias,target] of Object.entries(aliases)){
+  const heading=target==='_opening_'?$('h2').first():$('h2[id="'+target+'"]');
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Arc 06 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+if(r.id.startsWith('topic:06.')){
+ const aliases={
+  'topic:06.1':'061--introduction-to-serps--serp-anatomy',
+  'topic:06.2':'062--organic-search-result-elements--presentation',
+  'topic:06.3':'063--rich-results--structured-data-search-appearance',
+  'topic:06.4':'064--featured-snippets--direct-answers',
+  'topic:06.5':'065--knowledge-panels--entity-based-search-features',
+  'topic:06.6':'066--local--map-based-serp-features',
+  'topic:06.7':'067--news--top-stories-search-features',
+  'topic:06.8':'068--image--video-search-features',
+  'topic:06.9':'069--shopping--product-search-features',
+  'topic:06.10':'0610--interactive-serp--query-refinement-features',
+  'topic:06.11':'0611--ai-powered-serp-features--search-experiences'
+ };
+ const h1=$('h1').first(),related=$('h2#related-chapters'),old=aliases[r.id];
+ if(h1.length!==1||related.length!==1||!old||$('[id="'+old+'"],[id="related-topics"]').length)throw Error('Chapter 06 compatibility anchor mismatch: '+r.id);
+ h1.before('<span id="'+old+'" data-legacy-anchor="1"></span>');
+ related.before('<span id="related-topics" data-legacy-anchor="1"></span>');
+ if(r.id==='topic:06.11'){
+  const firstSection=$('h2').first();
+  if(firstSection.length!==1||$('[id="scope"]').length)throw Error('Chapter 06.11 scope anchor mismatch');
+  firstSection.before('<span id="scope" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve pre-SP-026 Chapter 05.8 H2/H3 inbound fragments after the editorial rewrite.
 // Markdown raw HTML anchors are discarded by the current renderer; inject aliases in generated HTML.
 if(r.id==='topic:05.8'){
