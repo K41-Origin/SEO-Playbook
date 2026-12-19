@@ -228,52 +228,52 @@
     "description": "Learn how to map keyword clusters to existing or new pages, investigate keyword cannibalization, resolve mapping conflicts, and prepare research deliverables."
   },
   "domain:06": {
-    "title": "SERP & Search Features | SEO-Playbook",
-    "description": "Understand search result presentation, organic result elements, rich results, specialized features, interactive refinements, and AI search experiences."
+    "title": "SERP Features: Beyond the Ten Blue Links | k41",
+    "description": "Understand search engine results pages (SERPs), organic results, rich results, specialized search features, and AI-powered search experiences."
   },
   "topic:06.1": {
-    "title": "Introduction to SERPs & SERP Anatomy | SEO-Playbook",
-    "description": "Understand SERP anatomy, major result regions, layout variation, and standard versus specialized search results."
+    "title": "What Is a SERP? Search Engine Results Page Anatomy | k41",
+    "description": "Learn what a search engine results page (SERP) is, how its layout is structured, and how organic results, ads, and search features differ."
   },
   "topic:06.2": {
-    "title": "Organic Search Result Elements & Presentation | SEO-Playbook",
-    "description": "Explore organic title links, snippets, source attribution, visible URLs, favicons, dates, and sitelinks."
+    "title": "Organic Search Results: Titles, Snippets & Sitelinks | k41",
+    "description": "Explore the anatomy of organic search results, including title links, snippets, breadcrumbs, site names, favicons, dates, and sitelinks."
   },
   "topic:06.3": {
-    "title": "Rich Results & Structured Data Search Appearance | SEO-Playbook",
-    "description": "Understand structured data eligibility, rich result presentation, validation limits, and feature availability."
+    "title": "Rich Results & Structured Data: Eligibility Is Not a Guarantee | k41",
+    "description": "Learn how structured data supports Google rich results, why valid markup does not guarantee display, and how to interpret rich result eligibility."
   },
   "topic:06.4": {
-    "title": "Featured Snippets & Direct Answers | SEO-Playbook",
-    "description": "Explore featured snippets, direct answers, source attribution, selection limitations, and snippet controls."
+    "title": "Featured Snippets & Direct Answers: Beyond Position Zero | k41",
+    "description": "Understand Google featured snippets, direct answers, source attribution, snippet controls, and why publishers cannot guarantee a featured snippet."
   },
   "topic:06.5": {
-    "title": "Knowledge Panels & Entity-Based Search Features | SEO-Playbook",
-    "description": "Understand knowledge panels, entity-oriented presentation, source diversity, verification, and correction limits."
+    "title": "Google Knowledge Panels: How Entities Appear in Search | k41",
+    "description": "Learn what Google Knowledge Panels are, how they present entity information, where their data comes from, and the limits of claiming or editing them."
   },
   "topic:06.6": {
-    "title": "Local & Map-Based SERP Features | SEO-Playbook",
-    "description": "Explore local packs, map results, visible business information, and geographic context in search presentation."
+    "title": "Local SERP Features: Google Local Pack & Maps Results | k41",
+    "description": "Understand Google Local Packs, map results, Business Profile information, and how geographic context shapes local search presentation."
   },
   "topic:06.7": {
-    "title": "News & Top Stories Search Features | SEO-Playbook",
-    "description": "Understand Top Stories, news cards, temporal labels, story grouping, and documented news eligibility."
+    "title": "Google Top Stories: How News Appears in Search | k41",
+    "description": "Explore Google Top Stories, the News tab, article cards, freshness labels, news eligibility, and how these search features differ from Google News."
   },
   "topic:06.8": {
-    "title": "Image & Video Search Features | SEO-Playbook",
-    "description": "Explore image and video search results, visual previews, Lens, thumbnails, and key moments."
+    "title": "Image & Video Search Features: Beyond Text Results | k41",
+    "description": "Explore Google Images, Google Lens, video search results, thumbnails, visual previews, and key moments across different search experiences."
   },
   "topic:06.9": {
-    "title": "Shopping & Product Search Features | SEO-Playbook",
-    "description": "Understand product snippets, merchant listings, free product listings, shopping ads, and visible offer attributes."
+    "title": "Google Shopping Results: Free Listings, Products & Ads | k41",
+    "description": "Understand Google Shopping results, product snippets, merchant listings, free listings, Shopping ads, and how product offers appear in search."
   },
   "topic:06.10": {
-    "title": "Interactive SERP & Query Refinement Features | SEO-Playbook",
-    "description": "Explore People Also Ask, related searches, autocomplete, filters, and other query refinement interfaces."
+    "title": "People Also Ask, Related Searches & Query Refinement | k41",
+    "description": "Learn how People Also Ask, related searches, Google Autocomplete, and search filters help users refine queries and explore search results."
   },
   "topic:06.11": {
-    "title": "AI-Powered SERP Features & Search Experiences | SEO-Playbook",
-    "description": "Understand AI Overviews, AI Mode, generated answer presentation, source links, and interactive search experiences."
+    "title": "Google AI Overviews & AI Mode: Beyond Ranked Links | k41",
+    "description": "Explore Google AI Overviews, AI Mode, generated answers, supporting source links, conversational search, and the limits of AI-powered search experiences."
   },
   "domain:07": {
     "title": "On-Page SEO | SEO-Playbook",
