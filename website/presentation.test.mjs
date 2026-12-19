@@ -1,7 +1,8 @@
 import test from 'node:test';
+import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {load} from 'cheerio';
-import {rows,url} from './lib/inventory.mjs';
+import {rows,url,root} from './lib/inventory.mjs';
 import {renderContent} from './lib/content.mjs';
 import {page} from './lib/template.mjs';
 import {loadMetadata} from './lib/metadata.mjs';
@@ -194,3 +195,13 @@ test('contextual chapter links outside discovery preserve authored content witho
 });
 
 test('utility pages share the global header and footer',()=>{const $=load(utilityBody('<h1>Example</h1>'));assert.equal($('header .top-search').attr('action'),url(rows[0])+'search/');assert.equal($('header .local-clock').length,1);assert.equal($('footer a[href="'+url(rows[0])+'about/"]').text(),'About');assert.equal($('script[src="'+url(rows[0])+'assets/presentation.js"]').length,1);});
+
+// Match the production build's supporting-page input shape (no inventory id).
+test('all supporting Markdown pages render without a knowledge inventory id',async()=>{
+ for(const p of footerPages){
+  const body=fs.readFileSync(root+'/'+p.source,'utf8');
+  const $=await renderContent({f:p.source,body,type:'utility',route:p.route});
+  assert.ok($.root().text().trim(),p.source);
+  assert.equal($('h1').length,0,p.source);
+ }
+});
