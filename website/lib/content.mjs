@@ -309,6 +309,35 @@ if(r.id==='topic:06.5'){
  }
 }
 
+// Preserve Chapter 06.6 historical H2/H3 fragments after the substantive rewrite.
+// Raw Markdown HTML anchors are dropped by the renderer; inject resolved targets in HTML.
+if(r.id==='topic:06.6'){
+ const aliases={
+  "1-what-local-search-presentation-means": "1. What Are Local SERP Features?",
+  "2-main-local-and-map-based-result-formats": "2. What Is the Google Local Pack?",
+  "21-local-pack--map-pack": "2.1 Google Local Pack Anatomy",
+  "22-expanded-local-results": "3.3 Expanded Local Results Are Not a Guaranteed Fixed Format",
+  "23-google-maps-search-results": "3.2 Google Maps Is Not the Same Screen as Google Search",
+  "24-business-profiles-in-local-results": "3.4 Business Profiles Are Not Knowledge Panels by Default",
+  "3-where-local-features-appear": "3. Google Local Pack vs. Google Maps Results",
+  "4-geographic-context-and-query-interpretation": "5. Why Do Local Search Results Change by Location?",
+  "5-local-result-ranking-what-google-actually-discloses": "4. How Does Google Rank Local Search Results?",
+  "6-where-business-information-comes-from": "6. Where Does Google Get Local Business Information?",
+  "7-local-business-structured-data-is-not-a-local-ranking-shortcut": "8. Does LocalBusiness Schema Help Google Maps Rankings?",
+  "8-organic-local-results-and-paid-placement": "9. Organic Local Results vs. Paid Placements",
+  "9-publisher-opt-out-and-display-scope": "10. Can Website Owners Opt Out of Local Search Display?",
+  "10-feature-availability-and-display-variability": "5.2 Context Beyond the Query Text",
+  "11-observing-and-auditing-local-serp-features": "12. How to Observe and Audit Local SERP Features",
+  "12-canonical-ownership-boundaries": "12.3 Visibility, Interactions, and Business Outcomes Are Different",
+  "key-takeaways": "Summary",
+ };
+ for(const [legacy,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+legacy+'"]').length)throw Error('Chapter 06.6 compatibility anchor mismatch: '+legacy);
+  heading.before('<span id="'+legacy+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve pre-SP-026 Chapter 05.8 H2/H3 inbound fragments after the editorial rewrite.
 // Markdown raw HTML anchors are discarded by the current renderer; inject aliases in generated HTML.
 if(r.id==='topic:05.8'){
